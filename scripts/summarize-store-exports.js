@@ -58,19 +58,13 @@ function parseCsvFile(filePath, fallbackCorridor) {
     });
 
     const clicks = Number(obj.clicks);
-    const amountSamples = Number(obj.amount_samples);
-    const avgAmtRaw = obj.avg_simulated_amount;
-    const avgAmt = avgAmtRaw !== "" && Number.isFinite(Number(avgAmtRaw)) ? Number(avgAmtRaw) : null;
-
     rows.push({
       category: obj.category || "unknown",
       subVertical: obj.sub_vertical || "",
       itemId: obj.item_id || "unknown",
       corridor: (obj.corridor || fallbackCorridor || "ALL").toUpperCase(),
-      country: (obj.country || "UNKNOWN").toUpperCase(),
-      clicks: Number.isFinite(clicks) ? clicks : 0,
-      amountSamples: Number.isFinite(amountSamples) ? amountSamples : 0,
-      avgSimulatedAmount: avgAmt
+      amountBand: obj.amount_band || "none",
+      clicks: Number.isFinite(clicks) ? clicks : 0
     });
   }
 
@@ -90,14 +84,8 @@ function parseJsonFile(filePath, fallbackCorridor) {
     subVertical: String(r.subVertical || r.sub_vertical || ""),
     itemId: String(r.itemId || r.item_id || "unknown"),
     corridor: String(r.corridor || corridor).toUpperCase(),
-    country: String(r.country || "UNKNOWN").toUpperCase(),
-    clicks: Number.isFinite(Number(r.clicks)) ? Number(r.clicks) : 0,
-    amountSamples: Number.isFinite(Number(r.amountSamples ?? r.amount_samples))
-      ? Number(r.amountSamples ?? r.amount_samples)
-      : 0,
-    avgSimulatedAmount: Number.isFinite(Number(r.avgSimulatedAmount ?? r.avg_simulated_amount))
-      ? Number(r.avgSimulatedAmount ?? r.avg_simulated_amount)
-      : null
+    amountBand: String(r.amountBand || r.amount_band || "none"),
+    clicks: Number.isFinite(Number(r.clicks)) ? Number(r.clicks) : 0
   }));
 }
 
@@ -142,72 +130,39 @@ function collectExportRows(dirPath) {
   return { filesScanned: entries.length, skippedFiles, rows };
 }
 
+// Les exports ne contiennent que des compteurs agrégés (aucun relevé individuel, aucun montant
+// exact) : on additionne des clics par couloir, par verticale et par tranche de montant.
 function summarize(rows) {
   const byCorridorMap = new Map();
   const byVerticalMap = new Map();
+  const byBandMap = new Map();
   let totalClicks = 0;
 
   for (const r of rows) {
     const clicks = Number(r.clicks || 0);
-    const samples = Number(r.amountSamples || 0);
-    const avg = r.avgSimulatedAmount;
-    const weightedAmt = avg !== null && samples > 0 ? avg * samples : null;
-
     totalClicks += clicks;
 
-    // Agrégation par couloir
     const corr = r.corridor || "ALL";
-    if (!byCorridorMap.has(corr)) {
-      byCorridorMap.set(corr, {
-        corridor: corr,
-        clicks: 0,
-        weightedAmountSum: 0,
-        amountSamples: 0,
-        verticals: new Set(),
-        countries: new Set()
-      });
-    }
+    if (!byCorridorMap.has(corr)) byCorridorMap.set(corr, { corridor: corr, clicks: 0, verticals: new Set() });
     const cEntry = byCorridorMap.get(corr);
     cEntry.clicks += clicks;
     cEntry.verticals.add(r.category);
-    if (r.country && r.country !== "UNKNOWN") cEntry.countries.add(r.country);
-    if (weightedAmt !== null) {
-      cEntry.weightedAmountSum += weightedAmt;
-      cEntry.amountSamples += samples;
-    }
 
-    // Agrégation par verticale
     const vert = r.category || "unknown";
     if (!byVerticalMap.has(vert)) {
-      byVerticalMap.set(vert, {
-        category: vert,
-        clicks: 0,
-        weightedAmountSum: 0,
-        amountSamples: 0,
-        corridors: new Set(),
-        subVerticals: new Set()
-      });
+      byVerticalMap.set(vert, { category: vert, clicks: 0, corridors: new Set(), subVerticals: new Set() });
     }
     const vEntry = byVerticalMap.get(vert);
     vEntry.clicks += clicks;
     vEntry.corridors.add(corr);
     if (r.subVertical) vEntry.subVerticals.add(r.subVertical);
-    if (weightedAmt !== null) {
-      vEntry.weightedAmountSum += weightedAmt;
-      vEntry.amountSamples += samples;
-    }
+
+    const band = r.amountBand || "none";
+    byBandMap.set(band, (byBandMap.get(band) || 0) + clicks);
   }
 
   const byCorridor = Array.from(byCorridorMap.values())
-    .map((c) => ({
-      corridor: c.corridor,
-      clicks: c.clicks,
-      avgSimulatedAmount: c.amountSamples > 0
-        ? Number((c.weightedAmountSum / c.amountSamples).toFixed(2))
-        : null,
-      verticalsCount: c.verticals.size,
-      countries: Array.from(c.countries).sort()
-    }))
+    .map((c) => ({ corridor: c.corridor, clicks: c.clicks, verticalsCount: c.verticals.size }))
     .sort((a, b) => b.clicks - a.clicks);
 
   const byVertical = Array.from(byVerticalMap.values())
@@ -215,14 +170,14 @@ function summarize(rows) {
       category: v.category,
       subVerticals: Array.from(v.subVerticals).sort(),
       clicks: v.clicks,
-      avgSimulatedAmount: v.amountSamples > 0
-        ? Number((v.weightedAmountSum / v.amountSamples).toFixed(2))
-        : null,
       corridorsCount: v.corridors.size
     }))
     .sort((a, b) => b.clicks - a.clicks);
 
-  return { totalClicks, totalRows: rows.length, byCorridor, byVertical };
+  const byAmountBand = Array.from(byBandMap, ([amountBand, clicks]) => ({ amountBand, clicks }))
+    .sort((a, b) => b.clicks - a.clicks);
+
+  return { totalClicks, totalRows: rows.length, byCorridor, byVertical, byAmountBand };
 }
 
 const collected = collectExportRows(EXPORTS_DIR);
@@ -263,9 +218,7 @@ if (summary.byCorridor.length === 0) {
     summary.byCorridor.map((c) => ({
       Couloir: c.corridor,
       Clics: c.clicks,
-      "Montant moy. simulé": c.avgSimulatedAmount ?? "-",
-      Verticales: c.verticalsCount,
-      Pays: c.countries.join(", ") || "-"
+      Verticales: c.verticalsCount
     }))
   );
 }
@@ -279,8 +232,14 @@ if (summary.byVertical.length === 0) {
       Verticale: v.category,
       "Sous-verticales": v.subVerticals.join(", ") || "-",
       Clics: v.clicks,
-      "Montant moy. simulé": v.avgSimulatedAmount ?? "-",
       Couloirs: v.corridorsCount
     }))
   );
+}
+
+console.log("\n--- Par tranche de montant ---");
+if (summary.byAmountBand.length === 0) {
+  console.log("Aucune tranche trouvée.");
+} else {
+  console.table(summary.byAmountBand.map((b) => ({ Tranche: b.amountBand, Clics: b.clicks })));
 }

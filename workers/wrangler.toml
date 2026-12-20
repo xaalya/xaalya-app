@@ -1,4 +1,12 @@
-# Configuration du worker de statistiques de la boutique (workers/store-telemetry.js).
+# Configuration du worker des données xaalyaData et xaalyaStore (workers/store-telemetry.js),
+# lu par le dashboard d'administration du site.
+#
+# Ce qu'il stocke, dans le Durable Object StoreAggregates :
+#   - clics de la boutique : compteurs jour × corridor × offre × partenaire × tranche ;
+#   - simulations du comparateur : compteurs jour × corridor × tranche (équivalent euros) ;
+#   - relevé quotidien des 294 corridors : taux de référence publics + modèle du site.
+# Confidentialité : aucun relevé individuel, aucune adresse IP, aucune heure précise, aucun
+# montant exact.
 #
 # Ce fichier décrit dans le dépôt ce qui était réglé à la main dans le tableau de bord
 # Cloudflare. Il ne concerne que ce worker : le site lui-même (Cloudflare Pages) ne lit que
@@ -13,17 +21,43 @@
 #   1. l'identifiant de l'espace KV existant (tableau de bord > Storage & Databases > KV) ;
 #   2. la date de compatibilité actuellement réglée sur le worker (Settings > Runtime), pour
 #      ne rien changer à son comportement.
+#
+# Après le premier déploiement, convertir les anciens relevés individuels en compteurs puis
+# les effacer (à relancer tant que la réponse indique "remaining": true) :
+#   curl -X POST -H "Authorization: Bearer $STATS_TOKEN" \
+#     https://xaalya-store-telemetry.xaalya.workers.dev/admin/migrate-legacy
+# Quand l'espace KV est vide, la section [[kv_namespaces]] ci-dessous peut être retirée.
+#
+# Premier relevé des taux sans attendre la nuit (sinon, chaque nuit à 2 h UTC) :
+#   curl -X POST -H "Authorization: Bearer $STATS_TOKEN" \
+#     https://xaalya-store-telemetry.xaalya.workers.dev/admin/data/snapshot
+# Le dashboard d'administration a aussi un bouton « Relever les taux maintenant ».
 
 name = "xaalya-store-telemetry"
 main = "store-telemetry.js"
 compatibility_date = "2025-06-01" # À aligner sur la valeur du tableau de bord
 workers_dev = true # Le site appelle https://xaalya-store-telemetry.xaalya.workers.dev
 
+# Compteurs agrégés. Le Durable Object est créé au déploiement : rien à régler à la main.
+[[durable_objects.bindings]]
+name = "STORE_AGGREGATES"
+class_name = "StoreAggregates"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["StoreAggregates"]
+
+# Relevé quotidien des 294 corridors, à 2 h UTC (les sources publiques publient vers minuit).
+[triggers]
+crons = ["0 2 * * *"]
+
+# Ancien stockage des relevés individuels : sert seulement à la migration ci-dessus.
 [[kv_namespaces]]
 binding = "STORE_SIGNALS"
 id = "A_COMPLETER_ID_DE_L_ESPACE_KV" # Valeur volontairement invalide : le déploiement échoue tant qu'elle n'est pas remplie
 
-# Limite de débit des signaux, par adresse IP (le worker s'en passe si la liaison manque).
+# Limite de débit des signaux, par visiteur (le worker s'en passe si la liaison manque). La clé
+# est une empreinte de l'adresse IP salée par le jour, jamais l'adresse elle-même.
 [[ratelimits]]
 name = "SIGNAL_RATE_LIMITER"
 namespace_id = "1001"
@@ -35,3 +69,12 @@ namespace_id = "1001"
 [vars]
 # Origines autorisées à envoyer des signaux, séparées par des virgules.
 ALLOWED_ORIGINS = "https://xaalya.com,https://www.xaalya.com,https://xaalya-app.pages.dev"
+
+# Journaux : seulement les messages du worker (qui ne contiennent ni IP ni contenu de requête).
+# Les journaux d'invocation automatiques, qui reprennent les en-têtes de chaque requête (dont
+# l'adresse IP), sont désactivés.
+[observability]
+enabled = true
+
+  [observability.logs]
+  invocation_logs = false

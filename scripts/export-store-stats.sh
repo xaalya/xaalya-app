@@ -20,7 +20,6 @@ REQUEST_URL="$(node -e '
   const fromVal = process.argv[2];
   const toVal = process.argv[3];
   const url = new URL(baseUrl);
-  url.searchParams.set("format", "json");
   if (fromVal && fromVal.trim() !== "") {
     url.searchParams.set("from", fromVal.trim());
   }
@@ -101,16 +100,17 @@ for entry in "${PAIRS[@]}"; do
         const s = v === null || v === undefined ? "" : String(v);
         return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, "\"\"")}"` : s;
       };
-      const header = "category,sub_vertical,item_id,corridor,country,clicks,amount_samples,avg_simulated_amount";
+      const header = "day,weekday,corridor,category,sub_vertical,item_id,partner_id,amount_band,clicks";
       const lines = rows.map((r) => [
+        esc(r.day),
+        esc(r.weekday),
+        esc(r.corridor),
         esc(r.category),
         esc(r.subVertical),
         esc(r.itemId),
-        esc(r.corridor),
-        esc(r.country),
-        esc(r.clicks),
-        esc(r.amountSamples),
-        esc(r.avgSimulatedAmount ?? "")
+        esc(r.partnerId),
+        esc(r.amountBand),
+        esc(r.clicks)
       ].join(","));
       fs.writeFileSync(process.argv[4], [header, ...lines].join("\n") + "\n", "utf8");
     }
