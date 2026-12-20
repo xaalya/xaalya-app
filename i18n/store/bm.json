@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | Jamana kɔkan mɔgɔw ka fɛɛrɛw ani sira lajɛlenw",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | Jamana kɔkan mɔgɔw ka fɛɛrɛw ani sira lajɛlenw",
+ "pageName": "xaalyaStore",
  "t005": "Fɛɛrɛ lakikaw i ka baaraw ani i somɔgɔw ye jamana kɔnɔ",
  "t006": "Bon latigɛlenw minnu tɛ se ka yɛlɛma ka kɛ wari ye, denbaya kɛnɛya, kumaɲɔgɔnya, banki/assurance, sow ani taama. Xaalya ye jirayɔrɔ yɛrɛmahɔrɔn dɔrɔn de ye, a bɛ i bila sira kan o yɔrɔnin bɛɛ ka taa baarakɛla ko min ko don.",
  "t007": "<span>Cogoya min tɛ mɔgɔ si nɔ fɛ 100 %:</span> sara si tɛ tɛmɛ Xaalya fɛ, sira kan o yɔrɔnin bɛɛ.",
  "t008": "Sira min bɛ baara la",
  "t009": "Wari hakɛ jɛlen (a tɛ wajibi ye)",
  "t010": "Mago walima baarakɛla ɲini",
- "t011": "Xaalya ye sanga-minɛn yɛrɛmahɔrɔn ye. Lien minnu bɛ Xaalya Store kɔnɔ, olu bɛ taa baarakɛla sɛbɛnnenw ka yɔrɔ lakikaw kan.",
+ "t011": "Xaalya ye sanga-minɛn yɛrɛmahɔrɔn ye. Lien minnu bɛ xaalyaStore kɔnɔ, olu bɛ taa baarakɛla sɛbɛnnenw ka yɔrɔ lakikaw kan.",
  "t012": "Wari si tɛ tɛmɛ Xaalya fɛ.",
  "st_cat_all": "Fɛɛrɛw bɛɛ",
  "st_cat_besoins_courants": "Don o don magow",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "Kɛnɛya jɛɲɔgɔn sugandi:",
  "st_ui_acceder": "Taa fɛɛrɛ la",
  "st_ui_signaux": "Nege taamasiyɛn sɛbɛnnenw (yɔrɔ waati): {n}",
- "st_ui_tabs_aria": "Xaalya Store suguyaw"
+ "st_ui_tabs_aria": "xaalyaStore suguyaw"
 }

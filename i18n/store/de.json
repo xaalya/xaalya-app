@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | Lösungen für die Diaspora & geprüfte Weiterleitungen",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | Lösungen für die Diaspora & geprüfte Weiterleitungen",
+ "pageName": "xaalyaStore",
  "t005": "Konkrete Lösungen für Ihre Projekte und Ihre Angehörigen in der Heimat",
  "t006": "Zweckgebundene Gutscheine, die nicht in Bargeld umgetauscht werden können, Familiengesundheit, Konnektivität, Bank/Versicherung, Immobilien und Reisen. Xaalya ist nur ein unabhängiges Schaufenster und leitet Sie direkt zum jeweiligen Anbieter weiter.",
  "t007": "<span>100 % neutrales Modell:</span> keine Zahlung über Xaalya, direkte Weiterleitung.",
  "t008": "Aktiver Korridor",
  "t009": "Referenzbetrag (optional)",
  "t010": "Nach einem Bedarf oder Anbieter suchen",
- "t011": "Xaalya ist ein unabhängiger Vergleichsdienst. Die Links im Xaalya Store führen zu den offiziellen Plattformen der gelisteten Anbieter.",
+ "t011": "Xaalya ist ein unabhängiger Vergleichsdienst. Die Links im xaalyaStore führen zu den offiziellen Plattformen der gelisteten Anbieter.",
  "t012": "Keine Gelder laufen über Xaalya.",
  "st_cat_all": "Alle Lösungen",
  "st_cat_besoins_courants": "Alltagsbedarf",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "Gesundheitspartner wählen:",
  "st_ui_acceder": "Zur Lösung",
  "st_ui_signaux": "Erfasste Interessenssignale (lokale Sitzung): {n}",
- "st_ui_tabs_aria": "Kategorien im Xaalya Store"
+ "st_ui_tabs_aria": "Kategorien im xaalyaStore"
 }

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fr" data-i18n-page="data-pro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xaalyaData Data Pro : coût des transferts vers l'Afrique</title>
+  <meta name="description" content="Coût réel de 294 corridors d'envoi d'argent vers l'Afrique, mesuré chaque jour : Cost, Build, Family et Travel Index. Export CSV et API. Demandez vos données." />
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://xaalya.com/data-pro">
+  <link rel="icon" type="image/png" href="/assets/logo-optimized.png">
+  <link rel="apple-touch-icon" href="/assets/logo-optimized.png">
+  <meta property="og:site_name" content="Xaalya">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://xaalya.com/data-pro">
+  <meta property="og:title" content="Data Pro : le coût réel des transferts vers l'Afrique, mesuré chaque jour">
+  <meta property="og:description" content="Coût réel de 294 corridors d'envoi d'argent vers l'Afrique, mesuré chaque jour : Cost, Build, Family et Travel Index. Export CSV et API. Demandez vos données.">
+  <meta property="og:image" content="https://xaalya.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Xaalya, comparateur indépendant de transferts d'argent vers l'Afrique">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data Pro : le coût réel des transferts vers l'Afrique, mesuré chaque jour">
+  <meta name="twitter:description" content="Coût réel de 294 corridors d'envoi d'argent vers l'Afrique, mesuré chaque jour : Cost, Build, Family et Travel Index. Export CSV et API. Demandez vos données.">
+  <meta name="twitter:image" content="https://xaalya.com/assets/og-image.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://xaalya.com/data-pro#page","url":"https://xaalya.com/data-pro","name":"xaalyaData Data Pro : coût des transferts vers l'Afrique","description":"Coût réel de 294 corridors d'envoi d'argent vers l'Afrique, mesuré chaque jour : Cost, Build, Family et Travel Index. Export CSV et API. Demandez vos données.","inLanguage":"fr","isPartOf":{"@type":"WebSite","name":"Xaalya","url":"https://xaalya.com"}},{"@type":"Dataset","name":"xaalyaData Data Pro","url":"https://xaalya.com/data-pro","description":"Coût total estimé de l'envoi d'argent sur 294 corridors (7 devises d'envoi vers 42 devises africaines), pour 11 opérateurs et un repère bancaire / SWIFT, relevé chaque jour. Indices dérivés : Xaalya Cost Index, Build Index, Family Index et Travel Signal, calculés sur des compteurs agrégés et anonymes.","keywords":["transfert d'argent","Afrique","diaspora","coût des transferts","taux de change","remittances"],"creator":{"@type":"Organization","name":"Xaalya","url":"https://xaalya.com"},"isAccessibleForFree":false,"measurementTechnique":"Relevé quotidien des taux de référence dans des sources publiques ouvertes, coûts opérateurs calculés par le modèle Xaalya, compteurs de simulations agrégés par jour, corridor et tranche de montant.","variableMeasured":["Coût total d'envoi (%)","Taux de change de référence","Nombre de simulations par tranche de montant"],"spatialCoverage":"Afrique"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle différence avec le RPW de la Banque mondiale ?","acceptedAnswer":{"@type":"Answer","text":"Le Remittance Prices Worldwide publie des moyennes trimestrielles. Xaalya Data Pro mesure les corridors chaque jour : vous voyez le coût bouger quand un opérateur ajuste ses frais ou sa marge, pas trois mois plus tard."}},{"@type":"Question","name":"Utilisez-vous des données personnelles ?","acceptedAnswer":{"@type":"Answer","text":"Non. Xaalya ne garde que des compteurs agrégés : jour, corridor et tranche de montant. Pas d'adresse IP, pas de cookie, pas d'identifiant, pas de montant exact. On sait combien d'envois de 100 à 200 $ ont été simulés un mardi sur un corridor, jamais qui les a simulés."}},{"@type":"Question","name":"Comment récupère-t-on les données : CSV ou API ?","acceptedAnswer":{"@type":"Answer","text":"L'accès Data Pro comprend l'export CSV des corridors, opérateurs et montants que vous suivez. Une API est prévue plus tard, ou à la demande selon votre intégration."}},{"@type":"Question","name":"Le naira et le cedi flottent : quel taux sert de référence ?","acceptedAnswer":{"@type":"Answer","text":"Le taux médian du marché du jour, agrégé à partir de sources publiques ouvertes. Pour les francs CFA (XOF, XAF), la parité fixe de 655,957 pour 1 € sert de référence : l'écart mesuré y est alors entièrement fait de frais et de marge de change."}}]}]}</script>
+  <link rel="stylesheet" href="/dist/output.css">
+  <style id="data-pro-animations">
+    /* Les graphiques sont visibles sans JavaScript. data-pro.js ajoute .dp-anim à <html> puis
+       .is-visible à chaque graphique qui entre à l'écran : c'est seulement alors qu'il s'anime. */
+    .dp-anim .dp-bar { transform: scaleY(0); transform-origin: bottom; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+    .dp-anim .is-visible .dp-bar { transform: scaleY(1); }
+    .dp-anim .dp-reveal { transform: scaleX(0); transform-origin: 0 0; transition: transform 1.8s ease-out; }
+    .dp-anim .is-visible .dp-reveal { transform: scaleX(1); }
+    .dp-anim .dp-fade { opacity: 0; transition: opacity 0.6s ease-out 1.6s; }
+    .dp-anim .is-visible .dp-fade { opacity: 1; }
+    .dp-pulse { transform-box: fill-box; transform-origin: center; animation: dp-pulse 2.4s ease-out infinite; }
+    @keyframes dp-pulse { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .dp-anim .dp-bar, .dp-anim .dp-reveal, .dp-anim .dp-fade { transition: none; transform: none; opacity: 1; }
+      .dp-pulse { animation: none; opacity: 0; }
+    }
+    .dp-faq summary::-webkit-details-marker { display: none; }
+    .dp-faq[open] .dp-faq-icon { transform: rotate(45deg); }
+  </style>
+</head>
+<body class="bg-navy-950 text-navy-100 min-h-screen flex flex-col antialiased">
+
+<header class="border-b border-navy-800/80 bg-navy-950/80 backdrop-blur sticky top-0 z-50">
+  <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
+          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
+            <picture>
+              <source srcset="/assets/logo.webp" type="image/webp">
+              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
+            </picture>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
+            <span class="hidden sm:block text-2xs text-emerald-400 font-medium">xaalyaData · Data Pro</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <nav id="main-menu" aria-label="Menu principal" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
+      <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
+        <li><a href="/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparateur</a></li>
+        <li><a href="/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Notre modèle</a></li>
+        <li><a href="/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
+        <li><a href="/data-pro.html" aria-current="page" class="block py-2 xl:py-0 text-emerald-400">xaalyaData</a></li>
+        <li><a href="/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partenaires</a></li>
+        <li><a href="/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
+        <li><a href="/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <label for="language-select" class="sr-only">Langue / Language</label>
+      <select id="language-select" class="bg-navy-950 border border-navy-700 text-white text-sm font-semibold rounded-lg px-3 py-2">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="zu">🇿🇦 isiZulu</option>
+        <option value="ln">🇨🇩 Lingala</option>
+        <option value="sn">🇿🇼 Shona</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="pt">🇵🇹 Português</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="it">🇮🇹 Italiano</option>
+        <option value="sw">🇰🇪 Kiswahili</option>
+        <option value="am">🇪🇹 አማርኛ</option>
+        <option value="yo">🇳🇬 Èdè Yorùbá</option>
+        <option value="ha">🇳🇬 Hausa</option>
+        <option value="wo">🇸🇳 Wolof</option>
+        <option value="bm">🇲🇱 Bamanankan</option>
+      </select>
+      <button id="menu-toggle" type="button" class="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-navy-800 bg-navy-900 text-navy-200 hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-controls="main-menu" aria-expanded="false" aria-label="Menu" data-i18n-aria="menuToggleAria">
+        <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Bande défilante des indices des top corridors (ticker.js). Masquée tant que les taux ne sont pas chargés. -->
+<div id="rate-ticker" role="region" aria-label="Indices des top corridors" class="xaalya-ticker border-b border-navy-800/80 bg-navy-900/70" hidden>
+  <div class="flex items-stretch">
+    <span id="rate-ticker-label" class="shrink-0 flex items-center px-3 sm:px-4 max-w-[7.5rem] sm:max-w-none leading-tight text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-navy-950/80 border-r border-navy-800/80">Indices top corridors</span>
+    <div class="xaalya-ticker-viewport relative flex-1 overflow-hidden py-1" dir="ltr">
+      <div id="rate-ticker-track" class="xaalya-ticker-track inline-flex"></div>
+    </div>
+  </div>
+  <p id="rate-ticker-note" class="sr-only"></p>
+</div>
+
+<main class="flex-1 w-full bg-white text-slate-700">
+
+  <!-- Accroche + exemple USD → NGN -->
+  <section class="w-full mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" aria-labelledby="dp-titre">
+    <div class="lg:col-span-7 space-y-6">
+      <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
+        Repères de change &amp; benchmarks bancaires / SWIFT · B2B
+      </span>
+      <h1 id="dp-titre" class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+        Le coût réel des corridors diaspora, mesuré <span class="text-emerald-700">chaque jour</span>. Pas chaque trimestre.
+      </h1>
+      <p class="text-base text-slate-600 max-w-2xl">
+        294 corridors × 11 opérateurs × montants indicatifs. Données exportables en CSV. API plus tard ou à la demande.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/XaalyaData.html?source=USD&amp;target=NGN&amp;amount=1000" class="dp-live-link inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+          Voir les données en direct <span aria-hidden="true">↗</span>
+        </a>
+        <a href="/XaalyaData.html#b2b-contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+          Demander un accès Data Pro / Export CSV
+        </a>
+      </div>
+      <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col-reverse">
+          <dt class="text-xs text-slate-500">corridors suivis</dt>
+          <dd class="text-2xl font-black text-slate-900 font-mono">294</dd>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col-reverse">
+          <dt class="text-xs text-slate-500">opérateurs comparés</dt>
+          <dd class="text-2xl font-black text-slate-900 font-mono">11</dd>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col-reverse">
+          <dt class="text-xs text-slate-500"><span data-dp="pair-label">USD → NGN</span> · taux médian du jour</dt>
+          <dd class="text-2xl font-black text-emerald-700 font-mono" data-dp="rate">…</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Carte d'exemple interactive -->
+    <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Exemple</h2>
+        <div role="group" aria-label="Corridor de l'exemple" class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs font-mono">
+          <button type="button" class="dp-pair px-2.5 py-1 rounded-md" data-source="USD" data-target="NGN" aria-pressed="true">USD → NGN</button>
+          <button type="button" class="dp-pair px-2.5 py-1 rounded-md" data-source="GBP" data-target="GHS" aria-pressed="false">GBP → GHS</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-baseline justify-between gap-2">
+          <label for="dp-amount" class="text-xs uppercase tracking-wider text-slate-500">Montant envoyé</label>
+          <output id="dp-amount-out" for="dp-amount" class="text-lg font-bold text-slate-900 font-mono">1 000 $</output>
+        </div>
+        <input id="dp-amount" type="range" min="50" max="5000" step="50" value="1000" class="w-full mt-2 accent-emerald-600" />
+        <div class="flex gap-2 mt-2">
+          <button type="button" class="dp-preset px-2.5 py-1 rounded-lg font-mono text-xs bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" data-amount="200">200</button>
+          <button type="button" class="dp-preset px-2.5 py-1 rounded-lg font-mono text-xs bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" data-amount="1000">1 000</button>
+          <button type="button" class="dp-preset px-2.5 py-1 rounded-lg font-mono text-xs bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition" data-amount="1850">1 850</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4" aria-live="polite">
+        <div class="text-xs text-slate-500">Au taux médian du marché</div>
+        <div class="text-3xl font-black text-emerald-700 font-mono mt-1" data-dp="converted">…</div>
+        <div class="text-xs font-mono text-slate-500 mt-1" data-dp="rate-line">Chargement du taux du jour…</div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-700">Ce que mesure Data Pro</div>
+        <p class="text-sm text-slate-600">L'écart réel, frais + marge FX. Chiffres d'illustration : conversion au taux médian, hors frais et hors marge de change. Le coût total net, corridor par corridor, est dans les données en direct.</p>
+      </div>
+
+      <a href="/XaalyaData.html?source=USD&amp;target=NGN&amp;amount=1000" class="dp-live-link inline-block text-sm font-semibold text-emerald-700 hover:text-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded">
+        Voir les données en direct : <span data-dp="live-label">USD → NGN, 1 000 $</span> <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Méthodologie -->
+  <section class="w-full mx-auto px-4 sm:px-8 lg:px-12 pb-12" aria-label="Méthodologie">
+    <ul class="grid grid-cols-2 md:grid-cols-5 gap-3 text-sm">
+      <li class="bg-white border border-slate-200 rounded-xl p-3"><span class="font-mono font-semibold text-slate-900">Chow-Lin</span><p class="text-xs text-slate-500 mt-1">Désagrégation temporelle des séries de référence.</p></li>
+      <li class="bg-white border border-slate-200 rounded-xl p-3"><span class="font-mono font-semibold text-slate-900">BAD</span><p class="text-xs text-slate-500 mt-1">Séries panafricaines harmonisées.</p></li>
+      <li class="bg-white border border-slate-200 rounded-xl p-3"><span class="font-mono font-semibold text-slate-900">BCEAO</span><p class="text-xs text-slate-500 mt-1">UEMOA, zone XOF, parité 655,957.</p></li>
+      <li class="bg-white border border-slate-200 rounded-xl p-3"><span class="font-mono font-semibold text-slate-900">BEAC</span><p class="text-xs text-slate-500 mt-1">CEMAC, zone XAF, parité 655,957.</p></li>
+      <li class="bg-white border border-slate-200 rounded-xl p-3 col-span-2 md:col-span-1"><span class="font-mono font-semibold text-emerald-700">Zero-trace</span><p class="text-xs text-slate-500 mt-1">Données agrégées, aucune donnée personnelle.</p></li>
+    </ul>
+  </section>
+
+  <!-- 01 Dashboard -->
+  <section id="dashboard" class="border-t border-slate-200 bg-emerald-50/70" aria-labelledby="dp-dashboard-titre">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 space-y-4">
+        <p class="text-xs font-mono uppercase tracking-wider text-emerald-700">01 · Dashboard Data Pro</p>
+        <h2 id="dp-dashboard-titre" class="text-2xl sm:text-3xl font-black text-slate-900">Un poste d'observation, pas un rapport trimestriel</h2>
+        <p class="text-slate-600">Le dashboard croise corridors, opérateurs et montants indicatifs pour comparer les snapshots dans le temps, et exporter ce que vous voyez.</p>
+
+        <figure class="dp-chart bg-white border border-slate-200 rounded-2xl p-4 sm:p-5">
+          <figcaption class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-sm font-semibold text-slate-900">Coût total par corridor, dans le temps</span>
+            <span class="text-2xs font-mono uppercase tracking-wider text-slate-500">Courbe d'exemple</span>
+          </figcaption>
+          <svg viewBox="0 0 572 222" class="w-full h-auto" role="img" aria-label="Courbe d'exemple sur 30 jours : l'opérateur A passe d'environ 3,6 % à 3,1 % de coût total, le benchmark bancaire / SWIFT reste autour de 9,8 %.">
+            <g class="text-slate-200" stroke="currentColor" stroke-dasharray="3 5">
+              <line x1="40" x2="560" y1="20" y2="20"/><line x1="40" x2="560" y1="80" y2="80"/><line x1="40" x2="560" y1="140" y2="140"/><line x1="40" x2="560" y1="200" y2="200"/>
+            </g>
+            <g class="fill-current text-slate-500" font-size="11" font-family="ui-monospace, monospace">
+              <text x="0" y="24">12 %</text><text x="6" y="84">8 %</text><text x="6" y="144">4 %</text><text x="6" y="204">0 %</text>
+            </g>
+            <defs><clipPath id="dp-reveal-clip"><rect class="dp-reveal" x="0" y="0" width="572" height="222"/></clipPath></defs>
+            <g clip-path="url(#dp-reveal-clip)">
+            <path class="fill-current text-emerald-500" fill-opacity="0.15" d="M40.0 144.8 L57.9 144.8 L75.9 144.6 L93.8 144.6 L111.7 149.1 L129.7 150.9 L147.6 148.9 L165.5 148.9 L183.4 147.0 L201.4 145.2 L219.3 148.8 L237.2 151.4 L255.2 151.4 L273.1 153.0 L291.0 151.0 L309.0 147.6 L326.9 149.4 L344.8 151.0 L362.8 152.0 L380.7 155.6 L398.6 155.1 L416.6 151.6 L434.5 151.8 L452.4 151.5 L470.3 151.7 L488.3 156.3 L506.2 157.7 L524.1 155.7 L542.1 155.8 L560.0 153.8 L560.0 200 L40.0 200 Z"/>
+            <path class="text-sky-500" stroke="currentColor" fill="none" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" d="M40.0 51.5 L57.9 51.3 L75.9 51.9 L93.8 50.8 L111.7 48.6 L129.7 47.8 L147.6 49.7 L165.5 52.0 L183.4 52.6 L201.4 52.1 L219.3 53.0 L237.2 55.7 L255.2 57.8 L273.1 57.3 L291.0 55.5 L309.0 55.0 L326.9 55.9 L344.8 55.7 L362.8 53.2 L380.7 50.3 L398.6 49.6 L416.6 50.6 L434.5 50.7 L452.4 49.2 L470.3 48.3 L488.3 50.0 L506.2 52.9 L524.1 54.4 L542.1 54.0 L560.0 54.0"/>
+            <path class="text-emerald-600" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M40.0 144.8 L57.9 144.8 L75.9 144.6 L93.8 144.6 L111.7 149.1 L129.7 150.9 L147.6 148.9 L165.5 148.9 L183.4 147.0 L201.4 145.2 L219.3 148.8 L237.2 151.4 L255.2 151.4 L273.1 153.0 L291.0 151.0 L309.0 147.6 L326.9 149.4 L344.8 151.0 L362.8 152.0 L380.7 155.6 L398.6 155.1 L416.6 151.6 L434.5 151.8 L452.4 151.5 L470.3 151.7 L488.3 156.3 L506.2 157.7 L524.1 155.7 L542.1 155.8 L560.0 153.8"/>
+            </g>
+            <g class="dp-fade text-emerald-600 fill-current">
+              <circle class="dp-pulse" cx="560" cy="153.8" r="5"/>
+              <circle cx="560" cy="153.8" r="5"/>
+            </g>
+          </svg>
+          <div class="flex justify-between text-2xs font-mono text-slate-500 pl-[7%] mt-1" aria-hidden="true">
+            <span>J−30</span><span>J−20</span><span>J−10</span><span>Aujourd'hui</span>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs text-slate-600 mt-3">
+            <span class="inline-flex items-center gap-2"><span class="w-4 h-0.5 bg-emerald-600 rounded" aria-hidden="true"></span>Opérateur A (exemple)</span>
+            <span class="inline-flex items-center gap-2"><span class="w-4 border-t-2 border-dashed border-sky-500" aria-hidden="true"></span>Benchmark bancaire / SWIFT (exemple)</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">Historique et comparaison de snapshots : quand un opérateur bouge ses frais ou sa marge, l'écart avec le benchmark bancaire / SWIFT du couloir se voit le jour même.</p>
+        </figure>
+      </div>
+
+      <div class="lg:col-span-5 space-y-3 lg:pt-16">
+        <ul class="space-y-3">
+          <li class="flex gap-3 bg-white border border-slate-200 rounded-xl p-4"><span class="text-emerald-700 font-mono" aria-hidden="true">▤</span><div><p class="font-semibold text-slate-900">294 corridors × 11 opérateurs</p><p class="text-sm text-slate-500">Montants indicatifs comparés à périmètre constant.</p></div></li>
+          <li class="flex gap-3 bg-white border border-slate-200 rounded-xl p-4"><span class="text-emerald-700 font-mono" aria-hidden="true">◷</span><div><p class="font-semibold text-slate-900">Historique &amp; snapshots</p><p class="text-sm text-slate-500">Comparez deux dates, deux opérateurs, deux couloirs.</p></div></li>
+          <li class="flex gap-3 bg-white border border-slate-200 rounded-xl p-4"><span class="text-emerald-700 font-mono" aria-hidden="true">↘</span><div><p class="font-semibold text-slate-900">Dégressivité selon le montant</p><p class="text-sm text-slate-500">Le coût en % recule quand le ticket grandit : mesuré, pas supposé.</p></div></li>
+          <li class="flex gap-3 bg-white border border-slate-200 rounded-xl p-4"><span class="text-emerald-700 font-mono" aria-hidden="true">⇄</span><div><p class="font-semibold text-slate-900">Coûts bancaires / SWIFT par couloir</p><p class="text-sm text-slate-500">Le repère de change et le benchmark, corridor par corridor.</p></div></li>
+          <li class="flex gap-3 bg-white border border-slate-200 rounded-xl p-4"><span class="text-emerald-700 font-mono" aria-hidden="true">⤓</span><div><p class="font-semibold text-slate-900">Export CSV</p><p class="text-sm text-slate-500">Vos extractions, prêtes pour vos modèles.</p></div></li>
+          <li class="flex gap-3 bg-white border border-slate-200 rounded-xl p-4"><span class="text-emerald-700 font-mono" aria-hidden="true">{ }</span><div><p class="font-semibold text-slate-900">API à la demande</p><p class="text-sm text-slate-500">Plus tard ou sur demande, selon votre intégration.</p></div></li>
+        </ul>
+        <a href="/XaalyaData.html?source=USD&amp;target=NGN&amp;amount=1000" class="dp-live-link inline-block px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+          Ouvrir le dashboard : <span data-dp="live-label">USD → NGN, 1 000 $</span> <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Les 4 produits -->
+  <section id="indices" class="border-t border-slate-200" aria-labelledby="dp-indices-titre">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-12 space-y-8">
+      <div class="max-w-3xl space-y-3">
+        <p class="text-xs font-mono uppercase tracking-wider text-emerald-700">02 · Les 4 produits</p>
+        <h2 id="dp-indices-titre" class="text-2xl sm:text-3xl font-black text-slate-900">Quatre indices, quatre questions métier</h2>
+        <p class="text-slate-600">Cost Index et Build Index lancent le Top Corridor ; 12 corridors sont visibles sur le comparateur Xaalya. Les exemples chiffrés ci-dessous sont étiquetés comme tels.</p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+        <!-- Cost Index -->
+        <article class="bg-white border border-slate-200 border-t-2 border-t-emerald-500 rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-xl font-bold text-slate-900">Xaalya Cost Index</h3>
+            <span class="font-mono text-sm text-slate-500">01</span>
+          </div>
+          <p class="text-sm text-slate-600">Mesure le coût total réel d'un envoi, frais affichés + marge de change cachée, en % du montant, par corridor et par jour. <span class="font-mono text-slate-700">Coût total % = (Frais + Marge FX) / Montant × 100</span>.</p>
+          <p class="text-xs text-slate-500"><span class="font-semibold text-slate-700">Pour qui · </span>Banques, fintechs, opérateurs de transfert, institutions qui suivent l'objectif ODD 10.c (3 %).</p>
+          <dl class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">Cost Index de l'exemple</dt><dd class="font-mono font-black text-emerald-700 text-lg">3,61 %</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">frais affichés (2,99 $)</dt><dd class="font-mono font-bold text-slate-900">1,50 %</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">marge FX cachée</dt><dd class="font-mono font-bold text-sky-700">2,11 %</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">NGN reçus estimés</dt><dd class="font-mono font-bold text-slate-900" data-dp="cost-received">…</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 col-span-2 sm:col-span-1 flex flex-col-reverse"><dt class="text-2xs text-slate-500">NGN au taux médian</dt><dd class="font-mono font-bold text-slate-700" data-dp="cost-market">…</dd></div>
+          </dl>
+          <figure class="dp-chart bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <figcaption class="text-2xs font-mono uppercase tracking-wider text-slate-500 mb-3">Coût total % par acteur (schéma d'exemple)</figcaption>
+            <div class="flex items-end gap-4 h-36" role="img" aria-label="Exemple : opérateur A 2,90 % (0,50 de frais, 2,40 de marge), opérateur B 3,61 % (1,50 et 2,11), opérateur C 5,20 % (2,00 et 3,20), banque 9,80 % (7,50 et 2,30).">
+              <div class="flex-1 h-full flex flex-col justify-end"><div class="dp-bar flex flex-col justify-end rounded-t-md overflow-hidden" style="--i:0;height:29.6%"><div class="bg-sky-500" style="height:82.8%"></div><div class="bg-emerald-600" style="height:17.2%"></div></div></div>
+              <div class="flex-1 h-full flex flex-col justify-end"><div class="dp-bar flex flex-col justify-end rounded-t-md overflow-hidden" style="--i:1;height:36.8%"><div class="bg-sky-500" style="height:58.4%"></div><div class="bg-emerald-600" style="height:41.6%"></div></div></div>
+              <div class="flex-1 h-full flex flex-col justify-end"><div class="dp-bar flex flex-col justify-end rounded-t-md overflow-hidden" style="--i:2;height:53.1%"><div class="bg-sky-500" style="height:61.5%"></div><div class="bg-emerald-600" style="height:38.5%"></div></div></div>
+              <div class="flex-1 h-full flex flex-col justify-end"><div class="dp-bar flex flex-col justify-end rounded-t-md overflow-hidden" style="--i:3;height:100%"><div class="bg-sky-500" style="height:23.5%"></div><div class="bg-emerald-600" style="height:76.5%"></div></div></div>
+            </div>
+            <div class="flex gap-4 mt-2 text-2xs font-mono text-slate-500 text-center" aria-hidden="true">
+              <span class="flex-1">Op. A<br>2,90 %</span><span class="flex-1">Op. B<br>3,61 %</span><span class="flex-1">Op. C<br>5,20 %</span><span class="flex-1">Banque<br>9,80 %</span>
+            </div>
+            <div class="flex flex-wrap gap-4 mt-3 text-2xs text-slate-600" aria-hidden="true">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>Frais affichés</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500"></span>Marge FX cachée</span>
+            </div>
+          </figure>
+          <p class="text-sm text-slate-600"><span class="font-semibold text-slate-800">Exemple chiffré : </span>200 $ États-Unis → Nigeria : 2,99 $ de frais, 2,11 % de marge FX, soit 3,61 % de coût total : <span data-dp="cost-sentence">… NGN reçus au lieu de … au taux médian</span>.</p>
+          <blockquote class="border-l-2 border-emerald-500 pl-3 text-sm italic text-slate-700">« Le prix affiché n'est pas le prix payé. Le Cost Index montre l'écart, chaque jour. »</blockquote>
+          <a href="/XaalyaData.html?source=USD&amp;target=NGN&amp;amount=1000" class="dp-live-link mt-auto inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:text-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded">Voir les données en direct <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <!-- Build Index -->
+        <article class="bg-white border border-slate-200 border-t-2 border-t-teal-500 rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-xl font-bold text-slate-900">Xaalya Build Index</h3>
+            <span class="font-mono text-sm text-slate-500">02</span>
+          </div>
+          <p class="text-sm text-slate-600">Mesure l'intensité des envois diaspora destinés à la construction et à l'immobilier, par corridor et par mois, à partir des simulations de gros montants (plus de 1 000 $).</p>
+          <p class="text-xs text-slate-500"><span class="font-semibold text-slate-700">Pour qui · </span>Promoteurs, négoces de matériaux, banques crédit habitat, assurances construction, notaires.</p>
+          <dl class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">Build Score de l'exemple</dt><dd class="font-mono font-black text-teal-700 text-lg">71/100</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">ticket chantier médian</dt><dd class="font-mono font-bold text-slate-900">1 850 $</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">construction progressive</dt><dd class="font-mono font-bold text-slate-900">64 %</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">tranche observée</dt><dd class="font-mono font-bold text-slate-900">&gt; 1 000 $</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 col-span-2 sm:col-span-1 flex flex-col-reverse"><dt class="text-2xs text-slate-500">pic, saison sèche</dt><dd class="font-mono font-bold text-slate-900">nov.-fév.</dd></div>
+          </dl>
+          <figure class="dp-chart bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <figcaption class="text-2xs font-mono uppercase tracking-wider text-slate-500 mb-3">Gros envois par mois (schéma d'exemple)</figcaption>
+            <div class="flex items-end gap-1.5 h-36" role="img" aria-label="Exemple sur 12 mois : gros envois au plus haut de novembre à février, au plus bas de juin à août (saison des pluies).">
+              <div class="dp-bar flex-1 rounded-t bg-teal-500" style="--i:0;height:92%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-teal-500" style="--i:1;height:85%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-teal-500/60" style="--i:2;height:70%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-teal-500/60" style="--i:3;height:60%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-teal-500/60" style="--i:4;height:55%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-slate-300" style="--i:5;height:45%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-slate-300" style="--i:6;height:40%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-slate-300" style="--i:7;height:42%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-teal-500/60" style="--i:8;height:58%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-teal-500/60" style="--i:9;height:72%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-teal-500" style="--i:10;height:95%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-teal-500" style="--i:11;height:100%"></div>
+            </div>
+            <div class="flex gap-1.5 mt-2 text-2xs font-mono text-slate-500 text-center" aria-hidden="true">
+              <span class="flex-1">J</span><span class="flex-1">F</span><span class="flex-1">M</span><span class="flex-1">A</span><span class="flex-1">M</span><span class="flex-1">J</span><span class="flex-1">J</span><span class="flex-1">A</span><span class="flex-1">S</span><span class="flex-1">O</span><span class="flex-1">N</span><span class="flex-1">D</span>
+            </div>
+          </figure>
+          <p class="text-sm text-slate-600"><span class="font-semibold text-slate-800">Exemple chiffré : </span>Build Score 71/100, ticket chantier médian de 1 850 $, 64 % en construction progressive, avec un pic de novembre à février, en saison sèche.</p>
+          <blockquote class="border-l-2 border-teal-500 pl-3 text-sm italic text-slate-700">« Les chantiers diaspora se financent par virements. Le Build Index dit où, et quand. »</blockquote>
+          <a href="/XaalyaData.html?source=USD&amp;target=NGN&amp;amount=1000" class="dp-live-link mt-auto inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:text-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded">Voir les données en direct <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <!-- Family Index -->
+        <article class="bg-white border border-slate-200 border-t-2 border-t-cyan-500 rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-xl font-bold text-slate-900">Xaalya Family Index</h3>
+            <span class="font-mono text-sm text-slate-500">03</span>
+          </div>
+          <p class="text-sm text-slate-600">Mesure la régularité, l'intensité et la saisonnalité du soutien familial diaspora, par corridor et par semaine, sur les montants de 30 à 400 $.</p>
+          <p class="text-xs text-slate-500"><span class="font-semibold text-slate-700">Pour qui · </span>Assurances santé, obsèques / rapatriement, micro-assurance.</p>
+          <dl class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">Family Score de l'exemple</dt><dd class="font-mono font-black text-cyan-700 text-lg">78/100</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">ticket familial médian</dt><dd class="font-mono font-bold text-slate-900">180 $</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">d'envois récurrents</dt><dd class="font-mono font-bold text-slate-900">68 %</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">tranche observée</dt><dd class="font-mono font-bold text-slate-900">30-400 $</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 col-span-2 sm:col-span-1 flex flex-col-reverse"><dt class="text-2xs text-slate-500">rentrée · déc. · Tabaski</dt><dd class="font-mono font-bold text-slate-900">3 pics</dd></div>
+          </dl>
+          <figure class="dp-chart bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <figcaption class="text-2xs font-mono uppercase tracking-wider text-slate-500 mb-3">Soutien familial par mois (schéma d'exemple)</figcaption>
+            <div class="flex items-end gap-1.5 h-36" role="img" aria-label="Exemple sur 12 mois : soutien familial régulier, creux en janvier, pics à la Tabaski (mai), à la rentrée (septembre) et en décembre.">
+              <div class="dp-bar flex-1 rounded-t bg-slate-300" style="--i:0;height:58%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-500/55" style="--i:1;height:70%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-500/55" style="--i:2;height:73%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-500/55" style="--i:3;height:72%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-500" style="--i:4;height:88%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-500/55" style="--i:5;height:75%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-500/55" style="--i:6;height:70%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-500/55" style="--i:7;height:80%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-500" style="--i:8;height:100%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-500/55" style="--i:9;height:74%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-500/55" style="--i:10;height:72%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-500" style="--i:11;height:95%"></div>
+            </div>
+            <div class="flex gap-1.5 mt-2 text-2xs font-mono text-slate-500 text-center" aria-hidden="true">
+              <span class="flex-1">J</span><span class="flex-1">F</span><span class="flex-1">M</span><span class="flex-1">A</span><span class="flex-1">M</span><span class="flex-1">J</span><span class="flex-1">J</span><span class="flex-1">A</span><span class="flex-1">S</span><span class="flex-1">O</span><span class="flex-1">N</span><span class="flex-1">D</span>
+            </div>
+          </figure>
+          <p class="text-sm text-slate-600"><span class="font-semibold text-slate-800">Exemple chiffré : </span>Family Score 78/100, ticket familial médian de 180 $, 68 % d'envois récurrents, pics à la rentrée, en décembre et à la Tabaski.</p>
+          <blockquote class="border-l-2 border-cyan-500 pl-3 text-sm italic text-slate-700">« Le soutien familial est un flux régulier, pas un événement. Mesurez sa cadence. »</blockquote>
+          <a href="/XaalyaData.html?source=USD&amp;target=NGN&amp;amount=1000" class="dp-live-link mt-auto inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 hover:text-cyan-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded">Voir les données en direct <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <!-- Travel Signal -->
+        <article class="bg-white border border-slate-200 border-t-2 border-t-sky-500 rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-xl font-bold text-slate-900">Xaalya Travel Signal</h3>
+            <span class="font-mono text-sm text-slate-500">04</span>
+          </div>
+          <p class="text-sm text-slate-600">Détecte 4 à 6 semaines à l'avance les hausses de transferts qui annoncent un voyage, sur les montants de 400 à 1 500 $.</p>
+          <p class="text-xs text-slate-500"><span class="font-semibold text-slate-700">Pour qui · </span>Compagnies aériennes, agences de voyage, hôtels et locations, assurances voyage.</p>
+          <dl class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">Travel Signal de l'exemple</dt><dd class="font-mono font-black text-sky-700 text-lg">82/100</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">ticket pré-voyage</dt><dd class="font-mono font-bold text-slate-900">320 $</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">tranche observée</dt><dd class="font-mono font-bold text-slate-900">400-1 500 $</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 flex flex-col-reverse"><dt class="text-2xs text-slate-500">d'avance sur le départ</dt><dd class="font-mono font-bold text-slate-900">4-6 sem.</dd></div>
+            <div class="bg-slate-50 rounded-lg p-2.5 col-span-2 sm:col-span-1 flex flex-col-reverse"><dt class="text-2xs text-slate-500">fenêtre de pic</dt><dd class="font-mono font-bold text-slate-900">18-28 déc.</dd></div>
+          </dl>
+          <figure class="dp-chart bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <figcaption class="text-2xs font-mono uppercase tracking-wider text-slate-500 mb-3">Envois de 400 à 1 500 $ par semaine (schéma d'exemple)</figcaption>
+            <div class="flex items-end gap-2 h-36" role="img" aria-label="Exemple sur 8 semaines : les envois de 400 à 1 500 dollars montent de semaine en semaine et culminent une semaine avant la fenêtre de départ.">
+              <div class="dp-bar flex-1 rounded-t bg-slate-300" style="--i:0;height:29%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-slate-300" style="--i:1;height:33%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-sky-500/40" style="--i:2;height:40%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-sky-500/55" style="--i:3;height:53%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-sky-500/70" style="--i:4;height:69%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-sky-500/85" style="--i:5;height:84%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-sky-500" style="--i:6;height:100%"></div>
+              <div class="dp-bar flex-1 rounded-t bg-cyan-400" style="--i:7;height:78%"></div>
+            </div>
+            <div class="flex gap-2 mt-2 text-2xs font-mono text-slate-500 text-center" aria-hidden="true">
+              <span class="flex-1">S−7</span><span class="flex-1">S−6</span><span class="flex-1">S−5</span><span class="flex-1">S−4</span><span class="flex-1">S−3</span><span class="flex-1">S−2</span><span class="flex-1">S−1</span><span class="flex-1 text-cyan-700">Départ</span>
+            </div>
+          </figure>
+          <p class="text-sm text-slate-600"><span class="font-semibold text-slate-800">Exemple chiffré : </span>Travel Signal 82/100, ticket pré-voyage de 320 $, fenêtre de pic du 18 au 28 décembre, détectée 4 à 6 semaines avant.</p>
+          <blockquote class="border-l-2 border-sky-500 pl-3 text-sm italic text-slate-700">« Avant de réserver un billet, on envoie de l'argent. Le signal arrive avant le passager. »</blockquote>
+          <a href="/XaalyaData.html?source=USD&amp;target=NGN&amp;amount=1000" class="dp-live-link mt-auto inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:text-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded">Voir les données en direct <span aria-hidden="true">↗</span></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Comparatif -->
+  <section id="comparatif" class="border-t border-slate-200 bg-sky-50/80" aria-labelledby="dp-comparatif-titre">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-12 space-y-6">
+      <div class="space-y-3">
+        <p class="text-xs font-mono uppercase tracking-wider text-emerald-700">03 · Comparatif</p>
+        <h2 id="dp-comparatif-titre" class="text-2xl sm:text-3xl font-black text-slate-900">Quel indice pour quelle décision ?</h2>
+      </div>
+      <div class="overflow-x-auto bg-white border border-slate-200 rounded-2xl">
+        <table class="w-full min-w-[720px] text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+              <th scope="col" class="py-3 px-4">Produit</th>
+              <th scope="col" class="py-3 px-4">Question à laquelle il répond</th>
+              <th scope="col" class="py-3 px-4">Fréquence</th>
+              <th scope="col" class="py-3 px-4">Montants</th>
+              <th scope="col" class="py-3 px-4">Acheteur principal</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-600">
+            <tr><th scope="row" class="py-3 px-4 font-semibold text-emerald-700">Xaalya Cost Index</th><td class="py-3 px-4">Combien coûte vraiment cet envoi, marge cachée incluse ?</td><td class="py-3 px-4">Par jour</td><td class="py-3 px-4 font-mono">Tous montants</td><td class="py-3 px-4">Banques, fintechs, opérateurs</td></tr>
+            <tr><th scope="row" class="py-3 px-4 font-semibold text-teal-700">Xaalya Build Index</th><td class="py-3 px-4">Où la diaspora finance-t-elle la construction, et quand ?</td><td class="py-3 px-4">Par mois</td><td class="py-3 px-4 font-mono">&gt; 1 000 $</td><td class="py-3 px-4">Promoteurs, matériaux, crédit habitat</td></tr>
+            <tr><th scope="row" class="py-3 px-4 font-semibold text-cyan-700">Xaalya Family Index</th><td class="py-3 px-4">À quel rythme le soutien familial arrive-t-il ?</td><td class="py-3 px-4">Par semaine</td><td class="py-3 px-4 font-mono">30-400 $</td><td class="py-3 px-4">Assurances santé &amp; micro-assurance</td></tr>
+            <tr><th scope="row" class="py-3 px-4 font-semibold text-sky-700">Xaalya Travel Signal</th><td class="py-3 px-4">Quels voyages se préparent dans 4 à 6 semaines ?</td><td class="py-3 px-4">Signal anticipé</td><td class="py-3 px-4 font-mono">400-1 500 $</td><td class="py-3 px-4">Aérien, voyage, hôtellerie</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Pour qui -->
+  <section id="pour-qui" class="border-t border-slate-200" aria-labelledby="dp-pourqui-titre">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-12 space-y-6">
+      <div class="space-y-3">
+        <p class="text-xs font-mono uppercase tracking-wider text-emerald-700">04 · Pour qui</p>
+        <h2 id="dp-pourqui-titre" class="text-2xl sm:text-3xl font-black text-slate-900">Ceux qui vivent de ces flux, sans les voir</h2>
+      </div>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <li class="bg-white border border-slate-200 rounded-2xl p-5"><p class="font-semibold text-slate-900">Opérateur financier</p><p class="text-sm text-slate-500 mt-2">Positionnez vos frais et votre marge face aux 10 autres opérateurs du corridor, chaque jour.</p></li>
+        <li class="bg-white border border-slate-200 rounded-2xl p-5"><p class="font-semibold text-slate-900">Immobilier &amp; construction</p><p class="text-sm text-slate-500 mt-2">Ciblez les corridors où le ticket chantier monte avant la saison sèche.</p></li>
+        <li class="bg-white border border-slate-200 rounded-2xl p-5"><p class="font-semibold text-slate-900">Assurance</p><p class="text-sm text-slate-500 mt-2">Alignez vos offres santé, obsèques et micro-assurance sur la cadence réelle du soutien familial.</p></li>
+        <li class="bg-white border border-slate-200 rounded-2xl p-5"><p class="font-semibold text-slate-900">Aérien &amp; voyage</p><p class="text-sm text-slate-500 mt-2">Voyez la demande diaspora se former 4 à 6 semaines avant le départ.</p></li>
+      </ul>
+      <p class="text-xs text-slate-500"><span class="text-emerald-700 font-semibold">Zero-trace :</span> agrégé, sans donnée personnelle.</p>
+    </div>
+  </section>
+
+  <!-- 05 FAQ -->
+  <section id="faq" class="border-t border-slate-200 bg-emerald-50/70" aria-labelledby="dp-faq-titre">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-12">
+      <div class="space-y-6 max-w-4xl">
+      <div class="space-y-3">
+        <p class="text-xs font-mono uppercase tracking-wider text-emerald-700">05 · FAQ</p>
+        <h2 id="dp-faq-titre" class="text-2xl sm:text-3xl font-black text-slate-900">Les questions qu'on nous pose</h2>
+      </div>
+      <div class="space-y-3">
+        <details class="dp-faq group bg-white border border-slate-200 rounded-xl" open>
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none p-4 font-semibold text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl">Quelle différence avec le RPW de la Banque mondiale ?<span class="dp-faq-icon text-emerald-700 text-xl leading-none transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-4 pb-4 text-sm text-slate-600">Le Remittance Prices Worldwide publie des moyennes trimestrielles. Xaalya Data Pro mesure les corridors chaque jour : vous voyez le coût bouger quand un opérateur ajuste ses frais ou sa marge, pas trois mois plus tard.</p>
+        </details>
+        <details class="dp-faq group bg-white border border-slate-200 rounded-xl">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none p-4 font-semibold text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl">Utilisez-vous des données personnelles ?<span class="dp-faq-icon text-emerald-700 text-xl leading-none transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-4 pb-4 text-sm text-slate-600">Non. Xaalya ne garde que des compteurs agrégés : jour, corridor et tranche de montant. Pas d'adresse IP, pas de cookie, pas d'identifiant, pas de montant exact. On sait combien d'envois de 100 à 200 $ ont été simulés un mardi sur un corridor, jamais qui les a simulés.</p>
+        </details>
+        <details class="dp-faq group bg-white border border-slate-200 rounded-xl">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none p-4 font-semibold text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl">Comment récupère-t-on les données : CSV ou API ?<span class="dp-faq-icon text-emerald-700 text-xl leading-none transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-4 pb-4 text-sm text-slate-600">L'accès Data Pro comprend l'export CSV des corridors, opérateurs et montants que vous suivez. Une API est prévue plus tard, ou à la demande selon votre intégration.</p>
+        </details>
+        <details class="dp-faq group bg-white border border-slate-200 rounded-xl">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none p-4 font-semibold text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl">Le naira et le cedi flottent : quel taux sert de référence ?<span class="dp-faq-icon text-emerald-700 text-xl leading-none transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-4 pb-4 text-sm text-slate-600">Le taux médian du marché du jour, agrégé à partir de sources publiques ouvertes. Pour les francs CFA (XOF, XAF), la parité fixe de 655,957 pour 1 € sert de référence : l'écart mesuré y est alors entièrement fait de frais et de marge de change.</p>
+        </details>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appel à l'action -->
+  <section class="border-t border-slate-200" aria-labelledby="dp-acces-titre">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-12">
+      <div class="bg-gradient-to-br from-emerald-50 to-sky-50 border border-emerald-200 rounded-2xl p-6 sm:p-8 space-y-6">
+        <p class="text-xs font-mono uppercase tracking-wider text-emerald-700">Accès Data Pro / Export CSV</p>
+        <h2 id="dp-acces-titre" class="text-2xl sm:text-3xl font-black text-slate-900">Commencez par les données. Demandez ensuite vos corridors.</h2>
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <li class="bg-slate-50 border border-slate-200 rounded-xl p-4"><p class="font-mono text-emerald-700 font-semibold">1 · Voir</p><p class="text-sm text-slate-600 mt-1">Ouvrez l'exemple <span data-dp="live-label">USD → NGN, 1 000 $</span>, au taux médian du jour.</p></li>
+          <li class="bg-slate-50 border border-slate-200 rounded-xl p-4"><p class="font-mono text-emerald-700 font-semibold">2 · Choisir</p><p class="text-sm text-slate-600 mt-1">Repérez vos corridors parmi les 294, dont les 12 visibles sur le comparateur.</p></li>
+          <li class="bg-slate-50 border border-slate-200 rounded-xl p-4"><p class="font-mono text-emerald-700 font-semibold">3 · Exporter</p><p class="text-sm text-slate-600 mt-1">Accès Data Pro avec export CSV ; API plus tard ou à la demande.</p></li>
+        </ol>
+        <div class="flex flex-wrap gap-3">
+          <a href="/XaalyaData.html?source=USD&amp;target=NGN&amp;amount=1000" class="dp-live-link inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">Voir les données en direct <span aria-hidden="true">↗</span></a>
+          <a href="/XaalyaData.html#b2b-contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">Demander un accès Data Pro / Export CSV</a>
+        </div>
+        <p class="text-xs text-slate-500">Les chiffres présentés sur cette page sont des exemples, sauf la conversion au taux médian du jour. Méthodologie Chow-Lin, séries BAD, BCEAO (UEMOA) et BEAC (CEMAC).</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-navy-800 bg-navy-900 py-6 text-sm text-navy-400">
+  <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <p data-i18n="footer_copy">© 2026 Xaalya. Tous droits réservés.</p>
+    <nav aria-label="Informations légales" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-i18n-aria="footerAria">
+      <a href="/contact.html" data-i18n="footer_contact" class="text-navy-300 hover:text-emerald-400 transition-colors">Contact</a>
+      <span aria-hidden="true" class="text-navy-600">|</span>
+      <a href="/transparence.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_transp">Transparence &amp; mentions légales</a>
+      <span aria-hidden="true" class="text-navy-600">|</span>
+      <a href="/confidentialite.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_privacy">Confidentialité</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/data-pro.js" defer></script>
+<script src="/lang-detect.js"></script>
+<script src="/i18n.js"></script>
+<script src="/ticker.js" defer></script>
+<script src="/menu.js" defer></script>
+<script src="/select-popup.js" defer></script>
+<script src="/back-to-top.js" defer></script>
+</body>
+</html>

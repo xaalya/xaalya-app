@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | Mhinduro dzevanogara kunze kwenyika nekuendesa kwakasimbiswa",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | Mhinduro dzevanogara kunze kwenyika nekuendesa kwakasimbiswa",
+ "pageName": "xaalyaStore",
  "t005": "Mhinduro chaidzo dzemapurojekiti ako nevadiwa vako kumusha",
  "t006": "Mavhavhacha akatarwa asingachinjirwe kumari, hutano hwemhuri, kubatana, bhangi/inshuwarenzi, zvivakwa nerwendo. Xaalya inongoita sewindo rakazvimirira uye inokuendesa zvakananga kune mupi webasa ane chekuita.",
  "t007": "<span>Maitiro asina divi 100%:</span> hapana muripo unopfuura neXaalya, kuendesa zvakananga.",
  "t008": "Nzira iri kushanda",
  "t009": "Huwandu hwereferenzi (hazvimanikidzwi)",
  "t010": "Tsvaga chido kana mupi webasa",
- "t011": "Xaalya muenzanisi akazvimirira. Zvinongedzo zviri muXaalya Store zvinoenda kumapuratifomu epamutemo evapi vebasa vakanyorwa.",
+ "t011": "Xaalya muenzanisi akazvimirira. Zvinongedzo zviri muxaalyaStore zvinoenda kumapuratifomu epamutemo evapi vebasa vakanyorwa.",
  "t012": "Hapana mari inopfuura neXaalya.",
  "st_cat_all": "Mhinduro dzese",
  "st_cat_besoins_courants": "Zvinodiwa zuva nezuva",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "Sarudza mudyidzani wehutano:",
  "st_ui_acceder": "Enda kumhinduro",
  "st_ui_signaux": "Zviratidzo zvechido zvakanyorwa (nguva yemuno): {n}",
- "st_ui_tabs_aria": "Zvikamu zveXaalya Store"
+ "st_ui_tabs_aria": "Zvikamu zvexaalyaStore"
 }

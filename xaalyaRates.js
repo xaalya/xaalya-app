@@ -119,7 +119,7 @@
           ${netDisplay}
         </div>
         <div class="pt-2">
-          <button type="button" id="xaalya-net-audio-btn" onclick="listenEstimateNow()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Écouter l'estimation nette">
+          <button type="button" id="xaalya-net-audio-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Écouter l'estimation nette">
             <span aria-hidden="true">🔊</span>
             <span id="xaalya-net-audio-label">${getRatesI18n().listenEstimateLabel || getRatesI18n().netTitle}</span>
           </button>
@@ -739,7 +739,7 @@ function estimateChowLinNetForProfile(profile, amount, refRate, corridorKey, rat
   function loadRatesData() {
     if (window.__XAALYA_RATES_CACHE__) return Promise.resolve(window.__XAALYA_RATES_CACHE__);
     if (!ratesRequest) {
-      ratesRequest = fetch(`rates.json?day=${getDailyMidnightGmtStamp().slice(0, 10)}`, { cache: "no-store" })
+      ratesRequest = fetch(`/rates.json?day=${getDailyMidnightGmtStamp().slice(0, 10)}`, { cache: "no-store" })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (data) window.__XAALYA_RATES_CACHE__ = data;

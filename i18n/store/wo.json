@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | Pexe yu doomi réew yi dëkk bitim réew ak yoon yu ñu seet",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | Pexe yu doomi réew yi dëkk bitim réew ak yoon yu ñu seet",
+ "pageName": "xaalyaStore",
  "t005": "Pexe yu dëggu ngir say naal ak sa mbokk ci réew mi",
  "t006": "Ay bon yu ñu jagleel te duñu leen mën a soppi xaalis, wérgi-yaramu njaboot, jokkoo, bànk/assurance, kër ak tukki. Xaalya mooy wonekaay bu moom boppam rekk te dafay yóbbu la ci saa si ci ki ko laal.",
  "t007": "<span>Doxalin bu dul topp kenn 100 %:</span> benn fey du jaar ci Xaalya, yóbbu ci saa si.",
  "t008": "Yoon wiy dox",
  "t009": "Xaalisu référence (soxlawul)",
  "t010": "Seet aajo walla ki joxe liggéey",
- "t011": "Xaalya méngalekat bu moom boppam la. Lien yi nekk ci Xaalya Store dañuy yóbbu ci barab yu dëgg yu ñi ñu bind.",
+ "t011": "Xaalya méngalekat bu moom boppam la. Lien yi nekk ci xaalyaStore dañuy yóbbu ci barab yu dëgg yu ñi ñu bind.",
  "t012": "Benn xaalis du jaar ci Xaalya.",
  "st_cat_all": "Saafara yépp",
  "st_cat_besoins_courants": "Soxla yu bés bu nekk",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "Tànnal ki nuy liggéeyandoo ci wér-gi-yaram:",
  "st_ui_acceder": "Dem ci saafara bi",
  "st_ui_signaux": "Màndargay bëgg yu ñu bind (diir bu barab): {n}",
- "st_ui_tabs_aria": "Xeeti Xaalya Store"
+ "st_ui_tabs_aria": "Xeeti xaalyaStore"
 }

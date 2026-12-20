@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | Biyano mpo na bana mboka ya libanda mpe ba lien oyo etalami",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | Biyano mpo na bana mboka ya libanda mpe ba lien oyo etalami",
+ "pageName": "xaalyaStore",
  "t005": "Biyano ya solo mpo na mikano na yo mpe bato na yo na mboka",
  "t006": "Ba bon oyo ekabolami oyo ekoki kobongwana mbongo te, bokolongono ya libota, masolo, banki/assurance, bandako mpe mobembo. Xaalya ezali kaka lokola esika ya kolakisa ya sembo mpe etindaka yo mbala moko epai ya mopesi-mosala oyo atalami.",
  "t007": "<span>Ndenge oyo epondaka moto te 100 %:</span> mbongo moko te elekaka na Xaalya, kotinda mbala moko.",
  "t008": "Nzela oyo ezali kosala",
  "t009": "Mbongo ya référence (ezali na ntina te)",
  "t010": "Luka bosenga to mopesi-mosala",
- "t011": "Xaalya ezali mokokanisi ya lipanda. Ba lien oyo ezali na Xaalya Store ekendaka na ba site ya solo ya bapesi-mosala oyo bakomami.",
+ "t011": "Xaalya ezali mokokanisi ya lipanda. Ba lien oyo ezali na xaalyaStore ekendaka na ba site ya solo ya bapesi-mosala oyo bakomami.",
  "t012": "Mbongo moko te elekaka na Xaalya.",
  "st_cat_all": "Biyano nyonso",
  "st_cat_besoins_courants": "Bamposa ya mokolo na mokolo",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "Pona moninga ya bokolongono:",
  "st_ui_acceder": "Kende na eyano",
  "st_ui_signaux": "Bilembo ya mposa oyo ekomami (session ya esika): {n}",
- "st_ui_tabs_aria": "Mitindo ya Xaalya Store"
+ "st_ui_tabs_aria": "Mitindo ya xaalyaStore"
 }

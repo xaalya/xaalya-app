@@ -19,6 +19,11 @@
 //    Un dictionnaire commun (/i18n/commun/<langue>.json : menu, pied de page, formulaire de
 //    contact) est chargé avec celui de la page ; une clé de la page l'emporte sur la clé commune.
 //    Attributs traduits : data-i18n-aria (aria-label), data-i18n-ph (placeholder), data-i18n-title (title).
+//
+// Copies traduites (/fr/, /en/, /de/... produites par npm run build:site) : <html data-lang-fixed>.
+// Le texte est déjà dans la langue de l'adresse : rien n'est réappliqué au chargement, seul le
+// dictionnaire est chargé pour les messages des scripts (XaalyaI18n.texte). Choisir une autre
+// langue mène à la copie de cette langue (lien hreflang de la page), ou à la page d'origine.
 (function () {
   const SUPPORTED_LANGS = ["fr", "en", "zu", "ln", "sn", "de", "ar", "pt", "es", "zh", "it", "sw", "am", "yo", "ha", "wo", "bm"];
   const STORAGE_KEY = "xaalya-lang";
@@ -26,7 +31,8 @@
 
   const racine = document.documentElement;
   const PAGE = racine.getAttribute("data-i18n-page");
-  const LANGUE_SOURCE = (racine.getAttribute("lang") || "fr").slice(0, 2);
+  const LANGUE_FIXE = racine.getAttribute("data-lang-fixed");
+  const LANGUE_SOURCE = (racine.getAttribute(LANGUE_FIXE ? "data-lang-source" : "lang") || "fr").slice(0, 2);
 
   function getDictionary(lang) {
     // eslint-disable-next-line no-undef
@@ -200,8 +206,44 @@
 
   window.XaalyaI18n = { rendreTraduction, texte };
 
-  // En mode « page », la page n'a aucun script intégré : on branche le sélecteur et la détection ici.
-  if (PAGE) {
+  /** Adresse de la copie dans une langue (lien hreflang de la page), sinon de la page d'origine. */
+  function adressePourLangue(lang) {
+    const lien = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`) || document.querySelector('link[rel="alternate"][hreflang="x-default"]');
+    if (!lien) return null;
+    try {
+      const url = new URL(lien.getAttribute("href"), window.location.href);
+      return url.pathname + window.location.search + window.location.hash;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function demarrerLangueFixe() {
+    const select = document.getElementById("language-select");
+    if (select) {
+      select.value = LANGUE_FIXE;
+      select.addEventListener("change", () => {
+        synchroniserSelecteur(select.value, true);
+        const cible = adressePourLangue(select.value);
+        if (cible && select.value !== LANGUE_FIXE) window.location.assign(cible);
+      });
+    }
+    const annoncer = () => document.dispatchEvent(new CustomEvent("xaalya:langue", { detail: { lang: LANGUE_FIXE } }));
+    if (PAGE && LANGUE_FIXE !== LANGUE_SOURCE) {
+      chargerDictionnairePage(LANGUE_FIXE).then((dict) => {
+        dictionnaireActif = dict;
+        annoncer();
+      });
+    } else annoncer();
+  }
+
+  window.XaalyaI18n.adressePourLangue = adressePourLangue;
+
+  if (LANGUE_FIXE) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrerLangueFixe);
+    else demarrerLangueFixe();
+  } else if (PAGE) {
+    // En mode « page », la page n'a aucun script intégré : on branche le sélecteur et la détection ici.
     const demarrer = () => {
       const select = document.getElementById("language-select");
       if (select) select.addEventListener("change", () => setLanguage(select.value, true));

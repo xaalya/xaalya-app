@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | Ojútùú fún àwọn ọmọ òkè òkun àti ìtọ́sọ́nà tí a fìdí rẹ̀ múlẹ̀",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | Ojútùú fún àwọn ọmọ òkè òkun àti ìtọ́sọ́nà tí a fìdí rẹ̀ múlẹ̀",
+ "pageName": "xaalyaStore",
  "t005": "Ojútùú gidi fún àwọn iṣẹ́ rẹ àti àwọn èèyàn rẹ nílé",
  "t006": "Àwọn ìwé ẹ̀bùn tí a yà sọ́tọ̀ tí a kò lè pààrọ̀ sí owó, ìlera ìdílé, ìsopọ̀, báǹkì/ìdánilójú, ilé àti ìrìn-àjò. Xaalya jẹ́ àfihàn òmìnira nìkan, ó sì ń darí rẹ tààrà sí olùpèsè tó yẹ.",
  "t007": "<span>Àwòṣe àìdásí 100%:</span> kò sí owó tó ń gba ọwọ́ Xaalya kọjá, ìtọ́sọ́nà tààrà.",
  "t008": "Ọ̀nà tó ń ṣiṣẹ́",
  "t009": "Iye ìtọ́kasí (kò pọn dandan)",
  "t010": "Wá àìní tàbí olùpèsè",
- "t011": "Xaalya jẹ́ afiwéra òmìnira. Àwọn ìjápọ̀ inú Xaalya Store ń darí sí àwọn pẹpẹ ìjọba ti àwọn olùpèsè tí a tò sílẹ̀.",
+ "t011": "Xaalya jẹ́ afiwéra òmìnira. Àwọn ìjápọ̀ inú xaalyaStore ń darí sí àwọn pẹpẹ ìjọba ti àwọn olùpèsè tí a tò sílẹ̀.",
  "t012": "Kò sí owó kankan tó ń gba ọwọ́ Xaalya kọjá.",
  "st_cat_all": "Gbogbo ojútùú",
  "st_cat_besoins_courants": "Àwọn àìní ojoojúmọ́",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "Yan alábàáṣiṣẹ́pọ̀ ìlera:",
  "st_ui_acceder": "Lọ sí ojútùú náà",
  "st_ui_signaux": "Àwọn àmì ìfẹ́ tí a kọ sílẹ̀ (ìgbà àdúgbò): {n}",
- "st_ui_tabs_aria": "Ẹ̀ka Xaalya Store"
+ "st_ui_tabs_aria": "Ẹ̀ka xaalyaStore"
 }
