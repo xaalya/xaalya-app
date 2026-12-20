@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html data-lang-source="fr" data-lang-fixed="ln" lang="ln" class="dark" data-i18n-page="XaalyaData">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="metaTitle">xaalyaData | Bilembo ya mbongo mpe bimekeli ya ba banki / SWIFT (B2B)</title>
+  <meta name="description" content="Ba données ya kolakisa mpe ba modèle ya bilembo kati ya ba banki, ekeseni na comparateur ya Xaalya mpo na bato nyonso. Esalemi mpo na kotalela ntalo…">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://xaalya.com/ln/XaalyaData"><link rel="alternate" hreflang="fr" href="https://xaalya.com/fr/XaalyaData"><link rel="alternate" hreflang="en" href="https://xaalya.com/en/XaalyaData"><link rel="alternate" hreflang="zu" href="https://xaalya.com/zu/XaalyaData"><link rel="alternate" hreflang="ln" href="https://xaalya.com/ln/XaalyaData"><link rel="alternate" hreflang="sn" href="https://xaalya.com/sn/XaalyaData"><link rel="alternate" hreflang="de" href="https://xaalya.com/de/XaalyaData"><link rel="alternate" hreflang="ar" href="https://xaalya.com/ar/XaalyaData"><link rel="alternate" hreflang="pt" href="https://xaalya.com/pt/XaalyaData"><link rel="alternate" hreflang="es" href="https://xaalya.com/es/XaalyaData"><link rel="alternate" hreflang="zh" href="https://xaalya.com/zh/XaalyaData"><link rel="alternate" hreflang="it" href="https://xaalya.com/it/XaalyaData"><link rel="alternate" hreflang="sw" href="https://xaalya.com/sw/XaalyaData"><link rel="alternate" hreflang="am" href="https://xaalya.com/am/XaalyaData"><link rel="alternate" hreflang="yo" href="https://xaalya.com/yo/XaalyaData"><link rel="alternate" hreflang="ha" href="https://xaalya.com/ha/XaalyaData"><link rel="alternate" hreflang="wo" href="https://xaalya.com/wo/XaalyaData"><link rel="alternate" hreflang="bm" href="https://xaalya.com/bm/XaalyaData"><link rel="alternate" hreflang="x-default" href="https://xaalya.com/XaalyaData">
+  <!-- hreflang:debut (généré par npm run build:site) -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- hreflang:fin -->
+  <meta property="og:site_name" content="Xaalya">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ln_CD">
+  <meta property="og:url" content="https://xaalya.com/ln/XaalyaData">
+  <meta property="og:title" content="xaalyaData | Bilembo ya mbongo mpe bimekeli ya ba banki / SWIFT (B2B)">
+  <meta property="og:description" content="Ba données ya kolakisa mpe ba modèle ya bilembo kati ya ba banki, ekeseni na comparateur ya Xaalya mpo na bato nyonso. Esalemi mpo na kotalela ntalo…">
+  <meta property="og:image" content="https://xaalya.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="xaalyaData | Bilembo ya mbongo mpe bimekeli ya ba banki / SWIFT (B2B)">
+  <meta name="twitter:description" content="Ba données ya kolakisa mpe ba modèle ya bilembo kati ya ba banki, ekeseni na comparateur ya Xaalya mpo na bato nyonso. Esalemi mpo na kotalela ntalo…">
+  <meta name="twitter:image" content="https://xaalya.com/assets/og-image.jpg">
+<script>
+
+      const FALLBACK_RATES = {
+        base: "EUR",
+        rates: {
+          EUR: 1,
+          USD: 1.0989,
+          GBP: 0.83305,
+          XOF: 655.957,
+          XAF: 655.957,
+          NGN: 1481.58685818,
+          MAD: 10.99737431,
+          KES: 143.12795023,
+          GHS: 12.88449254,
+          ZAR: 18.6073,
+          TZS: 2914.80870551,
+          UGX: 4577.12913587,
+          RWF: 1622.90526683
+        }
+      };
+
+      async function loadRatesSafe() {
+        if (window.location.protocol === "file:") {
+          return FALLBACK_RATES;
+        }
+        try {
+          const res = await fetch("./rates.json", { cache: "no-store" });
+          if (res && res.ok) {
+            const data = await res.json();
+            if (data && typeof data.rates === "object") {
+              return data;
+      }
+          }
+        } catch (_) {
+          // Repli silencieux sur FALLBACK_RATES
+        }
+        return FALLBACK_RATES;
+      }
+
+</script>
+
+  <style id="xaalyadata-pro-layout">
+    [class*="grid"] > *,
+    [class*="flex"] > * {
+      min-width: 0;
+    }
+    #xd-json-output {
+      max-height: 460px;
+      overflow: auto;
+      white-space: pre;
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+    #xd-snapshots-box select,
+    #xd-snapshots-box button,
+    #xd-multi-controls button,
+    #xd-multi-controls select,
+    #xd-multi-controls input {
+      max-width: 100%;
+    }
+    @media (max-width: 640px) {
+      #xd-model-methodology-box .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head><body dir="ltr"></body>
+<link rel="stylesheet" href="/dist/output.css">
+<body class="bg-navy-950 text-navy-100 min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-clip">
+<header class="border-b border-navy-800/80 bg-navy-950/80 backdrop-blur sticky top-0 z-50">
+  <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="/ln/" class="flex items-center gap-3">
+        <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
+          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
+            <picture>
+              <source srcset="/assets/logo.webp" type="image/webp">
+              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
+            </picture>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
+            <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">xaalyaData</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <nav id="main-menu" aria-label="Menu monene" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
+        <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
+        <li><a href="/ln/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparateur</a></li>
+        <li><a href="/ln/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Ndenge na biso</a></li>
+        <li><a href="/ln/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
+        <li><a href="/data-pro.html" aria-current="true" class="block py-2 xl:py-0 text-emerald-400">xaalyaData</a></li>
+        <li><a href="/ln/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Baninga ya mosala</a></li>
+        <li><a href="/ln/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Mituna</a></li>
+        <li><a href="/ln/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Kosolola na biso</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <label for="language-select" class="sr-only">Langue / Language</label>
+        <select id="language-select" class="bg-navy-950 border border-navy-700 text-white text-sm font-semibold rounded-lg px-3 py-2">
+            <option value="fr">🇫🇷 Français</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="zu">🇿🇦 isiZulu</option>
+            <option selected value="ln">🇨🇩 Lingala</option>
+            <option value="sn">🇿🇼 Shona</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="sw">🇰🇪 Kiswahili</option>
+            <option value="am">🇪🇹 አማርኛ</option>
+            <option value="yo">🇳🇬 Èdè Yorùbá</option>
+            <option value="ha">🇳🇬 Hausa</option>
+            <option value="wo">🇸🇳 Wolof</option>
+            <option value="bm">🇲🇱 Bamanankan</option>
+        </select>
+        <button id="menu-toggle" type="button" class="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-navy-800 bg-navy-900 text-navy-200 hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-controls="main-menu" aria-expanded="false" aria-label="Menu" data-i18n-aria="menuToggleAria">
+          <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+<!-- Bande défilante des indices des top corridors (ticker.js). Masquée tant que les taux ne sont pas chargés. -->
+<div id="rate-ticker" role="region" aria-label="Indices des top corridors" class="xaalya-ticker border-b border-navy-800/80 bg-navy-900/70" hidden>
+  <div class="flex items-stretch">
+    <span id="rate-ticker-label" class="shrink-0 flex items-center px-3 sm:px-4 max-w-[7.5rem] sm:max-w-none leading-tight text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-navy-950/80 border-r border-navy-800/80">Indices top corridors</span>
+    <div class="xaalya-ticker-viewport relative flex-1 overflow-hidden py-1" dir="ltr">
+      <div id="rate-ticker-track" class="xaalya-ticker-track inline-flex"></div>
+    </div>
+  </div>
+  <p id="rate-ticker-note" class="sr-only"></p>
+</div>
+  <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 space-y-8">
+    <!-- En-tête -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-navy-800/90 pb-6">
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30" data-i18n="t005"> xaalyaData · Bilembo ya B2B </div>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white" data-i18n="t006"> Bimekeli ya ba banki / SWIFT mpe ba données ya banzela </h1>
+        <p class="text-sm text-navy-400 max-w-2xl" data-i18n="t007"> Ba données ya kolakisa mpe ba modèle ya bilembo kati ya ba banki, ekeseni na comparateur ya Xaalya mpo na bato nyonso. Esalemi mpo na kotalela ntalo, kolanda banzela mpe komeka bokeseni. </p>
+      </div>
+      <div class="flex items-center gap-3 shrink-0" data-i18n="t008"> <a class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-200 border border-navy-800 transition" href="/ln/"> ← Comparateur mpo na bato nyonso </a> </div>
+    </header>
+
+    <!-- Grille principale : Aperçu interactif + JSON -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Aperçu interactif -->
+      <section class="lg:col-span-6 bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-navy-200" data-i18n="t009"> Botali ya liboso ya elembo </h2>
+          <span id="xd-rate-source" class="text-xs font-mono text-navy-400">
+            Parité / taux de référence
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="xd-source" class="block text-xs uppercase tracking-wider text-navy-400 mb-1.5" data-i18n="t011"> Esika euti </label>
+            <select id="xd-source" class="w-full bg-navy-950 border border-navy-800 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-emerald-500">
+              <option value="EUR" selected>EUR</option>
+              <option value="USD">USD</option>
+              <option value="GBP">GBP</option>
+              <option value="CAD">CAD</option>
+              <option value="CHF">CHF</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="xd-target" class="block text-xs uppercase tracking-wider text-navy-400 mb-1.5" data-i18n="t012"> Esika ekokende (Afrika) </label>
+            <select id="xd-target" class="w-full bg-navy-950 border border-navy-800 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-emerald-500">
+              <option value="XOF" selected>XOF</option>
+              <option value="XAF">XAF</option>
+              <option value="NGN">NGN</option>
+              <option value="KES">KES</option>
+              <option value="GHS">GHS</option>
+              <option value="MAD">MAD</option>
+              <option value="TZS">TZS</option>
+              <option value="UGX">UGX</option>
+              <option value="RWF">RWF</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="xd-amount" class="block text-xs uppercase tracking-wider text-navy-400 mb-1.5" data-i18n="t013"> Motango </label>
+            <input id="xd-amount" type="number" min="1" step="any" value="1000" class="w-full bg-navy-950 border border-navy-800 rounded-xl px-3 py-2.5 text-sm font-mono font-semibold text-white focus:outline-none focus:border-emerald-500">
+          </div>
+        </div>
+
+        <!-- Cartes de synthèse -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="bg-navy-950/90 border border-navy-800/90 rounded-xl p-3.5">
+            <div class="text-xs text-navy-400" data-i18n="t014">Mbongo ya katikati oyo ekanisami (Ba banki / SWIFT)</div>
+            <div id="xd-net-central" class="text-lg font-black text-emerald-400 font-mono mt-0.5">-</div>
+            <div id="xd-range" class="text-xs font-mono text-navy-400 mt-1">Fourchette : -</div>
+          </div>
+
+          <div class="bg-navy-950/90 border border-navy-800/90 rounded-xl p-3.5">
+            <div class="text-xs text-navy-400" data-i18n="t016">Ntalo mobimba oyo ekanisami mpe ntango</div>
+            <div id="xd-cost-pct" class="text-lg font-bold text-white font-mono mt-0.5">-</div>
+            <div id="xd-settlement" class="text-xs text-navy-400 mt-1">Délai : -</div>
+          </div>
+        </div>
+
+        <div class="bg-navy-950/60 border border-navy-800/80 rounded-xl p-3.5 text-xs space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-navy-400" data-i18n="t018">Taux ya bokokanisi</span>
+            <span id="xd-ref-rate" class="font-mono text-navy-200">-</span>
+          </div>
+
+        <div id="xd-fx-market-box" class="bg-navy-950/75 border border-navy-800/90 rounded-xl p-3.5 text-xs space-y-2">
+          <div class="flex items-center justify-between gap-2 border-b border-navy-800/70 pb-1.5">
+            <span class="font-semibold uppercase tracking-wider text-xs text-emerald-400" data-i18n="t019">Zando ya mbongo mpe bokeseni ebombami</span>
+            <span id="xd-fx-meta" class="font-mono text-xs text-navy-400 text-right">-</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-navy-400" data-i18n="t020">Taux ya katikati mpe taux ekatisani ya zando</span>
+            <span id="xd-fx-cross" class="font-mono text-navy-200 text-right">-</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-navy-400" data-i18n="t021">Bokeseni na elembo (taux ya solo ebombami)</span>
+            <span id="xd-fx-spread" class="font-mono text-amber-300 text-right">-</span>
+          </div>
+        </div>
+
+        <div id="xd-degressivity-box" class="bg-navy-950/75 border border-navy-800/90 rounded-xl p-3.5 text-xs space-y-2">
+          <div class="flex items-center justify-between gap-2" data-i18n="t022"> <span class="font-semibold uppercase tracking-wider text-xs text-navy-200">Bokeseni na motango (na matambe)</span> <span class="text-xs text-navy-400">500 / 1k / 5k / 10k</span> </div>
+          <div class="overflow-x-auto">
+            
+      <div id="xd-multi-controls" class="mt-4 mb-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-navy-950/75 border border-navy-800/90 rounded-xl p-3 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs uppercase tracking-wider text-navy-400 mr-1" data-i18n="t023">Matambe:</span>
+          <button type="button" data-xd-tier="500" class="xd-tier-btn px-2.5 py-1 rounded-lg font-mono text-xs bg-navy-900 hover:bg-navy-800 text-navy-300 border border-navy-800 transition cursor-pointer">500</button>
+          <button type="button" data-xd-tier="1000" class="xd-tier-btn px-2.5 py-1 rounded-lg font-mono text-xs bg-navy-900 hover:bg-navy-800 text-navy-300 border border-navy-800 transition cursor-pointer">1 000</button>
+          <button type="button" data-xd-tier="5000" class="xd-tier-btn px-2.5 py-1 rounded-lg font-mono text-xs bg-navy-900 hover:bg-navy-800 text-navy-300 border border-navy-800 transition cursor-pointer">5 000</button>
+          <button type="button" data-xd-tier="10000" class="xd-tier-btn px-2.5 py-1 rounded-lg font-mono text-xs bg-navy-900 hover:bg-navy-800 text-navy-300 border border-navy-800 transition cursor-pointer">10 000</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="xd-multi-filter" type="search" placeholder="Filtrer (ex. EUR, XOF, USD->NGN)..." class="bg-navy-900 border border-navy-800 rounded-lg px-2.5 py-1.5 text-xs font-mono text-navy-200 placeholder-navy-500 focus:outline-none focus:border-emerald-500 w-56">
+          <label for="xd-multi-sort" class="text-xs text-navy-400" data-i18n="t024">Kotya na molongo:</label>
+          <select id="xd-multi-sort" class="bg-navy-900 border border-navy-800 rounded-lg px-2.5 py-1.5 text-xs font-mono text-navy-200 focus:outline-none focus:border-emerald-500">
+            <option value="corridor_asc">Corridor (A → Z)</option>
+            <option value="net_desc">Net central (décroissant)</option>
+            <option value="cost_asc">Coût estimé (croissant)</option>
+            <option value="cost_desc">Coût estimé (décroissant)</option>
+            <option value="rate_desc">Taux réf. (décroissant)</option>
+          </select>
+        </div>
+      </div>
+      <table class="w-full text-left border-collapse text-xs font-mono">
+              <thead>
+                <tr class="border-b border-navy-800 text-navy-400">
+                  <th class="py-1 pr-2" data-i18n="t025">Etambe</th>
+                  <th class="py-1 px-2" data-i18n="t026">Ntalo</th>
+                  <th class="py-1 px-2" data-i18n="t027">Bokeseni</th>
+                  <th class="py-1 pl-2 text-right" data-i18n="t028">Mbongo ya katikati</th>
+                </tr>
+              </thead>
+              <tbody id="xd-degressivity-tbody" class="divide-y divide-navy-800/60 text-navy-300"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="xd-channel-box" class="bg-navy-950/75 border border-navy-800/90 rounded-xl p-3.5 text-xs space-y-2">
+          <div class="flex items-center justify-between gap-2 border-b border-navy-800/70 pb-1.5">
+            <span class="font-semibold uppercase tracking-wider text-xs text-emerald-400" data-i18n="t029">Nzela mpe banzela (Ba banki na numérique)</span>
+            <span id="xd-fx-regime" class="font-mono text-xs text-navy-400 text-right">-</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-navy-400" data-i18n="t030">Ndenge ya kofuta mpe ntango ya numérique</span>
+            <span id="xd-channel-modes" class="text-navy-200 text-right">-</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-navy-400" data-i18n="t031">Bokeseni ekanisami na elembo ya numérique</span>
+            <span id="xd-channel-delta" class="font-mono text-emerald-400 text-right">-</span>
+          </div>
+        </div>
+
+        <div id="xd-governance-box" class="bg-navy-950/75 border border-navy-800/90 rounded-xl p-3.5 text-xs space-y-2">
+          <div class="flex items-center justify-between gap-2 border-b border-navy-800/70 pb-1.5">
+            <span class="font-semibold uppercase tracking-wider text-xs text-emerald-400" data-i18n="t032">Boyangeli, bosika mpe ebongiseli</span>
+            <span id="xd-gov-badge" class="font-mono text-xs text-navy-300 text-right">-</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-navy-400" data-i18n="t033">Ezalela ya ba taux mpe sekele</span>
+            <span id="xd-gov-freshness" class="font-mono text-navy-200 text-right">-</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-navy-400" data-i18n="t034">Makanisi ya modèle</span>
+            <span id="xd-gov-assumptions" class="font-mono text-navy-400 text-right">-</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+<div class="space-y-4">
+<div id="xd-snapshots-box" class="bg-navy-950/75 border border-navy-800/90 rounded-xl p-3.5 text-xs space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800/70 pb-1.5">
+            <span class="font-semibold uppercase tracking-wider text-xs text-emerald-400" data-i18n="t035">Lisolo mpe bokokanisi ya ba photo ya ntango (na esaleli)</span>
+            <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<button id="xd-save-snapshot-btn" data-i18n="xd_btn_capture" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition cursor-pointer"> + Bomba photo ya ntango </button>
+<button id="xd-clear-snapshots-btn" data-i18n="xd_btn_vider" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-400 border border-navy-800 transition cursor-pointer"> Kolongola </button>
+<button id="xd-export-snap-csv" data-i18n="xd_btn_csv" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-emerald-300 border border-navy-800 transition cursor-pointer"> Ba photo ya ntango CSV </button>
+<button id="xd-export-snap-json" data-i18n="xd_btn_json" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-200 border border-navy-800 transition cursor-pointer"> Ba photo ya ntango JSON </button>
+</div>
+</div>
+            </div>
+          </div>
+<section id="xd-model-methodology-box" class="bg-navy-950/75 border border-navy-800/90 rounded-xl p-4 text-xs space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800/70 pb-2">
+            <h3 class="font-semibold uppercase tracking-wider text-xs text-emerald-400" data-i18n="t036"> Modèle na biso (Chow-Lin + BAD / BCEAO / BEAC) </h3>
+            <span class="font-mono text-2xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20" data-i18n="t037"> Ndenge ya B2B · Elembo te </span>
+          </div>
+
+          <p class="text-navy-300 leading-relaxed" data-i18n="t038"> xaalyaData esangisaka bokaboli ya nkita na mitango ya ndenge ya <strong class="text-white">Chow-Lin</strong>, bilembo ya ntalo ya mosala ya ba banki/SWIFT mpo na nzela moko na moko mpe molongo ya matambe engebene na mbongo oyo etindami. </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <div class="bg-navy-900/70 border border-navy-800/80 rounded-lg p-2.5 space-y-1">
+              <div class="font-mono text-xs font-semibold text-white">BAD</div>
+              <p class="text-xs text-navy-400 leading-snug" data-i18n="t040"> Milongo ya ba données ya nkita mpe ya mbongo ya Afrika mobimba oyo ebongisami, mpo na kobongisa bisika mpe biloko oyo ebongwanaka. </p>
+            </div>
+            <div class="bg-navy-900/70 border border-navy-800/80 rounded-lg p-2.5 space-y-1">
+              <div class="font-mono text-xs font-semibold text-white" data-i18n="t041">BCEAO (UEMOA · XOF)</div>
+              <p class="text-xs text-navy-400 leading-snug" data-i18n="t042"> Bokangami ya mbongo ya Afrika ya Wɛsti, bokokani oyo ebongwanaka te <span class="font-mono text-navy-300">655,957 XOF/EUR</span> mpe boyokani ya ba taux ya bokokanisi. </p>
+            </div>
+            <div class="bg-navy-900/70 border border-navy-800/80 rounded-lg p-2.5 space-y-1">
+              <div class="font-mono text-xs font-semibold text-white" data-i18n="t043">BEAC (CEMAC · XAF)</div>
+              <p class="text-xs text-navy-400 leading-snug" data-i18n="t044"> Bokangami ya mbongo ya Afrika ya Katikati, bokokani oyo ebongwanaka te <span class="font-mono text-navy-300">655,957 XAF/EUR</span> mpe botaleli ya ba taux ya bokokanisi. </p>
+            </div>
+          </div>
+        </section>
+</div>
+</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label for="xd-snap-a" class="block text-2xs uppercase tracking-wider text-navy-400 mb-1" data-i18n="t045">Photo ya ntango A (elembo)</label>
+              <select id="xd-snap-a" class="w-full bg-navy-900 border border-navy-800 rounded-lg px-2.5 py-1.5 text-xs font-mono text-navy-200 focus:outline-none focus:border-emerald-500"></select>
+            </div>
+            <div>
+              <label for="xd-snap-b" class="block text-2xs uppercase tracking-wider text-navy-400 mb-1" data-i18n="t046">Photo ya ntango B (oyo ekokanisami)</label>
+              <select id="xd-snap-b" class="w-full bg-navy-900 border border-navy-800 rounded-lg px-2.5 py-1.5 text-xs font-mono text-navy-200 focus:outline-none focus:border-emerald-500"></select>
+            </div>
+          </div>
+
+          <div id="xd-snap-diff" class="bg-navy-900/70 border border-navy-800/80 rounded-lg p-2.5 font-mono text-xs text-navy-300 space-y-1">
+            Capturez au moins deux instantanés (ou modifiez un paramètre puis capturez) pour comparer deux états dans le temps.
+          </div>
+        </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-navy-400" data-i18n="t047">Elembo ya mbongo ya mosala oyo ebongwanaka te / ba banki ya bosangani</span>
+            <span id="xd-fee-hint" class="text-navy-300 text-right">-</span>
+          </div>
+        </div>
+
+        <p class="text-xs text-emerald-400" data-i18n="t048"> Elembo ya kolakisa mpo na botaleli mpe B2B: makambo ya solo ya mosala etaleli bibongiseli oyo etindi, ba banki ya bosangani mpe mibeko ya mbongo ya esika. </p>
+      </section>
+
+      <!-- Bloc JSON copiable -->
+      <section class="lg:col-span-6 bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-navy-200" data-i18n="t049"> Libimeli ya JSON ebongisami </h2>
+            <p class="text-xs text-navy-400 mt-0.5" data-i18n="t050"> Ndenge ebongi mpo na ba test, ba feuille ya botaleli to bosangisi ya pɛpɛlɛ. </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 sm:shrink-0">
+            <button id="xd-copy-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition cursor-pointer" data-i18n="t051"> Kokopi JSON </button>
+            <button id="xd-download-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-950 hover:bg-navy-800 text-navy-200 border border-navy-700 transition cursor-pointer" data-i18n="t052"> Kokita .json </button>
+            <button id="xd-download-csv-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-950 hover:bg-navy-800 text-emerald-300 border border-navy-700 transition cursor-pointer" data-i18n="t053"> Kokita .csv </button>
+          </div>
+        </div>
+
+        <pre id="xd-json-output" class="bg-navy-950 border border-navy-800 rounded-xl p-4 text-xs sm:text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed max-h-[380px] max-h-[520px] overflow-auto">Chargement…</pre>
+      </section>
+    </main>
+
+    <!-- Tableau multi-corridors B2B -->
+    <section id="xd-multi-corridors" class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-navy-200" data-i18n="t054"> Bokuse ya banzela ebele (Bilembo ya Ba banki / SWIFT) </h2>
+          <p id="xd-multi-subtitle" class="text-xs text-navy-400 mt-0.5" data-i18n="t055"> Etangami mpo na motango oyo oponi: fina na molongo mpo na kotala yango na JSON. </p>
+        </div>
+        <button id="xd-export-all-csv-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition cursor-pointer shrink-0" data-i18n="t056"> Kobimisa nyonso (.csv) </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-navy-800 text-xs uppercase tracking-wider text-navy-400">
+              <th class="py-2.5 pr-3" data-i18n="t057">Nzela</th>
+              <th class="py-2.5 px-3" data-i18n="t058">Taux ya bokokanisi</th>
+              <th class="py-2.5 px-3" data-i18n="t059">Ntalo ekanisami</th>
+              <th class="py-2.5 px-3" data-i18n="t060">Mbongo ya katikati</th>
+              <th class="py-2.5 px-3" data-i18n="t061">Ndelo ya mbongo ya solo</th>
+              <th class="py-2.5 pl-3 text-right" data-i18n="t062">Ntango</th>
+            </tr>
+          </thead>
+          <tbody id="xd-multi-tbody" class="divide-y divide-navy-800/70">
+            <tr>
+              <td colspan="6" class="py-4 text-center text-navy-400">Chargement des corridors…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bloc Contact B2B -->
+
+<section id="b2b-chowlin-model" aria-labelledby="b2b-model-title" class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-8">
+  <div class="bg-navy-900/90 border border-navy-800 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl">
+    <div class="border-b border-navy-800 pb-4">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-2" data-i18n="t063"> Modèle na biso: Mikanda ya B2B </span>
+      <h2 id="b2b-model-title" class="text-xl sm:text-2xl font-bold text-white" data-i18n="t064"> Ndenge motuya etangamaka mpe ekanisamaka mpo na ba clients na biso ya B2B </h2>
+    </div>
+
+    <div class="space-y-3 text-xs sm:text-sm text-navy-300 leading-relaxed">
+      <p data-i18n="t065"> Motuya mpe ndelo ya kotinda oyo epesamaka na baninga ya mosala mpe ba entreprise ya B2B etongami na ndenge oyo esangisaka <strong class="text-white">ba taux ya bokokanisi</strong>, <strong class="text-white">ntalo ya banzela</strong> mpe <strong class="text-white">modèle ya nkita ya Chow-Lin</strong>: </p>
+      <ul class="list-disc pl-5 space-y-1.5 text-navy-300">
+        <li data-i18n="t066"><strong class="text-white">Ba taux ya bokokanisi mpe ba taux ekatisani:</strong> etangami na ba données ya mbongo oyo ezali (mpe na bokokani ya leta oyo ebongwanaka te soki esengeli) mpo na kotia moboko oyo eponi moto te liboso ya kobakisa bokeseni ya zando.</li>
+        <li data-i18n="t067"><strong class="text-white">Bokanisi ya Chow-Lin na nzela mpe na ndenge:</strong> modèle ya Chow-Lin esangisaka bilembo ya moboko ya ntalo na nzela mpe na lolenge ya mosali elongo na mbongwana oyo etali mbongo oyo etindami, lolenge ya moto mpe mbongwana oyo emonani, mpo na kokanisa mbongo ya katikati elongo na ndelo (<span class="text-white">min – max</span>) mpe pɔsɛ ya ntalo ya solo.</li>
+        <li data-i18n="t068"><strong class="text-white">Ntina ya B2B:</strong> ndenge oyo epesaka ba équipe ya mbongo, ya kotosa mibeko mpe ya biloko elembo oyo ekoki kotalama mpe ekokani mpo na kokokanisa banzela mpe kosangisa ba données na biso polele mobimba.</li>
+      </ul>
+    </div>
+
+    <div class="pt-3 border-t border-navy-800 space-y-3">
+      <h3 class="text-sm sm:text-base font-semibold text-white" data-i18n="t069"> Ba source ya polele oyo etangami </h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-navy-300">
+        <li class="bg-navy-950/70 border border-navy-800/80 rounded-xl p-3.5" data-i18n="t070"> <strong class="text-emerald-400">Frankfurter</strong>: ba données ya ba taux ya mbongo ya polele: <a class="underline hover:text-white" rel="noopener noreferrer" target="_blank" href="https://www.frankfurter.app">frankfurter.app</a> </li>
+        <li class="bg-navy-950/70 border border-navy-800/80 rounded-xl p-3.5" data-i18n="t071"> <strong class="text-emerald-400">RPW (Remittance Prices Worldwide)</strong>: ebombelo ya polele ya ntalo ya kotinda mbongo: <a class="underline hover:text-white" rel="noopener noreferrer" target="_blank" href="https://remittanceprices.worldbank.org">remittanceprices.worldbank.org</a> </li>
+        <li class="bg-navy-950/70 border border-navy-800/80 rounded-xl p-3.5" data-i18n="t072"> <strong class="text-emerald-400">openRates</strong>: bitiyo ya polele ya ba taux ya mbongo: <a class="underline hover:text-white" rel="noopener noreferrer" target="_blank" href="https://openrates.dev">openrates.dev</a> </li>
+        <li class="bg-navy-950/70 border border-navy-800/80 rounded-xl p-3.5" data-i18n="t073"> <strong class="text-emerald-400">Fawaz Ahmed</strong>: API ya polele ya ba taux ya mbongo: <a class="underline hover:text-white" rel="noopener noreferrer" target="_blank" href="https://github.com/fawazahmed0/exchange-api">github.com/fawazahmed0/exchange-api</a> </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+    <section id="b2b-contact" class="bg-navy-900/90 border border-navy-800 rounded-2xl p-5 sm:p-7">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-7 space-y-2">
+          <div class="text-xs font-mono uppercase tracking-wider text-emerald-400" data-i18n="t074"> Bokɔti mpe masolo ya B2B </div>
+          <h2 class="text-xl font-bold text-white" data-i18n="t075"> Osengeli na eteni ya banzela to bolandi ya ntango nyonso? </h2>
+          <p class="text-sm text-navy-400" data-i18n="t076"> Solola mbala moko na équipe ya Xaalya mpo na kolimbola banzela oyo olingi, mbala boni olingi (mokolo na mokolo to ba photo ya ntango na ntango) mpe ndenge okosalela yango (fintech, kasa, kokɔtisa mpe kobimisa biloko, bolukiluki). </p>
+          <div class="text-xs text-navy-400 pt-1" data-i18n="t077"> Kosolola mbala moko: <span class="font-mono text-navy-200">info@xaalya.com</span> · Ebongiseli elembo te (bolandi ya makasi te). </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-navy-950 border border-navy-800 rounded-2xl p-4 space-y-3">
+          <div>
+            <label for="b2b-usecase" class="block text-xs uppercase tracking-wider text-navy-400 mb-1" data-i18n="t078"> Lolenge / mposa ya liboso </label>
+            <select id="b2b-usecase" class="w-full bg-navy-900 border border-navy-800 rounded-xl px-3 py-2 text-xs font-medium text-white focus:outline-none focus:border-emerald-500">
+              <option value="Veille corridors & benchmarks FX">Veille corridors &amp; benchmarks FX</option>
+              <option value="Trésorerie & paiements transfrontaliers">Trésorerie &amp; paiements transfrontaliers</option>
+              <option value="Étude de marché / données analytiques">Étude de marché / données analytiques</option>
+              <option value="Partenariat / intégration données">Partenariat / intégration données</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a id="b2b-contact-btn" data-i18n="xd_btn_contact" href="mailto:info@xaalya.com?subject=XaalyaData%20%E2%80%94%20Demande%20B2B&body=Bonjour%2C%0A%0AContact%20%3A%20info%40xaalya.com%20(sous%20couvert%20de%20christjonas2024%40gmail.com).%0A" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition cursor-pointer"> Kosolola na info@xaalya.com </a>
+            <button id="b2b-copy-brief-btn" type="button" class="inline-flex items-center justify-center px-3 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-200 border border-navy-800 transition cursor-pointer" data-i18n="t079"> Kokopi bokuse </button>
+          </div>
+          <p id="b2b-feedback" class="text-xs text-emerald-400 min-h-[16px]"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="border-t border-navy-800/80 bg-navy-950 py-6 text-sm text-navy-400">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p data-i18n="footer_copy">© 2026 Xaalya. Makoki nyonso ebatelami.</p>
+      <nav aria-label="Sango ya mibeko" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-i18n-aria="footerAria">
+        <a href="/ln/contact.html" data-i18n="footer_contact" class="text-navy-300 hover:text-emerald-400 transition-colors">Kosolola na biso</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/ln/transparence.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_transp">Polele mpe sango ya mibeko</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/ln/confidentialite.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_privacy">Sekele</a>
+      </nav>
+    </div>
+  </footer>
+<script src="/lang-detect.js"></script>
+<script src="/i18n.js"></script>
+
+  <script src="/xaalyaData.js"></script>
+
+    <script>
+    (function () {
+      let cachedRatesData = null;
+
+      // Phrases écrites par le script : français par défaut, traduction (clés xd_js_*) quand elle existe.
+      const tx = (cle, defaut, valeurs = {}) => {
+        const modele = window.XaalyaI18n ? window.XaalyaI18n.texte(cle, defaut) : defaut;
+        return modele.replace(/\{(\w+)\}/g, (tout, nom) => (nom in valeurs ? String(valeurs[nom]) : tout));
+      };
+      // Libellés fournis par le module xaalyaData.js : traduits à l'affichage seulement (exports inchangés).
+      const VALEURS = {
+        "Instantané à 24 h ouvrées": ["xd_v_instant", "Instantané à 24 h ouvrées"],
+        "Quelques minutes à 1 jour ouvré": ["xd_v_minutes", "Quelques minutes à 1 jour ouvré"],
+        "Compte bancaire": ["xd_v_compte", "Compte bancaire"],
+        "En direct (rates.json)": ["xd_v_direct", "En direct (rates.json)"],
+        "Repli secours (fallback)": ["xd_v_repli", "Repli secours (fallback)"]
+      };
+      const txv = (valeur) => {
+        const v = String(valeur ?? "");
+        const jours = v.match(/^(\d+) a (\d+) jours ouvres$/);
+        if (jours) return tx("xd_v_jours", "{a} à {b} jours ouvrés", { a: jours[1], b: jours[2] });
+        return VALEURS[v] ? tx(VALEURS[v][0], VALEURS[v][1]) : v;
+      };
+      const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      async function loadRatesIfAvailable() {
+        if (cachedRatesData && cachedRatesData.rates) return cachedRatesData;
+        const fallback = typeof FALLBACK_RATES !== "undefined"
+          ? { ...FALLBACK_RATES, __isFallback: true }
+          : { base: "EUR", rates: { EUR: 1, XOF: 655.957, XAF: 655.957 }, __isFallback: true };
+
+        if (window.location.protocol === "file:") {
+          cachedRatesData = fallback;
+          return cachedRatesData;
+        }
+        try {
+          const res = await fetch("./rates.json", { cache: "no-store" });
+          if (res && res.ok) {
+            const data = await res.json();
+            if (data && typeof data.rates === "object") {
+              cachedRatesData = { ...data, __isFallback: Boolean(data.__isFallback) };
+              return cachedRatesData;
+            }
+          }
+        } catch (_) {}
+        cachedRatesData = fallback;
+        return cachedRatesData;
+      }
+
+      // Les nombres affichés suivent la langue choisie (export CSV / JSON non concernés).
+      const LOCALES = { fr: "fr-FR", en: "en-GB", es: "es-ES", pt: "pt-PT", de: "de-DE", it: "it-IT", ar: "ar", zh: "zh-CN",
+        sw: "sw", am: "am", yo: "yo", ha: "ha", zu: "zu", sn: "sn", ln: "ln", wo: "wo", bm: "bm" };
+      function fmtNum(val, decimals = 2) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return "-";
+        return n.toLocaleString([LOCALES[document.documentElement.lang] || "fr-FR", "fr-FR"], {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function getFilteredAndSortedCorridors(amount, ratesData) {
+        if (!window.XaalyaData || typeof window.XaalyaData.computeAllCorridors !== "function") {
+          return { error: "Module xaalyaData.js indisponible.", rows: [] };
+        }
+        let rows = window.XaalyaData.computeAllCorridors({ amount, ratesData });
+        if (!Array.isArray(rows)) rows = [];
+
+        const query = (document.getElementById("xd-multi-filter")?.value || "").trim().toUpperCase();
+        if (query) {
+          rows = rows.filter((r) => {
+            const c = String(r.corridor || "").toUpperCase();
+            const s = String(r.source || "").toUpperCase();
+            const t = String(r.target || "").toUpperCase();
+            return c.includes(query) || s.includes(query) || t.includes(query);
+          });
+        }
+
+        const sortKey = document.getElementById("xd-multi-sort")?.value || "corridor_asc";
+        rows = [...rows].sort((a, b) => {
+          if (sortKey === "net_desc") return Number(b.netCentral || 0) - Number(a.netCentral || 0);
+          if (sortKey === "cost_asc") return Number(a.effectiveCostPct || 0) - Number(b.effectiveCostPct || 0);
+          if (sortKey === "cost_desc") return Number(b.effectiveCostPct || 0) - Number(a.effectiveCostPct || 0);
+          if (sortKey === "rate_desc") return Number(b.refRate || 0) - Number(a.refRate || 0);
+          return String(a.corridor || "").localeCompare(String(b.corridor || ""));
+        });
+
+        return { error: null, rows };
+      }
+
+      function highlightActiveTier(amount) {
+        const btns = document.querySelectorAll(".xd-tier-btn");
+        btns.forEach((btn) => {
+          const val = Number(btn.getAttribute("data-xd-tier"));
+          const active = val === Number(amount);
+          btn.className = active
+            ? "xd-tier-btn px-2.5 py-1 rounded-lg font-mono text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition cursor-pointer"
+            : "xd-tier-btn px-2.5 py-1 rounded-lg font-mono text-xs bg-navy-900 hover:bg-navy-800 text-navy-300 border border-navy-800 transition cursor-pointer";
+        });
+      }
+
+      function syncUrlState(source, target, amount) {
+        try {
+          if (!window.history || typeof window.history.replaceState !== "function") return;
+          const url = new URL(window.location.href);
+          url.searchParams.set("source", source);
+          url.searchParams.set("target", target);
+          url.searchParams.set("amount", String(amount));
+          window.history.replaceState({}, "", url.toString());
+        } catch (_) {}
+      }
+
+      function applyUrlStateToInputs() {
+        try {
+          const params = new URLSearchParams(window.location.search || "");
+          const srcParam = params.get("source");
+          const tgtParam = params.get("target");
+          const amtParam = params.get("amount");
+
+          const srcEl = document.getElementById("xd-source");
+          if (srcParam && srcEl) {
+            const cleanSrc = srcParam.trim().toUpperCase();
+            if ([...srcEl.options].some((o) => o.value.toUpperCase() === cleanSrc)) {
+              srcEl.value = cleanSrc;
+            }
+          }
+
+          const tgtEl = document.getElementById("xd-target");
+          if (tgtParam && tgtEl) {
+            const cleanTgt = tgtParam.trim().toUpperCase();
+            if ([...tgtEl.options].some((o) => o.value.toUpperCase() === cleanTgt)) {
+              tgtEl.value = cleanTgt;
+            }
+          }
+
+          const amtEl = document.getElementById("xd-amount");
+          if (amtParam && amtEl) {
+            const parsedAmt = Number(amtParam);
+            if (Number.isFinite(parsedAmt) && parsedAmt > 0) {
+              amtEl.value = String(parsedAmt);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function renderMultiCorridors(amount, ratesData) {
+        const tbody = document.getElementById("xd-multi-tbody");
+        if (!tbody) return;
+        const { error, rows } = getFilteredAndSortedCorridors(amount, ratesData);
+        if (error) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-amber-400">${error}</td></tr>`;
+          return;
+        }
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="py-4 text-center text-navy-400">Aucun couloir ne correspond au filtre.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map((r) => `
+          <tr data-corridor="${r.corridor}" class="hover:bg-navy-900/70 transition cursor-pointer">
+            <td class="py-2.5 pr-3 font-mono text-white whitespace-nowrap">${r.corridor}</td>
+            <td class="py-2.5 px-3 font-mono text-navy-300 whitespace-nowrap">${fmtNum(r.refRate, 4)}</td>
+            <td class="py-2.5 px-3 font-mono text-amber-300 whitespace-nowrap">${fmtNum(r.effectiveCostPct, 2)} %</td>
+            <td class="py-2.5 px-3 font-mono text-emerald-400 whitespace-nowrap">${fmtNum(r.netCentral, 2)} ${r.target}</td>
+            <td class="py-2.5 px-3 font-mono text-navy-400 whitespace-nowrap">${fmtNum(r.netMin, 2)} – ${fmtNum(r.netMax, 2)}</td>
+            <td class="py-2.5 pl-3 text-navy-400 whitespace-nowrap">${echapper(txv(r.settlementDays))}</td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll("tr[data-corridor]").forEach((tr) => {
+          tr.addEventListener("click", () => {
+            const corr = tr.getAttribute("data-corridor") || "";
+            const [s, t] = corr.split("->");
+            const srcEl = document.getElementById("xd-source");
+            const tgtEl = document.getElementById("xd-target");
+            if (s && srcEl && [...srcEl.options].some((o) => o.value === s)) srcEl.value = s;
+            if (t && tgtEl && [...tgtEl.options].some((o) => o.value === t)) tgtEl.value = t;
+            renderPreview();
+
+        document.querySelectorAll(".xd-tier-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tierVal = Number(btn.getAttribute("data-xd-tier"));
+            const amtEl = document.getElementById("xd-amount");
+            if (amtEl && Number.isFinite(tierVal) && tierVal > 0) {
+              amtEl.value = String(tierVal);
+              renderPreview();
+            }
+          });
+        });
+
+        const filterEl = document.getElementById("xd-multi-filter");
+        if (filterEl) filterEl.addEventListener("input", renderPreview);
+
+        const sortEl = document.getElementById("xd-multi-sort");
+        if (sortEl) sortEl.addEventListener("change", renderPreview);
+      });
+        });
+      }
+
+      function updateMailto(bench) {
+        const contactLink = document.getElementById("b2b-contact-btn");
+        if (!contactLink) return;
+        const profileVal = document.getElementById("b2b-usecase")?.value || "Veille corridors & benchmarks FX";
+        const corridorText = bench && bench.corridor ? bench.corridor : "Multi-corridors";
+        const amountText = bench && bench.amount ? bench.amount : "1000";
+        const subject = encodeURIComponent(`xaalyaData - ${profileVal} (${corridorText})`);
+        const body = encodeURIComponent(
+          `Bonjour l'equipe Xaalya,\n\nJe souhaite echanger au sujet de xaalyaData.\nProfil : ${profileVal}\nCorridor : ${corridorText}\nMontant de reference : ${amountText}\nContact : info@xaalya.com\n`
+        );
+        contactLink.setAttribute("href", `mailto:info@xaalya.com?subject=${subject}&body=${body}`);
+      }
+
+      async function renderPreview() {
+        const source = document.getElementById("xd-source")?.value || "EUR";
+        const target = document.getElementById("xd-target")?.value || "XOF";
+        const amount = Math.max(1, Number(document.getElementById("xd-amount")?.value || 1000));
+        const ratesData = await loadRatesIfAvailable();
+
+        const tbody = document.getElementById("xd-multi-tbody");
+        if (!window.XaalyaData || typeof window.XaalyaData.computeBankBenchmark !== "function") {
+          if (tbody) {
+            tbody.innerHTML = '<tr><td colspan="6" class="py-4 text-center text-amber-400">Module xaalyaData.js indisponible.</td></tr>';
+          }
+          return;
+        }
+
+        const bench = window.XaalyaData.computeBankBenchmark({ source, target, amount, ratesData });
+        const fxSnapshot = typeof window.XaalyaData.buildFxSnapshot === "function"
+          ? window.XaalyaData.buildFxSnapshot({ source, target, ratesData, amount })
+          : null;
+        const channelComp = typeof window.XaalyaData.buildChannelComparison === "function"
+          ? window.XaalyaData.buildChannelComparison({ source, target, amount, ratesData })
+          : null;
+        const curve = typeof window.XaalyaData.buildDegressivityCurve === "function"
+          ? window.XaalyaData.buildDegressivityCurve({ source, target, ratesData })
+          : [];
+        const governance = typeof window.XaalyaData.buildGovernanceMetadata === "function"
+          ? window.XaalyaData.buildGovernanceMetadata({ source, target, amount, ratesData })
+          : null;
+
+        const setText = (id, txt) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = txt;
+        };
+
+        setText("xd-rate-source", ratesData && ratesData.__isFallback ? tx("xd_js_source_repli", "Source : Repli secours") : tx("xd_js_source", "Source : rates.json + xaalyaData"));
+        setText("xd-net-central", `${fmtNum(bench.netCentral, 2)} ${bench.target}`);
+        setText("xd-range", tx("xd_js_fourchette", "Fourchette : {min} – {max} {cible}", { min: fmtNum(bench.netMin, 2), max: fmtNum(bench.netMax, 2), cible: bench.target }));
+        setText("xd-cost-pct", `${fmtNum(bench.effectiveCostPct, 2)} %`);
+        setText("xd-settlement", tx("xd_js_delai", "Délai : {delai}", { delai: txv(bench.settlementDays) }));
+        setText("xd-ref-rate", `1 ${bench.source} = ${fmtNum(bench.refRate, 4)} ${bench.target}`);
+        setText("xd-fee-hint", bench.fixedFeeHint);
+
+        if (fxSnapshot) {
+          setText("xd-fx-meta", fxSnapshot.timestamp ? `${fxSnapshot.rateSourceLabel} · ${fxSnapshot.timestamp}` : fxSnapshot.rateSourceLabel);
+          const pivotInfo = fxSnapshot.pivotToTargetRate
+            ? `Pivot ${fxSnapshot.pivotCurrency}→${fxSnapshot.target}: ${fmtNum(fxSnapshot.pivotToTargetRate, 4)}`
+            : `Pivot ${fxSnapshot.pivotCurrency}`;
+          setText("xd-fx-cross", `Mid ${fmtNum(fxSnapshot.midMarketCrossRate, 4)} (${pivotInfo})`);
+          setText("xd-fx-spread", `${fmtNum(fxSnapshot.spreadPct, 2)} % (${fxSnapshot.spreadBps} bps) · Net ${fmtNum(fxSnapshot.impliedNetRate, 4)}`);
+        }
+
+        const curveTbody = document.getElementById("xd-degressivity-tbody");
+        if (curveTbody) {
+          curveTbody.innerHTML = curve.map((pt) => `
+            <tr>
+              <td class="py-1 pr-2 text-white">${fmtNum(pt.amount, 0)}</td>
+              <td class="py-1 px-2 text-amber-300">${fmtNum(pt.effectiveCostPct, 2)} %</td>
+              <td class="py-1 px-2 text-navy-400">${pt.spreadBps} bps</td>
+              <td class="py-1 pl-2 text-right text-emerald-400">${fmtNum(pt.netCentral, 2)} ${target}</td>
+            </tr>
+          `).join("");
+        }
+
+        if (channelComp) {
+          setText("xd-fx-regime", channelComp.fxRegime);
+          setText("xd-channel-modes", `${channelComp.payoutMethods.map(txv).join(" · ")} (${txv(channelComp.digitalSettlement)})`);
+          setText("xd-channel-delta", tx("xd_js_ecart_canal", "-{pts} pts coût · +{montant} {cible} vs repère tech ({pct} %)", { pts: fmtNum(channelComp.deltaVsDigitalPct, 2), montant: fmtNum(channelComp.deltaVsDigitalAmount, 2), cible: target, pct: fmtNum(channelComp.digitalEstimatedCostPct, 2) }));
+        }
+
+        if (governance) {
+          setText("xd-gov-badge", tx("xd_js_schema", "Schéma v{version} · {fraicheur}", { version: governance.schemaVersion, fraicheur: txv(governance.freshnessLabel) }));
+          setText("xd-gov-freshness", tx("xd_js_mode", "Mode : {statut} · {confidentialite}", { statut: governance.freshnessStatus, confidentialite: governance.privacyMode }));
+          setText("xd-gov-assumptions", `sizeFactor ${governance.modelAssumptions.sizeFactor} · Chow-Lin + SWIFT`);
+          const instList = Array.isArray(governance.institutionalAnchors) && governance.institutionalAnchors.length
+            ? governance.institutionalAnchors.join(" · ")
+            : "BAD · BCEAO · BEAC";
+          setText("xd-gov-institutions", tx("xd_js_institutions", "Modèle & sources créditées : {liste} (Chow-Lin + repères SWIFT)", { liste: instList }));
+        }
+
+        const payload = {
+          product: "xaalyaData",
+          schemaVersion: governance ? governance.schemaVersion : "1.3",
+          generatedAt: new Date().toISOString(),
+          corridor: bench.corridor,
+          amount: bench.amount,
+          sourceCurrency: bench.source,
+          targetCurrency: bench.target,
+          refRate: Number(bench.refRate.toFixed(6)),
+          fxMarket: fxSnapshot ? {
+            pivotCurrency: fxSnapshot.pivotCurrency,
+            midMarketCrossRate: Number(fxSnapshot.midMarketCrossRate.toFixed(6)),
+            impliedNetRate: Number(fxSnapshot.impliedNetRate.toFixed(6)),
+            spreadPct: fxSnapshot.spreadPct,
+            spreadBps: fxSnapshot.spreadBps,
+            source: fxSnapshot.rateSourceLabel,
+            timestamp: fxSnapshot.timestamp
+          } : null,
+          benchmark: {
+            label: bench.label,
+            effectiveCostPct: bench.effectiveCostPct,
+            netMin: Number(bench.netMin.toFixed(2)),
+            netCentral: Number(bench.netCentral.toFixed(2)),
+            netMax: Number(bench.netMax.toFixed(2)),
+            fixedFeeHint: bench.fixedFeeHint,
+            settlementDays: bench.settlementDays
+          },
+          channelComparison: channelComp ? {
+            fxRegime: channelComp.fxRegime,
+            payoutMethods: channelComp.payoutMethods,
+            bankEffectiveCostPct: channelComp.bankEffectiveCostPct,
+            digitalEstimatedCostPct: channelComp.digitalEstimatedCostPct,
+            digitalEstimatedNet: Number(channelComp.digitalEstimatedNet.toFixed(2)),
+            digitalSettlement: channelComp.digitalSettlement,
+            deltaVsDigitalPct: channelComp.deltaVsDigitalPct,
+            deltaVsDigitalAmount: Number(channelComp.deltaVsDigitalAmount.toFixed(2))
+          } : null,
+          governance: governance ? {
+            schemaVersion: governance.schemaVersion,
+            freshnessStatus: governance.freshnessStatus,
+            freshnessLabel: governance.freshnessLabel,
+            privacyMode: governance.privacyMode,
+            institutionalAnchors: governance.institutionalAnchors || ["BAD", "BCEAO", "BEAC"],
+            modelAssumptions: governance.modelAssumptions
+          } : null,
+          degressivityCurve: curve.map((pt) => ({
+            amount: pt.amount,
+            effectiveCostPct: pt.effectiveCostPct,
+            spreadBps: pt.spreadBps,
+            netCentral: Number(pt.netCentral.toFixed(2))
+          }))
+        };
+
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const preEl = document.getElementById("xd-json-output");
+        if (preEl) {
+          preEl.textContent = jsonStr;
+          preEl.dataset.rawJson = jsonStr;
+          preEl.dataset.benchJson = JSON.stringify(bench);
+        }
+
+        highlightActiveTier(amount);
+        syncUrlState(source, target, amount);
+        updateMailto(bench);
+        renderMultiCorridors(amount, ratesData);
+      }
+
+      
+      const SNAPSHOT_STORAGE_KEY = "xaalyaData_snapshots_v1";
+
+      function readSnapshots() {
+        try {
+          const raw = window.localStorage ? window.localStorage.getItem(SNAPSHOT_STORAGE_KEY) : null;
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function writeSnapshots(list) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(list.slice(-30)));
+          }
+        } catch (_) {}
+      }
+
+      function formatSnapshotLabel(snap, idx) {
+        const datePart = snap.capturedAt ? snap.capturedAt.replace("T", " ").slice(0, 19) : `#${idx + 1}`;
+        const netStr = Number.isFinite(Number(snap.netCentral)) ? fmtNum(snap.netCentral, 2) : "-";
+        return `#${idx + 1} · ${snap.corridor} (${fmtNum(snap.amount, 0)}) · ${netStr} ${snap.targetCurrency} · ${datePart}`;
+      }
+
+      function renderSnapshotComparison() {
+        const selA = document.getElementById("xd-snap-a");
+        const selB = document.getElementById("xd-snap-b");
+        const diffBox = document.getElementById("xd-snap-diff");
+        if (!selA || !selB || !diffBox) return;
+
+        const list = readSnapshots();
+        const prevA = selA.value;
+        const prevB = selB.value;
+
+        if (list.length === 0) {
+          const aucun = `<option value="">${echapper(tx("xd_js_aucun_snap", "Aucun snapshot"))}</option>`;
+          selA.innerHTML = aucun;
+          selB.innerHTML = aucun;
+          diffBox.textContent = tx("xd_js_snap_vide", "Aucun instantané enregistré localement. Cliquez sur « + Capturer snapshot » pour démarrer.");
+          return;
+        }
+
+        const optionsHtml = list
+          .map((snap, idx) => `<option value="${snap.id}">${formatSnapshotLabel(snap, idx)}</option>`)
+          .join("");
+
+        selA.innerHTML = optionsHtml;
+        selB.innerHTML = optionsHtml;
+
+        if (list.some((s) => s.id === prevA)) selA.value = prevA;
+        else selA.value = list[Math.max(0, list.length - 2)].id;
+
+        if (list.some((s) => s.id === prevB)) selB.value = prevB;
+        else selB.value = list[list.length - 1].id;
+
+        const snapA = list.find((s) => s.id === selA.value) || list[0];
+        const snapB = list.find((s) => s.id === selB.value) || list[list.length - 1];
+        if (!snapA || !snapB) return;
+
+        const deltaRate = Number(snapB.refRate) - Number(snapA.refRate);
+        const deltaCostPts = Number(snapB.effectiveCostPct) - Number(snapA.effectiveCostPct);
+        const deltaNet = Number(snapB.netCentral) - Number(snapA.netCentral);
+        const deltaNetPct = Number(snapA.netCentral) !== 0 ? (deltaNet / Number(snapA.netCentral)) * 100 : 0;
+        const sign = (v) => (v > 0 ? "+" : "");
+
+        diffBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-navy-400">${echapper(tx("xd_js_delta_taux", "Taux réf. (B − A) :"))}</span>
+            <span class="text-white">${sign(deltaRate)}${fmtNum(deltaRate, 4)} (${fmtNum(snapA.refRate, 4)} → ${fmtNum(snapB.refRate, 4)})</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-navy-400">${echapper(tx("xd_js_delta_cout", "Coût estimé (B − A) :"))}</span>
+            <span class="text-amber-300">${sign(deltaCostPts)}${fmtNum(deltaCostPts, 2)} pts (${fmtNum(snapA.effectiveCostPct, 2)} % → ${fmtNum(snapB.effectiveCostPct, 2)} %)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-navy-400">${echapper(tx("xd_js_delta_net", "Net central (B − A) :"))}</span>
+            <span class="text-emerald-400">${sign(deltaNet)}${fmtNum(deltaNet, 2)} ${snapB.targetCurrency} (${sign(deltaNetPct)}${fmtNum(deltaNetPct, 2)} %)</span>
+          </div>
+        `;
+      }
+
+      
+      function triggerFileDownload(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportSnapshotsJson() {
+        const list = readSnapshots();
+        const payload = {
+          product: "xaalyaData",
+          exportType: "local_snapshots_history",
+          privacyMode: "zero-trace",
+          exportedAt: new Date().toISOString(),
+          count: list.length,
+          snapshots: list
+        };
+        triggerFileDownload(
+          JSON.stringify(payload, null, 2),
+          `xaalyadata-snapshots-${new Date().toISOString().slice(0, 10)}.json`,
+          "application/json;charset=utf-8"
+        );
+      }
+
+      function exportSnapshotsCsv() {
+        const list = readSnapshots();
+        const headers = [
+          "Index",
+          "ID",
+          "Capture le",
+          "Corridor",
+          "Source",
+          "Cible",
+          "Montant",
+          "Taux ref.",
+          "Cout estime (%)",
+          "Net central",
+          "Fraicheur"
+        ];
+        const escapeCell = (v) => {
+          const s = String(v ?? "");
+          return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+        const lines = list.map((s, idx) => [
+          idx + 1,
+          s.id || "",
+          s.capturedAt || "",
+          s.corridor || "",
+          s.sourceCurrency || "",
+          s.targetCurrency || "",
+          s.amount ?? "",
+          s.refRate ?? "",
+          s.effectiveCostPct ?? "",
+          s.netCentral ?? "",
+          s.freshnessStatus || ""
+        ].map(escapeCell).join(";"));
+
+        const csv = "\uFEFFsep=;\n" + headers.map(escapeCell).join(";") + "\n" + lines.join("\n") + (lines.length ? "\n" : "");
+        triggerFileDownload(
+          csv,
+          `xaalyadata-snapshots-${new Date().toISOString().slice(0, 10)}.csv`,
+          "text/csv;charset=utf-8"
+        );
+      }
+
+      function captureCurrentSnapshot() {
+        const preEl = document.getElementById("xd-json-output");
+        if (!preEl || !preEl.dataset.rawJson) return;
+        try {
+          const parsed = JSON.parse(preEl.dataset.rawJson);
+          const bench = parsed.benchmark || {};
+          const list = readSnapshots();
+          const id = `snap_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          const entry = {
+            id,
+            capturedAt: new Date().toISOString(),
+            corridor: parsed.corridor,
+            amount: parsed.amount,
+            sourceCurrency: parsed.sourceCurrency,
+            targetCurrency: parsed.targetCurrency,
+            refRate: parsed.refRate,
+            effectiveCostPct: bench.effectiveCostPct,
+            netCentral: bench.netCentral,
+            freshnessStatus: parsed.governance?.freshnessStatus || "unknown"
+          };
+          list.push(entry);
+          writeSnapshots(list);
+          renderSnapshotComparison();
+          const selB = document.getElementById("xd-snap-b");
+          if (selB) {
+            selB.value = id;
+            renderSnapshotComparison();
+          }
+        } catch (_) {}
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        applyUrlStateToInputs();
+        ["xd-source", "xd-target", "xd-amount"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener("change", renderPreview);
+            el.addEventListener("input", renderPreview);
+          }
+        });
+
+        const copyBtn = document.getElementById("xd-copy-json");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            const raw = document.getElementById("xd-json-output")?.dataset.rawJson || document.getElementById("xd-json-output")?.textContent || "";
+            if (!raw) return;
+            try {
+              await navigator.clipboard.writeText(raw);
+              const prev = copyBtn.textContent;
+              copyBtn.textContent = tx("xd_js_copie", "Copié ✓");
+              setTimeout(() => { copyBtn.textContent = prev; }, 1500);
+            } catch (_) {}
+          });
+        }
+
+        renderPreview();
+        renderSnapshotComparison();
+
+        // Nouvelle langue choisie : on réécrit les phrases produites par le script.
+        document.addEventListener("xaalya:langue", () => {
+          renderPreview();
+          renderSnapshotComparison();
+        });
+
+        const saveSnapBtn = document.getElementById("xd-save-snapshot-btn");
+        if (saveSnapBtn) saveSnapBtn.addEventListener("click", captureCurrentSnapshot);
+
+        const clearSnapBtn = document.getElementById("xd-clear-snapshots-btn");
+        if (clearSnapBtn) {
+          clearSnapBtn.addEventListener("click", () => {
+            writeSnapshots([]);
+            renderSnapshotComparison();
+          });
+        }
+
+        const expSnapCsvBtn = document.getElementById("xd-export-snap-csv");
+        if (expSnapCsvBtn) expSnapCsvBtn.addEventListener("click", exportSnapshotsCsv);
+
+        const expSnapJsonBtn = document.getElementById("xd-export-snap-json");
+        if (expSnapJsonBtn) expSnapJsonBtn.addEventListener("click", exportSnapshotsJson);
+
+        ["xd-snap-a", "xd-snap-b"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("change", renderSnapshotComparison);
+        });
+      });
+
+      if (document.readyState !== "loading") {
+        renderPreview();
+      }
+    })();
+    </script><script src="/ticker.js" defer></script>
+<script src="/menu.js" defer></script>
+<script src="/select-popup.js" defer></script>
+<script src="/back-to-top.js" defer></script>
+</body>
+</html>

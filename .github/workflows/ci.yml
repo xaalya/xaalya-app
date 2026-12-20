@@ -39,6 +39,9 @@ jobs:
       - name: Tests (Jest)
         run: npm test
 
+      - name: Pages générées à jour (corridors, guides, copies traduites, sitemap)
+        run: node scripts/build-site.js --check
+
       - name: CSS compilé à jour
         run: |
           npm run build:css

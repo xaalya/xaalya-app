@@ -70,6 +70,19 @@ async function buildRates() {
     throw new Error('Échec critique : aucune source publique de devises joignable.');
   }
 
+  // Écart entre les deux sources sur chaque devise qu'elles ont en commun (au-delà de 1 %) :
+  // scripts/verifier-taux.js refuse de publier si elles divergent trop sur une devise sensible.
+  const sourceSpread = {};
+  if (primaryRates && backupRates) {
+    for (const [code, v] of Object.entries(backupRates)) {
+      const p = primaryRates[code];
+      if (p > 0 && v > 0) {
+        const ecart = Math.abs(p / v - 1);
+        if (ecart > 0.01) sourceSpread[code] = Number(ecart.toFixed(4));
+      }
+    }
+  }
+
   // Fusion intelligente des sources publiques
   const basePool = { ...(backupRates || {}), ...(primaryRates || {}) };
   basePool.EUR = 1;
@@ -113,6 +126,7 @@ async function buildRates() {
     sources: sourcesUsed,
     currencyCount: Object.keys(basePool).length,
     rates: basePool,
+    sourceSpread,
     ...(previousRates ? { previousUpdatedAt, previousRates } : {})
   };
 

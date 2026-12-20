@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | Soluzioni per la diaspora e reindirizzamenti verificati",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | Soluzioni per la diaspora e reindirizzamenti verificati",
+ "pageName": "xaalyaStore",
  "t005": "Soluzioni concrete per i tuoi progetti e i tuoi cari nel paese d'origine",
  "t006": "Buoni vincolati non convertibili in contanti, salute della famiglia, connettività, banca/assicurazione, immobiliare e viaggi. Xaalya agisce solo come vetrina indipendente e ti reindirizza direttamente all'operatore interessato.",
  "t007": "<span>Modello neutrale al 100 %:</span> nessun incasso su Xaalya, reindirizzamento diretto.",
  "t008": "Corridoio attivo",
  "t009": "Importo di riferimento (facoltativo)",
  "t010": "Cerca un'esigenza o un operatore",
- "t011": "Xaalya è un comparatore indipendente. I link di Xaalya Store portano alle piattaforme ufficiali degli operatori elencati.",
+ "t011": "Xaalya è un comparatore indipendente. I link di xaalyaStore portano alle piattaforme ufficiali degli operatori elencati.",
  "t012": "Nessun fondo transita da Xaalya.",
  "st_cat_all": "Tutte le soluzioni",
  "st_cat_besoins_courants": "Bisogni quotidiani",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "Scegli un partner sanitario:",
  "st_ui_acceder": "Vai alla soluzione",
  "st_ui_signaux": "Segnali di interesse registrati (sessione locale): {n}",
- "st_ui_tabs_aria": "Categorie di Xaalya Store"
+ "st_ui_tabs_aria": "Categorie di xaalyaStore"
 }

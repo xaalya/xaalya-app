@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | Suluhisho za diaspora na uelekezaji uliothibitishwa",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | Suluhisho za diaspora na uelekezaji uliothibitishwa",
+ "pageName": "xaalyaStore",
  "t005": "Suluhisho halisi kwa miradi yako na wapendwa wako nyumbani",
  "t006": "Vocha maalum zisizoweza kubadilishwa kuwa pesa taslimu, afya ya familia, mawasiliano, benki/bima, mali isiyohamishika na usafiri. Xaalya ni dirisha huru tu na inakuelekeza moja kwa moja kwa mtoa huduma husika.",
  "t007": "<span>Mfumo usioegemea upande wowote 100%:</span> hakuna malipo yanayopitia Xaalya, uelekezaji wa moja kwa moja.",
  "t008": "Njia inayotumika",
  "t009": "Kiasi cha rejea (si lazima)",
  "t010": "Tafuta hitaji au mtoa huduma",
- "t011": "Xaalya ni kilinganishi huru. Viungo vilivyo kwenye Xaalya Store vinaelekeza kwenye majukwaa rasmi ya watoa huduma walioorodheshwa.",
+ "t011": "Xaalya ni kilinganishi huru. Viungo vilivyo kwenye xaalyaStore vinaelekeza kwenye majukwaa rasmi ya watoa huduma walioorodheshwa.",
  "t012": "Hakuna fedha zinazopitia Xaalya.",
  "st_cat_all": "Suluhisho zote",
  "st_cat_besoins_courants": "Mahitaji ya kila siku",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "Chagua mshirika wa afya:",
  "st_ui_acceder": "Fikia suluhisho",
  "st_ui_signaux": "Ishara za nia zilizorekodiwa (kipindi cha ndani): {n}",
- "st_ui_tabs_aria": "Aina za Xaalya Store"
+ "st_ui_tabs_aria": "Aina za xaalyaStore"
 }

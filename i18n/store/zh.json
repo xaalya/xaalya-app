@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | 侨民解决方案与经核实的跳转",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | 侨民解决方案与经核实的跳转",
+ "pageName": "xaalyaStore",
  "t005": "为您的项目和家乡亲人提供的实用解决方案",
  "t006": "不可兑换现金的专用代金券、家庭医疗、通信、银行/保险、房产和旅行。Xaalya 仅作为独立展示平台，直接将您引导至相关服务方。",
  "t007": "<span>100% 中立模式：</span>Xaalya 不收取任何款项，直接跳转。",
  "t008": "当前通道",
  "t009": "参考金额（可选）",
  "t010": "搜索需求或服务方",
- "t011": "Xaalya 是独立比价平台。Xaalya Store 中的链接指向所列服务方的官方平台。",
+ "t011": "Xaalya 是独立比价平台。xaalyaStore 中的链接指向所列服务方的官方平台。",
  "t012": "没有任何资金经过 Xaalya。",
  "st_cat_all": "全部方案",
  "st_cat_besoins_courants": "日常需求",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "选择健康合作伙伴：",
  "st_ui_acceder": "前往该方案",
  "st_ui_signaux": "已记录的意向信号（本地会话）：{n}",
- "st_ui_tabs_aria": "Xaalya Store 类别"
+ "st_ui_tabs_aria": "xaalyaStore 类别"
 }

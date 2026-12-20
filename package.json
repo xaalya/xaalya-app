@@ -7,6 +7,7 @@
     "lint": "eslint .",
     "check": "bash scripts/check.sh",
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "build:site": "node scripts/build-site.js",
     "optimize:logo": "node optimize-logo.js",
     "start": "python3 -m http.server 8000 --bind 127.0.0.1"
   },
@@ -16,6 +17,7 @@
     "eslint": "^9.39.5",
     "globals": "^17.15.0",
     "jest": "^30.5.2",
+    "linkedom": "^0.16.11",
     "postcss": "^8.5.32",
     "tailwindcss": "3.4.17"
   }

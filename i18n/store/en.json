@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | Diaspora solutions & verified redirects",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | Diaspora solutions & verified redirects",
+ "pageName": "xaalyaStore",
  "t005": "Practical solutions for your projects and your loved ones back home",
  "t006": "Earmarked vouchers that cannot be converted into cash, family health, connectivity, banking/insurance, real estate and travel. Xaalya acts only as an independent showcase and sends you directly to the provider concerned.",
  "t007": "<span>100% neutral model:</span> no payment goes through Xaalya, direct redirection.",
  "t008": "Active corridor",
  "t009": "Reference amount (optional)",
  "t010": "Search for a need or a provider",
- "t011": "Xaalya is an independent comparator. The links in Xaalya Store lead to the official platforms of the listed providers.",
+ "t011": "Xaalya is an independent comparator. The links in xaalyaStore lead to the official platforms of the listed providers.",
  "t012": "No funds pass through Xaalya.",
  "st_cat_all": "All solutions",
  "st_cat_besoins_courants": "Everyday needs",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "Choose a health partner:",
  "st_ui_acceder": "Go to the solution",
  "st_ui_signaux": "Intent signals recorded (local session): {n}",
- "st_ui_tabs_aria": "Xaalya Store categories"
+ "st_ui_tabs_aria": "xaalyaStore categories"
 }

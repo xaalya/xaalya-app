@@ -60,9 +60,56 @@ function listenResultNow() {
   window.speechSynthesis.speak(utterance);
 }
 
+// Lecture en cours du bloc résultat : les énoncés sont gardés ici pour que le navigateur ne les
+// libère pas avant la fin (Chrome perd alors l'événement « end » et le libellé reste figé).
+const estimateSpeech = { utterances: [], labelEl: null };
+
+const AUDIO_UNAVAILABLE_BY_LANG = {
+  fr: 'Lecture audio indisponible sur cet appareil',
+  en: 'Audio playback unavailable on this device',
+  es: 'Audio no disponible en este dispositivo',
+  pt: 'Áudio indisponível neste dispositivo',
+  de: 'Audiowiedergabe auf diesem Gerät nicht verfügbar',
+  it: 'Audio non disponibile su questo dispositivo',
+  ar: 'التشغيل الصوتي غير متاح على هذا الجهاز',
+  zh: '此设备无法播放语音'
+};
+
+function estimateAudioLabel() {
+  const el = document.getElementById('xaalya-net-audio-label') || document.getElementById('listenEstimateLabel');
+  // Le libellé d'origine est gardé sur l'élément : un second clic ne le remplace pas par « Lecture en cours... ».
+  if (el && !el.dataset.idleLabel) el.dataset.idleLabel = el.textContent;
+  return el;
+}
+
+function restoreEstimateLabel() {
+  const el = estimateSpeech.labelEl;
+  if (el && el.dataset.idleLabel) el.textContent = el.dataset.idleLabel;
+  estimateSpeech.utterances = [];
+  estimateSpeech.labelEl = null;
+}
+
+function flashEstimateLabel(text) {
+  const el = estimateAudioLabel();
+  if (!el) return;
+  el.textContent = text;
+  setTimeout(() => { if (el.dataset.idleLabel) el.textContent = el.dataset.idleLabel; }, 3500);
+}
+
 function listenEstimateNow() {
-  if (!('speechSynthesis' in window)) {
-    console.warn("speechSynthesis non supporté sur ce navigateur.");
+  const uiLang = (document.getElementById('language-select')?.value || document.documentElement.lang || 'fr').toLowerCase().slice(0, 2);
+  const unavailable = AUDIO_UNAVAILABLE_BY_LANG[uiLang] || AUDIO_UNAVAILABLE_BY_LANG[{ bm: 'fr', wo: 'fr', ln: 'fr' }[uiLang]] || AUDIO_UNAVAILABLE_BY_LANG.en;
+
+  if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
+    flashEstimateLabel(unavailable);
+    return;
+  }
+
+  // Un clic pendant la lecture l'arrête : pas de relance immédiate après cancel(), que Chrome et
+  // Safari avalent parfois.
+  if (estimateSpeech.utterances.length && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+    window.speechSynthesis.cancel();
+    restoreEstimateLabel();
     return;
   }
 
@@ -155,69 +202,84 @@ function listenEstimateNow() {
       || null;
   }
 
-  function speakWith(voices) {
-    let spokenLang = lang;
-    let speechLocale = langCodeMap[lang] || 'fr-FR';
-    let voice = pickVoice(voices, speechLocale);
-    if (!voice && voices.length) {
+  // Tout se passe dans le clic, sans attente : Safari sur iPhone refuse une lecture lancée plus
+  // tard (setTimeout, voiceschanged). Si les voix ne sont pas encore chargées, la langue suffit :
+  // le navigateur prend sa voix par défaut pour cette langue.
+  const voices = window.speechSynthesis.getVoices() || [];
+  let spokenLang = lang;
+  let speechLocale = langCodeMap[lang] || 'fr-FR';
+  let voice = pickVoice(voices, speechLocale);
+  if (!voice) {
+    if (voices.length || FALLBACK_LANG[lang]) {
       spokenLang = FALLBACK_LANG[lang] || 'fr';
       speechLocale = langCodeMap[spokenLang];
-      voice = pickVoice(voices, speechLocale) || voices[0];
     }
+    voice = pickVoice(voices, speechLocale) || null;
+  }
 
-    const parsedParts = rawAmountText.match(/([\d\s.,\u00A0\u202F]+)\s*([A-Z]{3})?/);
-    let spokenAmount = rawAmountText;
-    if (parsedParts) {
-      const numStr = parsedParts[1].replace(/[\s\u00A0\u202F]/g, '');
-      // Le code devise (NGN) est dit en toutes lettres (nairas nigérians) dans la langue lue.
-      const ccyCode = parsedParts[2] || '';
-      const ccyName = ccyCode && typeof getSpokenCurrency === 'function' ? getSpokenCurrency(ccyCode, spokenLang) : ccyCode;
-      const ccyStr = ccyName ? ' ' + ccyName : '';
-      const normalizedNum = numStr.includes(',') && !numStr.includes('.')
-        ? numStr.replace(',', '.')
-        : numStr.replace(/,(?=\d{3}(\D|$))/g, '');
-      const val = parseFloat(normalizedNum);
-      if (!Number.isNaN(val)) {
-        spokenAmount = `${val.toLocaleString(speechLocale, { maximumFractionDigits: 2 })}${ccyStr}`;
-      }
+  const parsedParts = rawAmountText.match(/([\d\s.,\u00A0\u202F]+)\s*([A-Z]{3})?/);
+  let spokenAmount = rawAmountText;
+  if (parsedParts) {
+    const numStr = parsedParts[1].replace(/[\s\u00A0\u202F]/g, '');
+    // Le code devise (NGN) est dit en toutes lettres (nairas nigérians) dans la langue lue.
+    const ccyCode = parsedParts[2] || '';
+    const ccyName = ccyCode && typeof getSpokenCurrency === 'function' ? getSpokenCurrency(ccyCode, spokenLang) : ccyCode;
+    const ccyStr = ccyName ? ' ' + ccyName : '';
+    const normalizedNum = numStr.includes(',') && !numStr.includes('.')
+      ? numStr.replace(',', '.')
+      : numStr.replace(/,(?=\d{3}(\D|$))/g, '');
+    const val = parseFloat(normalizedNum);
+    if (!Number.isNaN(val)) {
+      // Au-delà de 100, les centimes n'apportent rien à l'oreille (« 196 197 francs CFA »).
+      spokenAmount = `${val.toLocaleString(speechLocale, { maximumFractionDigits: val >= 100 ? 0 : 2 })}${ccyStr}`;
     }
+  }
 
-    const formatter = messagesByLang[spokenLang] || messagesByLang.fr;
-    const utterance = new SpeechSynthesisUtterance(formatter(spokenAmount));
-    utterance.lang = speechLocale;
+  const formatter = messagesByLang[spokenLang] || messagesByLang.fr;
+  // Une phrase par énoncé : Chrome coupe souvent une lecture d'un seul tenant vers 15 secondes.
+  // Le découpage se fait sur la ponctuation suivie d'une espace, jamais dans un nombre (196,74).
+  const sentences = formatter(spokenAmount).split(/(?<=[.!?。።])\s+/).map((t) => t.trim()).filter(Boolean);
+
+  const labelEl = estimateAudioLabel();
+  estimateSpeech.labelEl = labelEl;
+  estimateSpeech.utterances = sentences.map((text, index) => {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = voice ? voice.lang : speechLocale;
+    if (voice) utterance.voice = voice;
     utterance.rate = 0.95;
-    if (voice) {
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-    }
-
-    const btnLabel = document.getElementById('xaalya-net-audio-label') || document.getElementById('listenEstimateLabel');
-    const originalText = btnLabel ? btnLabel.textContent : '';
-    if (btnLabel) btnLabel.textContent = speakingLabelByLang[lang] || speakingLabelByLang.fr;
-    utterance.onend = () => { if (btnLabel && originalText) btnLabel.textContent = originalText; };
+    if (index === sentences.length - 1) utterance.onend = restoreEstimateLabel;
     utterance.onerror = (ev) => {
-      console.warn("Erreur lecture audio:", ev);
-      if (btnLabel && originalText) btnLabel.textContent = originalText;
+      if (!estimateSpeech.utterances.includes(utterance)) return;
+      const stopped = ev && (ev.error === 'interrupted' || ev.error === 'canceled');
+      if (!stopped) console.warn('Lecture audio impossible :', ev && ev.error);
+      window.speechSynthesis.cancel();
+      restoreEstimateLabel();
+      if (!stopped) flashEstimateLabel(unavailable);
     };
+    return utterance;
+  });
 
-    window.speechSynthesis.speak(utterance);
-  }
-
+  if (labelEl) labelEl.textContent = speakingLabelByLang[lang] || speakingLabelByLang.fr;
   try {
-    window.speechSynthesis.cancel();
-    if (window.speechSynthesis.paused) {
-      window.speechSynthesis.resume();
-    }
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
   } catch (_) {}
+  estimateSpeech.utterances.forEach((u) => window.speechSynthesis.speak(u));
+}
 
-  // Chrome charge la liste des voix en différé : on l'attend un court instant au premier appel.
-  const voicesNow = window.speechSynthesis.getVoices() || [];
-  if (voicesNow.length) {
-    speakWith(voicesNow);
-  } else {
-    let done = false;
-    const go = () => { if (done) return; done = true; speakWith(window.speechSynthesis.getVoices() || []); };
-    window.speechSynthesis.addEventListener('voiceschanged', go, { once: true });
-    setTimeout(go, 600);
+// Les boutons d'écoute du bloc résultat sont redessinés à chaque calcul : un seul écouteur,
+// posé sur le document, les sert tous (plus d'attribut onclick dans le HTML généré).
+document.addEventListener('click', (event) => {
+  const target = event.target;
+  if (target && typeof target.closest === 'function' && target.closest('#xaalya-net-audio-btn, #listenEstimateBtn')) {
+    listenEstimateNow();
   }
+});
+
+// Chrome charge la liste des voix en différé : on la demande dès le chargement, pour qu'elle
+// soit prête au premier clic.
+if ('speechSynthesis' in window) {
+  try {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.addEventListener('voiceschanged', () => window.speechSynthesis.getVoices());
+  } catch (_) {}
 }

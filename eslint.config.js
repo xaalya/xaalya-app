@@ -33,6 +33,10 @@ module.exports = [
     },
   },
   {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: { sourceType: "module", globals: { ...globals.node } },
+  },
+  {
     files: ["**/*.test.js"],
     languageOptions: { globals: { ...globals.jest } },
   },

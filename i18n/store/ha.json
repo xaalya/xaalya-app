@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | Mafita ga 'yan ƙasashen waje da tura masu inganci",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | Mafita ga 'yan ƙasashen waje da tura masu inganci",
+ "pageName": "xaalyaStore",
  "t005": "Mafita na zahiri don ayyukanka da 'yan uwanka a gida",
  "t006": "Takardun kyauta na musamman da ba za a iya canza su zuwa kuɗi ba, lafiyar iyali, sadarwa, banki/inshora, gidaje da tafiya. Xaalya tana aiki ne kawai a matsayin baje koli mai zaman kanta kuma tana tura ka kai tsaye zuwa ga mai bayarwa.",
  "t007": "<span>Tsari na tsaka-tsaki 100%:</span> babu biyan kuɗi ta Xaalya, tura kai tsaye.",
  "t008": "Hanya mai aiki",
  "t009": "Adadin tunani (ba dole ba)",
  "t010": "Nemi buƙata ko mai bayarwa",
- "t011": "Xaalya mai kwatantawa ce mai zaman kanta. Hanyoyin haɗi a Xaalya Store suna kai wa ga dandamalin hukuma na masu bayarwa da aka jera.",
+ "t011": "Xaalya mai kwatantawa ce mai zaman kanta. Hanyoyin haɗi a xaalyaStore suna kai wa ga dandamalin hukuma na masu bayarwa da aka jera.",
  "t012": "Babu kuɗin da ke wucewa ta Xaalya.",
  "st_cat_all": "Duk mafita",
  "st_cat_besoins_courants": "Bukatun yau da kullum",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "Zaɓi abokin hulɗa na lafiya:",
  "st_ui_acceder": "Je zuwa mafitar",
  "st_ui_signaux": "Alamomin sha'awa da aka yi rikodi (zaman gida): {n}",
- "st_ui_tabs_aria": "Rukunonin Xaalya Store"
+ "st_ui_tabs_aria": "Rukunonin xaalyaStore"
 }

@@ -358,9 +358,18 @@
 (function (global) {
   const TELEMETRY_ENDPOINT = "https://xaalya-store-telemetry.xaalya.workers.dev";
 
+  // N'envoie que ce que le worker compte : ni horodatage, ni nom, ni identifiant de visiteur.
+  // Le montant est ramené à une tranche par le worker, qui ne le garde pas.
   function sendSignalToWorker(detail) {
     if (!detail || !TELEMETRY_ENDPOINT) return;
-    const payload = JSON.stringify(detail);
+    const payload = JSON.stringify({
+      itemId: detail.itemId,
+      partnerId: detail.partnerId,
+      category: detail.category,
+      subVertical: detail.subVertical,
+      corridor: detail.corridor,
+      simulatedAmount: detail.simulatedAmount
+    });
 
     try {
       if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {

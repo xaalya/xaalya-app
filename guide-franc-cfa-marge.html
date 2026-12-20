@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- Guide « Franc CFA : repérer la marge cachée sur le taux ». Fichier généré par « npm run build:site » : modifier scripts/site/, pas ce fichier. -->
+<html lang="fr" class="dark" id="html-root" data-i18n-page="guide-franc-cfa-marge">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="g_title">Franc CFA : repérer la marge cachée sur le taux</title>
+  <meta name="description" data-i18n="g_desc" content="1 € = 655,957 F CFA : tout taux plus bas est une marge. Tableau, calcul en 30 secondes et exemple pour vérifier le coût réel d'un envoi vers la zone franc CFA.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://xaalya.com/guide-franc-cfa-marge">
+  <!-- hreflang:debut (généré par npm run build:site) -->
+  <link rel="alternate" hreflang="fr" href="https://xaalya.com/fr/guide-franc-cfa-marge">
+  <link rel="alternate" hreflang="en" href="https://xaalya.com/en/guide-franc-cfa-marge">
+  <link rel="alternate" hreflang="de" href="https://xaalya.com/de/guide-franc-cfa-marge">
+  <link rel="alternate" hreflang="ar" href="https://xaalya.com/ar/guide-franc-cfa-marge">
+  <link rel="alternate" hreflang="pt" href="https://xaalya.com/pt/guide-franc-cfa-marge">
+  <link rel="alternate" hreflang="es" href="https://xaalya.com/es/guide-franc-cfa-marge">
+  <link rel="alternate" hreflang="zh" href="https://xaalya.com/zh/guide-franc-cfa-marge">
+  <link rel="alternate" hreflang="it" href="https://xaalya.com/it/guide-franc-cfa-marge">
+  <link rel="alternate" hreflang="sw" href="https://xaalya.com/sw/guide-franc-cfa-marge">
+  <link rel="alternate" hreflang="x-default" href="https://xaalya.com/guide-franc-cfa-marge">
+  <!-- hreflang:fin -->
+  <link rel="icon" type="image/png" href="/assets/logo-optimized.png">
+  <link rel="apple-touch-icon" href="/assets/logo-optimized.png">
+  <meta property="og:site_name" content="Xaalya">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://xaalya.com/guide-franc-cfa-marge">
+  <meta property="og:title" content="Franc CFA : repérer la marge cachée sur le taux">
+  <meta property="og:description" content="1 € = 655,957 F CFA : tout taux plus bas est une marge. Tableau, calcul en 30 secondes et exemple pour vérifier le coût réel d'un envoi vers la zone franc CFA.">
+  <meta property="og:image" content="https://xaalya.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Franc CFA : repérer la marge cachée sur le taux">
+  <meta name="twitter:description" content="1 € = 655,957 F CFA : tout taux plus bas est une marge. Tableau, calcul en 30 secondes et exemple pour vérifier le coût réel d'un envoi vers la zone franc CFA.">
+  <meta name="twitter:image" content="https://xaalya.com/assets/og-image.jpg">
+  <link rel="stylesheet" href="/dist/output.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Franc CFA : comment repérer la marge cachée sur le taux","name":"Franc CFA : repérer la marge cachée sur le taux","description":"1 € = 655,957 F CFA : tout taux plus bas est une marge. Tableau, calcul en 30 secondes et exemple pour vérifier le coût réel d'un envoi vers la zone franc CFA.","url":"https://xaalya.com/guide-franc-cfa-marge","inLanguage":"fr","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Organization","name":"Xaalya","url":"https://xaalya.com/"},"publisher":{"@type":"Organization","name":"Xaalya","logo":{"@type":"ImageObject","url":"https://xaalya.com/assets/logo.png"}},"image":"https://xaalya.com/assets/og-image.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Le taux euro - franc CFA peut-il changer ?","acceptedAnswer":{"@type":"Answer","text":"Il est fixe depuis 1999. Un changement de parité relèverait d'une décision des États et des banques centrales concernés, jamais d'un opérateur de transfert."}},{"@type":"Question","name":"XOF et XAF, c'est la même monnaie ?","acceptedAnswer":{"@type":"Answer","text":"Non. Ils ont la même valeur face à l'euro, mais ce sont deux monnaies distinctes, émises par deux banques centrales différentes."}},{"@type":"Question","name":"Le franc CFA est-il fixe face au dollar ?","acceptedAnswer":{"@type":"Answer","text":"Non. Seul le taux face à l'euro est fixe. Depuis le dollar, la livre ou le dollar canadien, le taux de référence bouge chaque jour avec le cours de ces monnaies face à l'euro."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://xaalya.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://xaalya.com/corridors"},{"@type":"ListItem","position":3,"name":"Guide : franc CFA","item":"https://xaalya.com/guide-franc-cfa-marge"}]}</script>
+</head>
+<body class="bg-navy-950 text-navy-100 min-h-screen font-sans antialiased">
+
+<header class="border-b border-navy-800/80 bg-navy-950/80 backdrop-blur sticky top-0 z-50">
+  <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
+          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
+            <picture>
+              <source srcset="/assets/logo.webp" type="image/webp">
+              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
+            </picture>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
+            <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">Guide : franc CFA</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <nav id="main-menu" aria-label="Menu principal" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
+        <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
+        <li><a href="/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparateur</a></li>
+        <li><a href="/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Notre modèle</a></li>
+        <li><a href="/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
+        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
+        <li><a href="/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partenaires</a></li>
+        <li><a href="/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
+        <li><a href="/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <label for="language-select" class="sr-only">Langue / Language</label>
+        <select id="language-select" class="bg-navy-950 border border-navy-700 text-white text-sm font-semibold rounded-lg px-3 py-2">
+            <option value="fr">🇫🇷 Français</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="zu">🇿🇦 isiZulu</option>
+            <option value="ln">🇨🇩 Lingala</option>
+            <option value="sn">🇿🇼 Shona</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="sw">🇰🇪 Kiswahili</option>
+            <option value="am">🇪🇹 አማርኛ</option>
+            <option value="yo">🇳🇬 Èdè Yorùbá</option>
+            <option value="ha">🇳🇬 Hausa</option>
+            <option value="wo">🇸🇳 Wolof</option>
+            <option value="bm">🇲🇱 Bamanankan</option>
+        </select>
+        <button id="menu-toggle" type="button" class="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-navy-800 bg-navy-900 text-navy-200 hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-controls="main-menu" aria-expanded="false" aria-label="Menu" data-i18n-aria="menuToggleAria">
+          <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+<!-- Bande défilante des indices des top corridors (ticker.js). Masquée tant que les taux ne sont pas chargés. -->
+<div id="rate-ticker" role="region" aria-label="Indices des top corridors" class="xaalya-ticker border-b border-navy-800/80 bg-navy-900/70" hidden>
+  <div class="flex items-stretch">
+    <span id="rate-ticker-label" class="shrink-0 flex items-center px-3 sm:px-4 max-w-[7.5rem] sm:max-w-none leading-tight text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-navy-950/80 border-r border-navy-800/80">Indices top corridors</span>
+    <div class="xaalya-ticker-viewport relative flex-1 overflow-hidden py-1" dir="ltr">
+      <div id="rate-ticker-track" class="xaalya-ticker-track inline-flex"></div>
+    </div>
+  </div>
+  <p id="rate-ticker-note" class="sr-only"></p>
+</div>
+
+    <main class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 flex-grow">
+    <article class="max-w-3xl mx-auto space-y-6">
+      <nav aria-label="Fil d'Ariane" data-i18n-aria="g_crumb_aria" class="text-xs text-navy-400">
+        <ol class="flex flex-wrap items-center gap-1">
+          <li><a href="/" class="hover:text-emerald-400" data-breadcrumb data-i18n="g_crumb_home">Accueil</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/corridors.html#guides" class="hover:text-emerald-400" data-breadcrumb data-i18n="g_crumb">Guides</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-navy-200" data-breadcrumb data-i18n="pageName">Guide : franc CFA</li>
+        </ol>
+      </nav>
+      <h1 data-i18n="g_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Franc CFA : comment repérer la marge cachée sur le taux</h1>
+      <div class="space-y-5 text-navy-300 leading-relaxed">
+      <p data-i18n="g_0" class="text-lg text-navy-200 leading-relaxed">Entre l'euro et le franc CFA, le taux de référence ne bouge jamais. C'est le seul corridor où la marge cachée d'un opérateur se lit directement sur son taux. Voici comment la repérer en quelques secondes.</p>
+      <h2 data-i18n="g_1" class="text-2xl font-bold text-white pt-4">Une parité fixe depuis 1999</h2>
+      <p data-i18n="g_2">Depuis le passage à l'euro en 1999, <strong>1 € = 655,957 F CFA</strong>. Ce taux vaut pour les deux francs CFA : le franc CFA ouest-africain (XOF), émis par la BCEAO pour le Bénin, le Burkina Faso, la Côte d'Ivoire, la Guinée-Bissau, le Mali, le Niger, le Sénégal et le Togo ; et le franc CFA d'Afrique centrale (XAF), émis par la BEAC pour le Cameroun, la Centrafrique, le Congo, le Gabon, la Guinée équatoriale et le Tchad.</p>
+      <p data-i18n="g_3">Le chiffre vient de l'ancien arrimage au franc français : 1 franc français = 100 F CFA depuis 1994, et 1 € = 6,55957 francs français.</p>
+      <h2 data-i18n="g_4" class="text-2xl font-bold text-white pt-4">Tout taux sous 655,957 est une marge</h2>
+      <p data-i18n="g_5">Puisque le taux de référence est connu, chaque centime en dessous est une marge prise par l'opérateur. Ce que cela représente sur un envoi de 300 € :</p>
+      <div class="overflow-x-auto bg-navy-900 border border-navy-800 rounded-2xl">
+        <table class="w-full border-collapse text-sm">
+          <thead><tr class="border-b border-navy-800 text-navy-400 text-xs uppercase"><th scope="col" class="py-3 px-4 text-left" data-i18n="g_6_h0">Marge</th><th scope="col" class="py-3 px-4 text-right" data-i18n="g_6_h1">Taux appliqué (F CFA pour 1 €)</th><th scope="col" class="py-3 px-4 text-right" data-i18n="g_6_h2">Reçu pour 300 €</th><th scope="col" class="py-3 px-4 text-right" data-i18n="g_6_h3">Perdu par votre proche</th></tr></thead>
+          <tbody class="divide-y divide-navy-800/60">
+            <tr><td class="py-3 px-4 tabular-nums text-left font-semibold text-white" data-i18n="g_6_0_0">0 %</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_0_1">655,957</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_0_2">196 787</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_0_3">0</td></tr>
+            <tr><td class="py-3 px-4 tabular-nums text-left font-semibold text-white" data-i18n="g_6_1_0">0,5 %</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_1_1">652,68</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_1_2">195 803</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_1_3">984</td></tr>
+            <tr><td class="py-3 px-4 tabular-nums text-left font-semibold text-white" data-i18n="g_6_2_0">1 %</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_2_1">649,40</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_2_2">194 819</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_2_3">1 968</td></tr>
+            <tr><td class="py-3 px-4 tabular-nums text-left font-semibold text-white" data-i18n="g_6_3_0">2 %</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_3_1">642,84</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_3_2">192 851</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_3_3">3 936</td></tr>
+            <tr><td class="py-3 px-4 tabular-nums text-left font-semibold text-white" data-i18n="g_6_4_0">3 %</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_4_1">636,28</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_4_2">190 883</td><td class="py-3 px-4 tabular-nums text-right" data-i18n="g_6_4_3">5 904</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-i18n="g_7">Un taux affiché à 655,96 n'est pas une marge : c'est 655,957 arrondi au centième.</p>
+      <h2 data-i18n="g_8" class="text-2xl font-bold text-white pt-4">Vérifier en 30 secondes, frais compris</h2>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li data-i18n="g_9_0">Demandez le montant exact reçu en F CFA pour votre envoi en euros.</li>
+        <li data-i18n="g_9_1">Divisez ce montant par les euros que vous payez, frais compris : c'est votre taux effectif.</li>
+        <li data-i18n="g_9_2">Coût total = (655,957 − taux effectif) ÷ 655,957.</li>
+      </ol>
+      <p data-i18n="g_10">Exemple : vous payez 300 € et votre proche reçoit 192 000 F CFA. Taux effectif : 640,00. Coût total : 2,43 %.</p>
+      <h2 data-i18n="g_11" class="text-2xl font-bold text-white pt-4">Attention aux frais côté réception</h2>
+      <p data-i18n="g_12">Le calcul ci-dessus couvre ce que vous payez. Si votre proche doit payer pour retirer l'argent, par exemple depuis un portefeuille mobile, ajoutez ces frais au coût total.</p>
+      <h2 data-i18n="g_13" class="text-2xl font-bold text-white pt-4">Questions fréquentes</h2>
+      <h3 data-faq-q data-i18n="g_14" class="text-base font-semibold text-white pt-2">Le taux euro - franc CFA peut-il changer ?</h3>
+      <p data-faq-a data-i18n="g_15">Il est fixe depuis 1999. Un changement de parité relèverait d'une décision des États et des banques centrales concernés, jamais d'un opérateur de transfert.</p>
+      <h3 data-faq-q data-i18n="g_16" class="text-base font-semibold text-white pt-2">XOF et XAF, c'est la même monnaie ?</h3>
+      <p data-faq-a data-i18n="g_17">Non. Ils ont la même valeur face à l'euro, mais ce sont deux monnaies distinctes, émises par deux banques centrales différentes.</p>
+      <h3 data-faq-q data-i18n="g_18" class="text-base font-semibold text-white pt-2">Le franc CFA est-il fixe face au dollar ?</h3>
+      <p data-faq-a data-i18n="g_19">Non. Seul le taux face à l'euro est fixe. Depuis le dollar, la livre ou le dollar canadien, le taux de référence bouge chaque jour avec le cours de ces monnaies face à l'euro.</p>
+      </div>
+      <section class="border-t border-navy-800 pt-6 space-y-3">
+        <h2 data-i18n="g_more_title" class="text-lg font-bold text-white">Pour aller plus loin</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/" class="text-emerald-400 hover:underline" data-i18n="g_more_cta">Comparer les opérateurs</a></li>
+          <li><a href="/corridors.html" class="text-emerald-400 hover:underline" data-i18n="g_more_hub">Les corridors pays par pays</a></li>
+          <li><a href="/guide-cout-reel-transfert-afrique.html" class="text-emerald-400 hover:underline" data-i18n="g_more_other">Le vrai coût d'un transfert d'argent vers l'Afrique</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+
+  <footer class="border-t border-navy-800/80 bg-navy-950 py-6 text-sm text-navy-400">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p data-i18n="footer_copy">© 2026 Xaalya. Tous droits réservés.</p>
+      <nav aria-label="Informations légales" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-i18n-aria="footerAria">
+        <a href="/contact.html" data-i18n="footer_contact" class="text-navy-300 hover:text-emerald-400 transition-colors">Contact</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/transparence.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_transp">Transparence &amp; mentions légales</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/confidentialite.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_privacy">Confidentialité</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/lang-detect.js"></script>
+  <script src="/i18n.js"></script>
+<script src="/ticker.js" defer></script>
+<script src="/menu.js" defer></script>
+<script src="/select-popup.js" defer></script>
+<script src="/back-to-top.js" defer></script>
+</body>
+</html>

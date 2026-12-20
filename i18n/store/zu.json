@@ -1,13 +1,13 @@
 {
- "metaTitle": "Xaalya Store | Izixazululo zabahlala phesheya nokuqondisa okuqinisekisiwe",
- "pageName": "Store",
+ "metaTitle": "xaalyaStore | Izixazululo zabahlala phesheya nokuqondisa okuqinisekisiwe",
+ "pageName": "xaalyaStore",
  "t005": "Izixazululo eziphathekayo zamaphrojekthi akho nabathandekayo bakho ekhaya",
  "t006": "Amavawusha anikezelwe angeke aguqulelwe kumali, impilo yomndeni, ukuxhumana, amabhange/umshwalense, izakhiwo nokuhamba. I-Xaalya isebenza kuphela njengewindi elizimele futhi ikuqondise ngqo kumhlinzeki ofanele.",
  "t007": "<span>Imodeli engathathi hlangothi ngo-100%:</span> ayikho inkokhelo edlula ku-Xaalya, ukuqondisa ngqo.",
  "t008": "Umzila osebenzayo",
  "t009": "Inani lesithenjwa (akuphoqelekile)",
  "t010": "Sesha isidingo noma umhlinzeki",
- "t011": "I-Xaalya isiqhathanisi esizimele. Izixhumanisi ku-Xaalya Store ziholela ezinkundleni ezisemthethweni zabahlinzeki abafakwe ohlwini.",
+ "t011": "I-Xaalya isiqhathanisi esizimele. Izixhumanisi ku-xaalyaStore ziholela ezinkundleni ezisemthethweni zabahlinzeki abafakwe ohlwini.",
  "t012": "Ayikho imali edlula ku-Xaalya.",
  "st_cat_all": "Zonke izixazululo",
  "st_cat_besoins_courants": "Izidingo zansuku zonke",
@@ -71,5 +71,5 @@
  "st_ui_partenaire": "Khetha uzakwethu wezempilo:",
  "st_ui_acceder": "Iya esixazululweni",
  "st_ui_signaux": "Izimpawu zesithakazelo eziqoshiwe (iseshini yendawo): {n}",
- "st_ui_tabs_aria": "Izigaba ze-Xaalya Store"
+ "st_ui_tabs_aria": "Izigaba ze-xaalyaStore"
 }
