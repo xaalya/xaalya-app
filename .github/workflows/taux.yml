@@ -1,0 +1,70 @@
+# Mise à jour quotidienne des taux de référence (rates.json) et des pages qui les affichent.
+#
+# Sources : uniquement des sources publiques ouvertes (update-rates.js), parités fixes pour le
+# franc CFA et le franc comorien. Aucun scraping d'opérateur.
+# Si les taux sont incomplets ou aberrants (scripts/verifier-taux.js), rien n'est publié : le site
+# garde les taux de la veille et GitHub signale l'échec du workflow.
+# L'envoi sur main déclenche le déploiement Cloudflare Pages.
+name: Taux du jour
+
+on:
+  schedule:
+    - cron: "15 5 * * *" # chaque jour à 05:15 UTC
+  workflow_dispatch:
+    inputs:
+      accepter_variation:
+        description: "Publier malgré une forte variation (après avoir vérifié qu'elle est réelle, par exemple une dévaluation)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: taux-du-jour
+  cancel-in-progress: false
+
+jobs:
+  taux:
+    name: Relever les taux et régénérer les pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Relevé des taux publics
+        run: node update-rates.js
+
+      - name: Contrôle des taux avant publication
+        run: node scripts/verifier-taux.js rates.json ${{ inputs.accepter_variation && '--accepter-variation' || '' }}
+
+      - name: Régénération des pages (corridors, guides, copies traduites, sitemap)
+        run: npm run build:site
+
+      - name: Contrôle des pages générées
+        run: |
+          npm run check
+          node scripts/build-site.js --check
+
+      - name: Publication
+        run: |
+          git config user.name "Xaalya Taux"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Seuls des fichiers déjà suivis changent (taux, pages générées, sitemap).
+          git add --update
+          if git diff --cached --quiet; then
+            echo "Aucun changement de taux."
+            exit 0
+          fi
+          git commit -m "Taux du jour : $(date -u +%Y-%m-%d)"
+          git push origin HEAD:main
