@@ -1,0 +1,39 @@
+name: Xaalya Data Pro Analytics Export
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: "Fenêtre en jours (ex: 7, 21, 30)"
+        required: false
+        default: "21"
+
+jobs:
+  export-corridors:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Export zero-trace corridors CSV
+        env:
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+          CF_ACCOUNT_ID: "94969a1b4fb22fd6c2fe64d45b6beaba"
+          XAALYA_HOST: "xaalya.com"
+          LOOKBACK_DAYS: ${{ inputs.lookback_days || '21' }}
+          OUT_DIR: "artifacts"
+        run: node scripts/export-corridors.mjs
+
+      - name: Upload CSV artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xaalya-corridors-csv
+          path: artifacts/xaalya-corridors-*.csv
+          retention-days: 90

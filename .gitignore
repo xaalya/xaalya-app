@@ -17,5 +17,12 @@ operators-corridors.json
 # Fichiers locaux de Wrangler
 .wrangler/
 
+<<<<<<< HEAD
 # Coefficients du coût privé (secret COUT_PRIVE du worker) : jamais dans le dépôt, que le site publie
 workers/cout-prive.json
+=======
+# Exports et artefacts locaux Xaalya Data Pro
+xaalya-*.csv
+xaalya-*.json
+artifacts/
+>>>>>>> 5d759dc (feat: add zero-trace corridors CSV export script and weekly workflow)
