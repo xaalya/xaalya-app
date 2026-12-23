@@ -1,6 +1,6 @@
 {
  "cp_title": "Send money France → Côte d'Ivoire: rate and real cost",
- "cp_desc": "Sending money from France to Côte d'Ivoire: EUR/XOF rate on December 22, 2026, amount received by cost, and how to spot the hidden margin.",
+ "cp_desc": "Sending money from France to Côte d'Ivoire: EUR/XOF rate on December 23, 2026, amount received by cost, and how to spot the hidden margin.",
  "pageName": "France → Côte d'Ivoire",
  "cp_crumb_home": "Home",
  "cp_crumb_hub": "Corridors",
@@ -9,7 +9,7 @@
  "cp_rate_title": "Reference rate",
  "cp_rate_value": "€1 = 655.957 XOF",
  "cp_rate_kind": "Fixed rate: guaranteed parity between the euro and the CFA franc.",
- "cp_rate_date": "As of December 22, 2026.",
+ "cp_rate_date": "As of December 23, 2026.",
  "cp_currency": "Côte d'Ivoire uses the West African CFA franc (XOF), issued by the BCEAO for the WAEMU countries. Its euro rate has been fixed since 1999: €1 = 655.957 CFA francs. Any lower rate therefore includes an exchange margin.",
  "cp_table_title": "What your recipient really gets",
  "cp_table_sub": "Amount received in XOF by total transfer cost, fees and exchange margin included. At 0%, it is the amount at the reference rate, with no cost at all.",
