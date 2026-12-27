@@ -26,6 +26,11 @@ describe("Décompte des simulations (simulation-signal.js)", () => {
     expect(sim.amountBand(5000)).toBe("5000+");
   });
 
+  test("montant de référence le plus proche", () => {
+    expect([30, 149, 150, 349, 350, 749, 750, 9000].map(sim.amountRef)).toEqual([100, 100, 200, 200, 500, 500, 1000, 1000]);
+    expect(sim.amountRef(null)).toBeNull();
+  });
+
   describe("suivi des saisies", () => {
     let sent;
     let tracker;
@@ -47,7 +52,7 @@ describe("Décompte des simulations (simulation-signal.js)", () => {
       }
       expect(sent).toEqual([]);
       jest.advanceTimersByTime(2000);
-      expect(sent).toEqual([{ corridor: "EUR/XOF", band: "200-300" }]);
+      expect(sent).toEqual([{ corridor: "EUR/XOF", band: "200-300", ref: 200 }]);
     });
 
     test("pas de double compte pour le même corridor et la même tranche", () => {
@@ -58,15 +63,15 @@ describe("Décompte des simulations (simulation-signal.js)", () => {
       tracker.change("EUR", "NGN", "260");
       jest.advanceTimersByTime(2000);
       expect(sent).toEqual([
-        { corridor: "EUR/XOF", band: "200-300" },
-        { corridor: "EUR/NGN", band: "200-300" },
+        { corridor: "EUR/XOF", band: "200-300", ref: 200 },
+        { corridor: "EUR/NGN", band: "200-300", ref: 200 },
       ]);
     });
 
     test("la page quittée avant le délai compte quand même la simulation", () => {
       tracker.change("USD", "NGN", "250");
       tracker.flush();
-      expect(sent).toEqual([{ corridor: "USD/NGN", band: "200-300" }]);
+      expect(sent).toEqual([{ corridor: "USD/NGN", band: "200-300", ref: 200 }]);
       tracker.flush();
       expect(sent).toHaveLength(1);
     });
@@ -107,7 +112,9 @@ describe("Décompte des simulations (simulation-signal.js)", () => {
       __XAALYA_RATES_CACHE__: ratesData,
       document: {
         readyState: "complete",
+        addEventListener: (type, fn) => (handlers[`document:${type}`] = fn),
         getElementById: (id) => ({
+          selectedOptions: [{ dataset: { pays: "FR" } }],
           get value() {
             return values[id];
           },
@@ -127,8 +134,19 @@ describe("Décompte des simulations (simulation-signal.js)", () => {
     expect(win.fetch).toHaveBeenCalledTimes(1);
     const [url, init] = win.fetch.mock.calls[0];
     expect(url).toBe("https://xaalya-store-telemetry.xaalya.workers.dev/sim");
-    expect(JSON.parse(init.body)).toEqual({ corridor: "EUR/XOF", band: "100-200" });
+    expect(JSON.parse(init.body)).toEqual({ corridor: "EUR/XOF", band: "100-200", ref: 200, depart: "FR", arrivee: "FR" });
     expect(init.credentials).toBe("omit");
+
+    // Départ vers un opérateur : compté une fois, même après un double clic.
+    const lien = { dataset: { operator: "wise", rail: "banque" } };
+    const clic = { isTrusted: true, target: { closest: () => lien } };
+    handlers["document:click"]({ ...clic, isTrusted: false });
+    handlers["document:click"](clic);
+    handlers["document:click"](clic);
+    expect(win.fetch).toHaveBeenCalledTimes(2);
+    const [clickUrl, clickInit] = win.fetch.mock.calls[1];
+    expect(clickUrl).toBe(sim.CLICK_ENDPOINT);
+    expect(JSON.parse(clickInit.body)).toEqual({ corridor: "EUR/XOF", ref: 200, operator: "wise", rail: "banque", depart: "FR", arrivee: "FR" });
     jest.useRealTimers();
   });
 });

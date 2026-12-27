@@ -275,7 +275,7 @@ function mainCorridor(c, T, { devise }) {
   const autres = CORRIDORS.filter((x) => x.slug !== c.slug).map((x) => ({ slug: x.slug, cle: `cp_link_${x.slug}` }))
     .map((x) => `          <li><a href="/${x.slug}.html" class="text-emerald-400 hover:underline" data-i18n="${x.cle}">${T[x.cle]}</a></li>`)
     .join("\n");
-  const comparateur = `/?from=${devise}&amp;to=${c.dst}&amp;amount=500`;
+  const comparateur = `/?from=${devise}&amp;to=${c.dst}&amp;depart=${c.src === "UK" ? "GB" : c.src}&amp;arrivee=${c.iso}&amp;amount=500`;
   return `  <main class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 space-y-10 flex-grow">
 
     <nav aria-label="Fil d'Ariane" data-i18n-aria="cp_crumb_aria" class="text-xs text-navy-400">

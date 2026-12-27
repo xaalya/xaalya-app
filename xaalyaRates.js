@@ -18,6 +18,20 @@
 
   const OPERATOR_DELIVERY_PROFILES = {"nala":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"sendwave":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"taptap":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"lemfi":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"paysend":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"wise":[{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"remitly":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"},{"modeKey":"mCash","delaiKey":"dFastDelayed"}],"worldremit":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"},{"modeKey":"mCash","delaiKey":"dFastDelayed"}],"wu":[{"modeKey":"mCash","delaiKey":"dInstant"},{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dDelayed"}],"mg":[{"modeKey":"mCash","delaiKey":"dInstant"},{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dDelayed"}],"ria":[{"modeKey":"mCash","delaiKey":"dInstant"},{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dDelayed"}]};
 
+  // Mode de réception choisi par le visiteur ; null = tous.
+  const RAILS = { mMobile: "mobile_money", mCash: "cash_pickup", mBank: "banque" };
+  let railChoisi = null;
+  const accepteRail = (profile) => !railChoisi || (OPERATOR_DELIVERY_PROFILES[profile.id] || []).some((e) => RAILS[e.modeKey] === railChoisi);
+
+  function choixRailHtml() {
+    const t = getRatesI18n();
+    const boutons = Object.entries(RAILS).map(([cle, rail]) => {
+      const actif = rail === railChoisi;
+      return `<button type="button" data-rail-choix="${rail}" aria-pressed="${actif}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${actif ? "bg-emerald-500 text-navy-950 border-emerald-400" : "bg-navy-950 text-navy-300 border-navy-700 hover:border-navy-500"}">${t[cle]}</button>`;
+    }).join("");
+    return `<div role="group" aria-label="${t.colReception}" class="flex flex-wrap items-center gap-2"><span class="text-xs text-navy-400">${t.colReception}</span>${boutons}</div>`;
+  }
+
     function getDeliveryByProfile(profile) {
       const i18n = typeof getRatesI18n === "function" ? getRatesI18n() : {};
       const id = profile && profile.id ? String(profile.id).toLowerCase() : "";
@@ -39,7 +53,7 @@
     function renderOrderedSections(container, payload) {
     window.__XAALYA_LAST_RENDER_ARGS__ = { container, payload };
     const { source, target, refRate, stamp, estimates, isNewDailyStamp } = payload;
-    const list = Array.isArray(estimates) ? estimates : [];
+    const list = (Array.isArray(estimates) ? estimates : []).filter((e) => accepteRail(e.profile));
     const bestNonNeutral = list.find((e) => !e.profile.neutralBenchmark) || list[0];
 
     const netDisplay = bestNonNeutral
@@ -64,7 +78,7 @@
               <td class="py-2.5 px-1.5 sm:px-3">${modesCell}</td>
               <td class="py-2.5 px-1.5 sm:px-3">${delaisCell}</td>
               <td class="py-2.5 px-1.5 sm:px-3 text-right whitespace-nowrap">
-                <a href="${item.profile ? item.profile.url : "#"}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-2xs sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
+                <a href="${item.profile ? item.profile.url : "#"}" data-operator="${item.profile ? item.profile.id : ""}" data-rail="${railChoisi || ""}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-2xs sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
                   ${getRatesI18n().btnSend}
                 </a>
               </td>
@@ -94,7 +108,7 @@
                 <div>${t.colRange}${deuxPoints}<span class="font-mono">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</span></div>
               </div>
               ${modes ? `<ul class="text-xs space-y-0.5" aria-label="${t.colReception}">${modes}</ul>` : ""}
-              <a href="${item.profile ? item.profile.url : "#"}" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center py-2.5 rounded-lg text-sm font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
+              <a href="${item.profile ? item.profile.url : "#"}" data-operator="${item.profile ? item.profile.id : ""}" data-rail="${railChoisi || ""}" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center py-2.5 rounded-lg text-sm font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
                 ${t.btnSend}
               </a>
             </li>`;
@@ -128,6 +142,7 @@
           ${getRatesI18n().refRateLabel} <span class="font-mono text-navy-300">1 ${source} = ${Number(refRate).toLocaleString(getRatesI18n().locale, { maximumFractionDigits: 4 })} ${target}</span>
         </div>
         ${pegNoticeHtml(source, target)}
+        ${ajustementPaysHtml()}
         <p class="text-xs text-emerald-400 pt-1">
           ${getRatesI18n().verifyNotice} <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">${getRatesI18n().howWeEstimateLabel}</a>
         </p>
@@ -145,6 +160,7 @@
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-navy-200">${getRatesI18n().topOpsTitle}</h3>
           </div>
+          ${choixRailHtml()}
           <ul class="sm:hidden divide-y divide-navy-800/80">
             ${cardsHtml}
           </ul>
@@ -173,6 +189,18 @@
       </div>
     `;
   }
+
+  // Un second clic sur le mode actif l'enlève. Le focus revient sur le bouton, recréé avec la liste.
+  document.addEventListener("click", (e) => {
+    const bouton = e.target.closest ? e.target.closest("[data-rail-choix]") : null;
+    const last = window.__XAALYA_LAST_RENDER_ARGS__;
+    if (!bouton || !last) return;
+    const rail = bouton.getAttribute("data-rail-choix");
+    railChoisi = railChoisi === rail ? null : rail;
+    renderOrderedSections(last.container, last.payload);
+    const recree = document.querySelector(`[data-rail-choix="${rail}"]`);
+    if (recree) recree.focus();
+  });
 
   // Taux introuvable : on n'affiche aucun montant plutôt qu'un montant faux.
   function renderRateUnavailable(container, source, target) {
@@ -716,13 +744,14 @@ function formatMoney(val, currency) {
   return currency ? `${formatted} ${currency}` : formatted;
 }
 
-function estimateChowLinNetForProfile(profile, amount, refRate, corridorKey, ratesData, daySeed) {
+// facteurPays : ajustement du coût selon le pays de réception (pays.js) ; 1 = neutre.
+function estimateChowLinNetForProfile(profile, amount, refRate, corridorKey, ratesData, daySeed, facteurPays = 1) {
   if (typeof window !== "undefined" && typeof window.estimateChowLinNetForProfile === "function") {
-    return window.estimateChowLinNetForProfile(profile, amount, refRate, corridorKey, ratesData, daySeed);
+    return window.estimateChowLinNetForProfile(profile, amount, refRate, corridorKey, ratesData, daySeed, facteurPays);
   }
   const gross = Number(amount || 300) * Number(refRate || 1);
   const offset = profile && typeof profile.costOffset === "number" ? profile.costOffset : 0.01;
-  const effectiveCostPct = Math.max(0.1, Number(((0.006 + offset) * 100).toFixed(2)));
+  const effectiveCostPct = Math.max(0.1, Number(((0.006 + offset) * 100 * facteurPays).toFixed(2)));
   const factor = Math.max(0.85, 1 - effectiveCostPct / 100);
   const netCentral = gross * factor;
   return {
@@ -754,14 +783,16 @@ function estimateChowLinNetForProfile(profile, amount, refRate, corridorKey, rat
   }
 
   // Calcul pur : réutilisé par l'accueil, la page corridor et les tests.
-  function computeEstimates({ source, target, amount, ratesData }) {
+  // pays : pays de réception (« ML »), facultatif. Il ajuste le coût, jamais le taux de référence.
+  function computeEstimates({ source, target, amount, ratesData, pays = null }) {
     const refRate = computeCompositeRate(source, target, ratesData);
     if (typeof refRate !== "number" || !Number.isFinite(refRate) || refRate <= 0) return null;
 
+    const facteurPays = pays && window.XaalyaPays ? window.XaalyaPays.facteurCout(pays) : 1;
     const corridorKey = `${source}->${target}`;
     const daySeed = Math.floor(Date.now() / 86400000);
     const estimates = OPERATOR_PROFILES
-      .map((p) => estimateChowLinNetForProfile(p, amount, refRate, corridorKey, ratesData, daySeed))
+      .map((p) => estimateChowLinNetForProfile(p, amount, refRate, corridorKey, ratesData, daySeed, facteurPays))
       .sort((a, b) => {
         if (a.profile.neutralBenchmark !== b.profile.neutralBenchmark) {
           return a.profile.neutralBenchmark ? 1 : -1;
@@ -770,6 +801,20 @@ function estimateChowLinNetForProfile(profile, amount, refRate, corridorKey, rat
       });
     const best = estimates.find((e) => !e.profile.neutralBenchmark) || estimates[0];
     return { corridorKey, refRate, estimates, best };
+  }
+
+function paysReception(select) {
+    return window.XaalyaPays && select ? window.XaalyaPays.paysChoisi(select) : null;
+  }
+
+  // Source et valeur de l'ajustement par pays (attribution demandée par la licence CC BY 4.0).
+  function ajustementPaysHtml() {
+    const select = document.getElementById("targetCurrency");
+    const pays = paysReception(select);
+    if (!pays || !window.XaalyaPays.aDonneeCout(pays)) return "";
+    const nom = select.options[select.selectedIndex].textContent.replace(/\s*\([A-Z]{3}\)\s*$/, "").trim();
+    const facteur = window.XaalyaPays.facteurCout(pays).toLocaleString(getRatesI18n().locale, { minimumFractionDigits: 2 });
+    return `<div class="text-xs text-navy-400">${nom} × ${facteur} · <a href="https://data.worldbank.org/indicator/SI.RMT.COST.IB.ZS" target="_blank" rel="noopener noreferrer" class="underline hover:text-emerald-300">World Bank RPW ${window.XaalyaPays.ANNEES_COUT}</a></div>`;
   }
 
 async function runXaalyaModel() {
@@ -784,7 +829,7 @@ async function runXaalyaModel() {
     const amount = Math.max(1, Number(amtEl?.value || 300));
 
     const ratesData = await loadRatesData();
-    const model = computeEstimates({ source, target, amount, ratesData });
+    const model = computeEstimates({ source, target, amount, ratesData, pays: paysReception(tgtEl) });
     const midnightStamp = getDailyMidnightGmtStamp();
 
     const prevStamp = window.__XAALYA_LAST_MIDNIGHT_STAMP__ || "";
@@ -853,14 +898,10 @@ async function runXaalyaModel() {
 
   function bindTopCorridors() {
     const origSelect = window.selectCorridor;
-    window.selectCorridor = function (src, tgt) {
+    window.selectCorridor = function (src, tgt, depart, arrivee) {
       if (typeof origSelect === "function") {
-        origSelect(src, tgt);
+        origSelect(src, tgt, depart, arrivee);
       }
-      const srcEl = document.getElementById("sourceCurrency");
-      const tgtEl = document.getElementById("targetCurrency");
-      if (srcEl && src) srcEl.value = extractCurrencyCode(src);
-      if (tgtEl && tgt) tgtEl.value = extractCurrencyCode(tgt);
       runXaalyaModel();
     };
   }

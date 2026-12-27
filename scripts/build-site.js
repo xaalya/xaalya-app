@@ -156,7 +156,8 @@ for (const p of infos) {
     if (p.accueil) {
       const trad = Object.assign({}, TRANSLATIONS.en, TRANSLATIONS[lang]);
       const heroTitle = trad.heroTitleTpl.replace("{amount}", "300").replace("{symbol}", "€");
-      accueil = lang === p.source ? { trad, heroTitle } : { trad, heroTitle, title: `Xaalya | ${heroTitle}`, description: trad.heroSub };
+      const nomsPays = JSON.parse(lire(`i18n/pays/${lang}.json`));
+      accueil = lang === p.source ? { trad, heroTitle, nomsPays } : { trad, heroTitle, nomsPays, title: `Xaalya | ${heroTitle}`, description: trad.heroSub };
     } else if (lang !== p.source) {
       const page = JSON.parse(lire(`i18n/${p.slug}/${lang}.json`));
       dict = Object.assign({}, commun[lang], page);
