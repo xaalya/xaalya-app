@@ -4,7 +4,9 @@
 # Ce qu'il stocke, dans le Durable Object StoreAggregates :
 #   - clics de la boutique : compteurs jour × corridor × offre × partenaire × tranche ;
 #   - simulations du comparateur : compteurs jour × corridor × tranche (équivalent euros) ;
-#   - relevé quotidien des 294 corridors : taux de référence publics + modèle du site.
+#   - journal MarketPulse : recherches (jour × corridor × montant de référence), clics sortants
+#     (+ code opérateur × mode de réception) et trois relevés par jour, jamais écrasés ;
+#   - dernier relevé du jour des 294 corridors : taux de référence publics + modèle du site.
 # Confidentialité : aucun relevé individuel, aucune adresse IP, aucune heure précise, aucun
 # montant exact.
 #
@@ -16,6 +18,7 @@
 #   npx wrangler deploy
 # Secret (jamais dans ce fichier) :
 #   npx wrangler secret put STATS_TOKEN
+#   npx wrangler secret put COUT_PRIVE < cout-prive.json   (fichier local, ignoré par git)
 #
 # À compléter par le propriétaire du compte avant le premier déploiement :
 #   1. l'identifiant de l'espace KV existant (tableau de bord > Storage & Databases > KV) ;
@@ -28,7 +31,7 @@
 #     https://xaalya-store-telemetry.xaalya.workers.dev/admin/migrate-legacy
 # Quand l'espace KV est vide, la section [[kv_namespaces]] ci-dessous peut être retirée.
 #
-# Premier relevé des taux sans attendre la nuit (sinon, chaque nuit à 2 h UTC) :
+# Premier relevé des taux sans attendre la nuit (sinon, à la prochaine heure de relevé) :
 #   curl -X POST -H "Authorization: Bearer $STATS_TOKEN" \
 #     https://xaalya-store-telemetry.xaalya.workers.dev/admin/data/snapshot
 # Le dashboard d'administration a aussi un bouton « Relever les taux maintenant ».
@@ -47,9 +50,10 @@ class_name = "StoreAggregates"
 tag = "v1"
 new_sqlite_classes = ["StoreAggregates"]
 
-# Relevé quotidien des 294 corridors, à 2 h UTC (les sources publiques publient vers minuit).
+# Relevés des 294 corridors, toujours aux mêmes heures : 2 h, 10 h et 18 h UTC. Ne pas les changer :
+# les relevés du journal ne se comparent qu'à heure égale.
 [triggers]
-crons = ["0 2 * * *"]
+crons = ["0 2,10,18 * * *"]
 
 # Ancien stockage des relevés individuels : sert seulement à la migration ci-dessus.
 [[kv_namespaces]]

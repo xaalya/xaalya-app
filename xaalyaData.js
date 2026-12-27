@@ -10,11 +10,40 @@
 })(typeof window !== "undefined" ? window : this, function () {
   const FIXED_CFA_PER_EUR = 655.957;
 
+  // Coût banque / SWIFT par palier (part du montant), calculé hors du site. Ce fichier est public : il
+  // ne contient que des résultats, jamais la formule. La même table est vérifiée par data-model.test.js.
+  const PALIERS = [500, 1000, 5000, 10000];
+  const COUTS_PAR_PALIER = {
+    "EUR->MAD": [0.0556083, 0.0392, 0.0253205, 0.0233752],
+    "EUR->RWF": [0.0640083, 0.0476, 0.0337205, 0.0317752],
+    "EUR->XAF": [0.0612083, 0.0448, 0.0309205, 0.0289752],
+    "EUR->XOF": [0.0598083, 0.0434, 0.0295205, 0.0275752],
+    "EUR->ZAR": [0.0528083, 0.0364, 0.0225205, 0.0205752],
+    "GBP->GHS": [0.0689083, 0.0525, 0.0386205, 0.0366752],
+    "GBP->NGN": [0.0682083, 0.0518, 0.0379205, 0.0359752],
+    "GBP->XOF": [0.0633083, 0.0469, 0.0330205, 0.0310752],
+    "USD->KES": [0.0626083, 0.0462, 0.0323205, 0.0303752],
+    "USD->NGN": [0.0668083, 0.0504, 0.0365205, 0.0345752],
+    "USD->TZS": [0.0654083, 0.049, 0.0351205, 0.0331752],
+    "USD->UGX": [0.0647083, 0.0483, 0.0344205, 0.0324752],
+    "USD->XOF": [0.0626083, 0.0462, 0.0323205, 0.0303752]
+  };
+  const COUTS_DEFAUT = [0.0640083, 0.0476, 0.0337205, 0.0317752];
+
+  // Entre deux paliers, interpolation ; hors des paliers, le plus proche.
+  function coutBancaire(corridorKey, montant) {
+    const couts = COUTS_PAR_PALIER[corridorKey] || COUTS_DEFAUT;
+    const i = PALIERS.findIndex((p) => montant <= p);
+    if (i === 0) return couts[0];
+    if (i === -1) return couts[couts.length - 1];
+    const part = Math.log(montant / PALIERS[i - 1]) / Math.log(PALIERS[i] / PALIERS[i - 1]);
+    return couts[i - 1] + (couts[i] - couts[i - 1]) * part;
+  }
+
   const SWIFT_BENCHMARKS = {
     "EUR->XOF": {
       corridor: "EUR->XOF",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.062,
       spreadHalfWidth: 0.015,
       fixedFeeHint: "15 EUR - 35 EUR (frais emetteur + correspondants)",
       settlementDays: "2 a 5 jours ouvres"
@@ -22,7 +51,6 @@
     "EUR->XAF": {
       corridor: "EUR->XAF",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.064,
       spreadHalfWidth: 0.015,
       fixedFeeHint: "15 EUR - 35 EUR (frais emetteur + correspondants)",
       settlementDays: "2 a 5 jours ouvres"
@@ -30,7 +58,6 @@
     "USD->NGN": {
       corridor: "USD->NGN",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.072,
       spreadHalfWidth: 0.020,
       fixedFeeHint: "20 USD - 45 USD (correspondants et change)",
       settlementDays: "2 a 5 jours ouvres"
@@ -38,7 +65,6 @@
     "GBP->NGN": {
       corridor: "GBP->NGN",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.074,
       spreadHalfWidth: 0.021,
       fixedFeeHint: "15 GBP - 35 GBP (correspondants et liquidite NGN)",
       settlementDays: "2 a 5 jours ouvres"
@@ -46,7 +72,6 @@
     "USD->XOF": {
       corridor: "USD->XOF",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.066,
       spreadHalfWidth: 0.016,
       fixedFeeHint: "20 USD - 40 USD (correspondants et change EUR/USD)",
       settlementDays: "2 a 5 jours ouvres"
@@ -54,7 +79,6 @@
     "GBP->XOF": {
       corridor: "GBP->XOF",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.067,
       spreadHalfWidth: 0.017,
       fixedFeeHint: "15 GBP - 35 GBP (correspondants et change EUR/GBP)",
       settlementDays: "2 a 5 jours ouvres"
@@ -62,7 +86,6 @@
     "EUR->MAD": {
       corridor: "EUR->MAD",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.056,
       spreadHalfWidth: 0.014,
       fixedFeeHint: "15 EUR - 30 EUR (frais emetteur + correspondants)",
       settlementDays: "2 a 4 jours ouvres"
@@ -70,7 +93,6 @@
     "USD->KES": {
       corridor: "USD->KES",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.066,
       spreadHalfWidth: 0.016,
       fixedFeeHint: "20 USD - 40 USD (correspondants et change)",
       settlementDays: "2 a 5 jours ouvres"
@@ -78,7 +100,6 @@
     "GBP->GHS": {
       corridor: "GBP->GHS",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.075,
       spreadHalfWidth: 0.022,
       fixedFeeHint: "15 GBP - 35 GBP (correspondants et liquidite GHS)",
       settlementDays: "2 a 5 jours ouvres"
@@ -86,7 +107,6 @@
     "EUR->ZAR": {
       corridor: "EUR->ZAR",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.052,
       spreadHalfWidth: 0.013,
       fixedFeeHint: "15 EUR - 30 EUR (frais emetteur + correspondants)",
       settlementDays: "1 a 4 jours ouvres"
@@ -94,7 +114,6 @@
     "USD->TZS": {
       corridor: "USD->TZS",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.070,
       spreadHalfWidth: 0.018,
       fixedFeeHint: "20 USD - 40 USD (correspondants et change)",
       settlementDays: "2 a 5 jours ouvres"
@@ -102,7 +121,6 @@
     "USD->UGX": {
       corridor: "USD->UGX",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.069,
       spreadHalfWidth: 0.018,
       fixedFeeHint: "20 USD - 40 USD (correspondants et change)",
       settlementDays: "2 a 5 jours ouvres"
@@ -110,7 +128,6 @@
     "EUR->RWF": {
       corridor: "EUR->RWF",
       label: "Banques / SWIFT (Repere interbancaire)",
-      baseCostRatio: 0.068,
       spreadHalfWidth: 0.017,
       fixedFeeHint: "15 EUR - 35 EUR (correspondants et change)",
       settlementDays: "2 a 5 jours ouvres"
@@ -168,8 +185,7 @@
     const bench = getSwiftBenchmark(corridorKey);
     const refRate = getReferenceRate(src, tgt, ratesData);
 
-    const sizeFactor = Math.max(0.7, Math.min(1.2, 500 / Math.max(1, amt)));
-    const effectiveCostRatio = Math.max(0.015, Math.min(0.25, bench.baseCostRatio * sizeFactor));
+    const effectiveCostRatio = coutBancaire(corridorKey, amt);
 
     const netCentral = amt * refRate * (1 - effectiveCostRatio);
     const netMin = amt * refRate * (1 - Math.min(0.30, effectiveCostRatio + bench.spreadHalfWidth));
@@ -242,7 +258,7 @@
     };
   }
 
-  function buildDegressivityCurve({ source, target, ratesData, tiers = [500, 1000, 5000, 10000] }) {
+  function buildDegressivityCurve({ source, target, ratesData, tiers = PALIERS }) {
     const src = extractCurrencyCode(source) || "EUR";
     const tgt = extractCurrencyCode(target) || "XOF";
     const midRate = getReferenceRate(src, tgt, ratesData);
@@ -436,13 +452,10 @@
     };
   }
 
-  function buildGovernanceMetadata({ source, target, amount, ratesData }) {
+  function buildGovernanceMetadata({ source, target, ratesData }) {
     const src = extractCurrencyCode(source) || "EUR";
     const tgt = extractCurrencyCode(target) || "XOF";
-    const amt = Math.max(1, Number(amount || 1000));
     const corridorKey = `${src}->${tgt}`;
-    const bench = computeBankBenchmark({ source: src, target: tgt, amount: amt, ratesData });
-    const sizeFactor = Number(Math.max(0.7, Math.min(1.2, 500 / amt)).toFixed(4));
     const isFallback = Boolean(!ratesData || ratesData.__isFallback === true);
     const freshnessStatus = isFallback ? "fallback" : "live";
 
@@ -455,8 +468,7 @@
         institutionalDetails: getInstitutionalAnchors(source, target).regimeNotes,
         modelAssumptions: {
         methodology: "Chow-Lin econometric estimation + SWIFT corridor benchmarks",
-        sizeFactor,
-        baseCostRatio: bench.effectiveCostPct ? Number((bench.effectiveCostPct / 100 / (sizeFactor || 1)).toFixed(4)) : null,
+        paliers: PALIERS,
         fixedCfaPerEur: FIXED_CFA_PER_EUR,
         corridor: corridorKey
       }
@@ -489,6 +501,7 @@
     INSTITUTIONAL_SOURCES,
     getInstitutionalAnchors,
     SWIFT_BENCHMARKS,
+    PALIERS,
     extractCurrencyCode,
     getReferenceRate,
     getSwiftBenchmark,

@@ -156,7 +156,8 @@ for (const p of infos) {
     if (p.accueil) {
       const trad = Object.assign({}, TRANSLATIONS.en, TRANSLATIONS[lang]);
       const heroTitle = trad.heroTitleTpl.replace("{amount}", "300").replace("{symbol}", "€");
-      accueil = lang === p.source ? { trad, heroTitle } : { trad, heroTitle, title: `Xaalya | ${heroTitle}`, description: trad.heroSub };
+      const nomsPays = JSON.parse(lire(`i18n/pays/${lang}.json`));
+      accueil = lang === p.source ? { trad, heroTitle, nomsPays } : { trad, heroTitle, nomsPays, title: `Xaalya | ${heroTitle}`, description: trad.heroSub };
     } else if (lang !== p.source) {
       const page = JSON.parse(lire(`i18n/${p.slug}/${lang}.json`));
       dict = Object.assign({}, commun[lang], page);
@@ -205,6 +206,7 @@ if (fs.existsSync(dossierRapports)) {
   }
 }
 urls.push(`  <url>\n    <loc>${SITE}/data-pro</loc>\n    <lastmod>${jour}</lastmod>\n    <priority>0.9</priority>\n  </url>`);
+urls.push(`  <url>\n    <loc>${SITE}/XaalyaDataPro/MarketPulse</loc>\n    <lastmod>${jour}</lastmod>\n    <priority>0.8</priority>\n  </url>`);
 ecrire("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Généré par « npm run build:site ». -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 
 if (CHECK) {

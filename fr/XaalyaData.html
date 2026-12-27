@@ -182,19 +182,23 @@
     <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-navy-800/90 pb-6">
       <div class="space-y-1.5">
         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30" data-i18n="t005">
-          xaalyaData · Repères B2B
+          xaalyaData · Benchmark Corridors
         </div>
         <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white" data-i18n="t006">
-          Benchmarks bancaires / SWIFT &amp; données de corridors
+          Combien coûte réellement un corridor, en repère banques / SWIFT ?
         </h1>
         <p class="text-sm text-navy-400 max-w-2xl" data-i18n="t007">
-          Données indicatives et modèles de repère interbancaire distincts du comparateur grand public Xaalya. Conçus pour l'analyse de coûts, la veille de corridors et l'évaluation d'écarts.
+          Coût total estimé, écart de change implicite et montant net central, par corridor et par montant. Repères modélisés homogènes, distincts du comparateur grand public et de l'intention observée. Conçus pour les banques, trésoreries, institutions et régulateurs.
         </p>
       </div>
       <div class="flex items-center gap-3 shrink-0" data-i18n="t008">
         <a href="/fr/" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-200 border border-navy-800 transition">
           ← Comparateur grand public
         </a>
+      </div>
+      <div data-fr-seul="" class="flex flex-wrap items-center gap-3">
+        <a href="#b2b-contact" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-200 border border-navy-800 transition">Demander un extrait</a>
+        <a href="/XaalyaDataPro/MarketPulse.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-200 border border-navy-800 transition">Découvrir MarketPulse →</a>
       </div>
     </header>
 
@@ -246,7 +250,12 @@
             <label for="xd-amount" class="block text-xs uppercase tracking-wider text-navy-400 mb-1.5" data-i18n="t013">
               Montant
             </label>
-            <input id="xd-amount" type="number" min="1" step="any" value="1000" class="w-full bg-navy-950 border border-navy-800 rounded-xl px-3 py-2.5 text-sm font-mono font-semibold text-white focus:outline-none focus:border-emerald-500">
+            <select id="xd-amount" class="w-full bg-navy-950 border border-navy-800 rounded-xl px-3 py-2.5 text-sm font-mono font-semibold text-white focus:outline-none focus:border-emerald-500">
+              <option value="500">500</option>
+              <option value="1000" selected>1 000</option>
+              <option value="5000">5 000</option>
+              <option value="10000">10 000</option>
+            </select>
           </div>
         </div>
 
@@ -511,6 +520,51 @@
       </div>
     </section>
 
+    <!-- Présentation commerciale : français seulement, retirée des copies traduites (data-fr-seul) -->
+    <section data-fr-seul="" id="benchmark-offre" class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-xl font-bold text-white">Ce que mesure le Benchmark</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm text-navy-300">
+        <div class="space-y-3">
+          <h3 class="font-semibold text-white">TCR : coût total réel estimé</h3>
+          <p>Coût complet du corridor en repère banques / SWIFT, frais et marge de change implicite inclus, rapporté au montant envoyé, en % du montant.</p>
+          <p class="text-navy-400">Exemple de lecture, EUR → XOF, 1 000 € : coût estimé 4,34 %, net central 627 488,47 XOF pour un taux de référence de 655,9570, fourchette nette 617 649,11 – 637 327,82 XOF.</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Par corridor : 13 corridors EUR, GBP, USD vers l'Afrique</li>
+            <li>Par montant : 500 / 1 000 / 5 000 / 10 000</li>
+            <li>Par cadence : hebdomadaire ou quotidienne, évolution du coût en points et en bps</li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-semibold text-white">FX Spread : écart de change implicite</h3>
+          <p>Écart entre le taux de référence du marché et le taux net implicite du repère, en points de base (1 % = 100 bps).</p>
+          <p class="text-navy-400">Exemple de lecture, EUR → XOF, 1 000 € : taux de référence 655,9570, taux net implicite 627,4885, écart 4,34 % (434 bps).</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Isoler la marge de change des frais fixes</li>
+            <li>Comparer les corridors à méthodologie constante, sans dépendre des affichages commerciaux de chaque établissement</li>
+            <li>Suivre la convergence des coûts vers les cibles de référence, corridor par corridor</li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-sm text-navy-300">Le coût baisse avec le montant, sous l'effet des frais fixes et d'une marge de change dégressive. Il tend vers un plancher, sans jamais l'atteindre.</p>
+      <h3 class="font-semibold text-white">Grille tarifaire</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm text-navy-300">
+          <thead><tr class="border-b border-navy-800 text-xs text-navy-400"><th scope="col" class="py-2.5 pr-3">Offre</th><th scope="col" class="py-2.5 pr-3">Périmètre</th><th scope="col" class="py-2.5 pr-3">Cadence</th><th scope="col" class="py-2.5 pr-3">Tarif</th></tr></thead>
+          <tbody class="divide-y divide-navy-800/70">
+            <tr><td class="py-2.5 pr-3">Benchmark Starter</td><td class="py-2.5 pr-3">Jusqu'à 5 corridors</td><td class="py-2.5 pr-3">Hebdomadaire</td><td class="py-2.5 pr-3">À partir de 450 €/mois</td></tr>
+            <tr><td class="py-2.5 pr-3">Benchmark Growth</td><td class="py-2.5 pr-3">Jusqu'à 20 corridors + historique</td><td class="py-2.5 pr-3">Hebdomadaire</td><td class="py-2.5 pr-3">À partir de 1 500 €/mois</td></tr>
+            <tr><td class="py-2.5 pr-3">Benchmark Enterprise</td><td class="py-2.5 pr-3">Corridors illimités + flux dédié</td><td class="py-2.5 pr-3">Quotidien</td><td class="py-2.5 pr-3">Sur devis</td></tr>
+            <tr><td class="py-2.5 pr-3">Licence institution</td><td class="py-2.5 pr-3">Périmètre UEMOA ou CEMAC</td><td class="py-2.5 pr-3">Mensuel</td><td class="py-2.5 pr-3">Sur devis</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-navy-400">Échantillon gratuit : extrait d'un corridor, une fenêtre passée, avant tout engagement. Tarifs indicatifs hors taxes : le prix final dépend du nombre de corridors actifs, de la cadence et de l'historique. Facturation au corridor actif, pas au téléchargement. Fichier brut non redistribuable ; usage interne et citation agrégée autorisés avec mention de la source.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="mailto:info@xaalya.com?subject=Xaalya%20Benchmark%20Corridors%20%E2%80%94%20Demande%20de%20devis" class="inline-block px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition">Demander un devis</a>
+        <a href="mailto:info@xaalya.com?subject=Xaalya%20Benchmark%20Corridors%20%E2%80%94%20Sample%20Request" class="inline-block px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition">Recevoir un échantillon gratuit</a>
+      </div>
+    </section>
+
     <!-- Bloc Contact B2B -->
 
 <section id="b2b-chowlin-model" aria-labelledby="b2b-model-title" class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-8">
@@ -561,6 +615,12 @@
   </div>
 </section>
 
+    <section data-fr-seul="" class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-xl font-bold text-white">Vous cherchez qui gagne l'intention des envoyeurs cette semaine ?</h2>
+      <p class="text-sm text-navy-300">Benchmark Corridors est un repère modélisé : il ne contient ni part d'intention, ni clics observés. Pour savoir qui capte l'intention réelle des envoyeurs, voir MarketPulse : il mesure la part d'intention agrégée par opérateur et par mode de réception sur EUR → XOF, et la saisonnalité des pics d'envoi.</p>
+      <a href="/XaalyaDataPro/MarketPulse.html" class="inline-block text-sm font-semibold text-emerald-400 hover:underline">Découvrir MarketPulse →</a>
+    </section>
+
     <section id="b2b-contact" class="bg-navy-900/90 border border-navy-800 rounded-2xl p-5 sm:p-7">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
         <div class="lg:col-span-7 space-y-2">
@@ -592,7 +652,7 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <a id="b2b-contact-btn" data-i18n="xd_btn_contact" href="mailto:info@xaalya.com?subject=XaalyaData%20%E2%80%94%20Demande%20B2B&body=Bonjour%2C%0A%0AContact%20%3A%20info%40xaalya.com%20(sous%20couvert%20de%20christjonas2024%40gmail.com).%0A" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition cursor-pointer">
+            <a id="b2b-contact-btn" data-i18n="xd_btn_contact" href="mailto:info@xaalya.com?subject=Xaalya%20Benchmark%20Corridors%20%E2%80%94%20Sample%20Request" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition cursor-pointer">
               Contacter info@xaalya.com
             </a>
             <button id="b2b-copy-brief-btn" type="button" class="inline-flex items-center justify-center px-3 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-200 border border-navy-800 transition cursor-pointer" data-i18n="t079">
@@ -761,7 +821,9 @@
           if (amtParam && amtEl) {
             const parsedAmt = Number(amtParam);
             if (Number.isFinite(parsedAmt) && parsedAmt > 0) {
-              amtEl.value = String(parsedAmt);
+              // Le repère n'existe qu'aux paliers : on prend le plus proche.
+              const paliers = [...amtEl.options].map((o) => Number(o.value));
+              amtEl.value = String(paliers.reduce((a, b) => (Math.abs(b - parsedAmt) < Math.abs(a - parsedAmt) ? b : a)));
             }
           }
         } catch (_) {}
@@ -799,24 +861,7 @@
             if (s && srcEl && [...srcEl.options].some((o) => o.value === s)) srcEl.value = s;
             if (t && tgtEl && [...tgtEl.options].some((o) => o.value === t)) tgtEl.value = t;
             renderPreview();
-
-        document.querySelectorAll(".xd-tier-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const tierVal = Number(btn.getAttribute("data-xd-tier"));
-            const amtEl = document.getElementById("xd-amount");
-            if (amtEl && Number.isFinite(tierVal) && tierVal > 0) {
-              amtEl.value = String(tierVal);
-              renderPreview();
-            }
           });
-        });
-
-        const filterEl = document.getElementById("xd-multi-filter");
-        if (filterEl) filterEl.addEventListener("input", renderPreview);
-
-        const sortEl = document.getElementById("xd-multi-sort");
-        if (sortEl) sortEl.addEventListener("change", renderPreview);
-      });
         });
       }
 
@@ -826,7 +871,7 @@
         const profileVal = document.getElementById("b2b-usecase")?.value || "Veille corridors & benchmarks FX";
         const corridorText = bench && bench.corridor ? bench.corridor : "Multi-corridors";
         const amountText = bench && bench.amount ? bench.amount : "1000";
-        const subject = encodeURIComponent(`xaalyaData - ${profileVal} (${corridorText})`);
+        const subject = encodeURIComponent(`Xaalya Benchmark Corridors — Sample Request (${corridorText})`);
         const body = encodeURIComponent(
           `Bonjour l'equipe Xaalya,\n\nJe souhaite echanger au sujet de xaalyaData.\nProfil : ${profileVal}\nCorridor : ${corridorText}\nMontant de reference : ${amountText}\nContact : info@xaalya.com\n`
         );
@@ -836,7 +881,7 @@
       async function renderPreview() {
         const source = document.getElementById("xd-source")?.value || "EUR";
         const target = document.getElementById("xd-target")?.value || "XOF";
-        const amount = Math.max(1, Number(document.getElementById("xd-amount")?.value || 1000));
+        const amount = Number(document.getElementById("xd-amount")?.value || 1000);
         const ratesData = await loadRatesIfAvailable();
 
         const tbody = document.getElementById("xd-multi-tbody");
@@ -904,7 +949,7 @@
         if (governance) {
           setText("xd-gov-badge", tx("xd_js_schema", "Schéma v{version} · {fraicheur}", { version: governance.schemaVersion, fraicheur: txv(governance.freshnessLabel) }));
           setText("xd-gov-freshness", tx("xd_js_mode", "Mode : {statut} · {confidentialite}", { statut: governance.freshnessStatus, confidentialite: governance.privacyMode }));
-          setText("xd-gov-assumptions", `sizeFactor ${governance.modelAssumptions.sizeFactor} · Chow-Lin + SWIFT`);
+          setText("xd-gov-assumptions", "500–10 000 · Chow-Lin + SWIFT");
           const instList = Array.isArray(governance.institutionalAnchors) && governance.institutionalAnchors.length
             ? governance.institutionalAnchors.join(" · ")
             : "BAD · BCEAO · BEAC";
@@ -913,6 +958,7 @@
 
         const payload = {
           product: "xaalyaData",
+          source_type: "modele",
           schemaVersion: governance ? governance.schemaVersion : "1.3",
           generatedAt: new Date().toISOString(),
           corridor: bench.corridor,
@@ -1079,6 +1125,7 @@
         const list = readSnapshots();
         const payload = {
           product: "xaalyaData",
+          source_type: "modele",
           exportType: "local_snapshots_history",
           privacyMode: "zero-trace",
           exportedAt: new Date().toISOString(),
@@ -1105,7 +1152,8 @@
           "Taux ref.",
           "Cout estime (%)",
           "Net central",
-          "Fraicheur"
+          "Fraicheur",
+          "source_type"
         ];
         const escapeCell = (v) => {
           const s = String(v ?? "");
@@ -1122,7 +1170,8 @@
           s.refRate ?? "",
           s.effectiveCostPct ?? "",
           s.netCentral ?? "",
-          s.freshnessStatus || ""
+          s.freshnessStatus || "",
+          "modele"
         ].map(escapeCell).join(";"));
 
         const csv = "\uFEFFsep=;\n" + headers.map(escapeCell).join(";") + "\n" + lines.join("\n") + (lines.length ? "\n" : "");
@@ -1174,7 +1223,7 @@
           }
         });
 
-        const copyBtn = document.getElementById("xd-copy-json");
+        const copyBtn = document.getElementById("xd-copy-btn");
         if (copyBtn) {
           copyBtn.addEventListener("click", async () => {
             const raw = document.getElementById("xd-json-output")?.dataset.rawJson || document.getElementById("xd-json-output")?.textContent || "";
@@ -1187,6 +1236,41 @@
             } catch (_) {}
           });
         }
+
+        document.getElementById("b2b-usecase")?.addEventListener("change", renderPreview);
+        // Le brief copié est celui du lien de contact : même destinataire, même objet, même texte.
+        document.getElementById("b2b-copy-brief-btn")?.addEventListener("click", async () => {
+          const mail = new URL(document.getElementById("b2b-contact-btn").href);
+          const brief = `${mail.pathname}\n${mail.searchParams.get("subject")}\n\n${mail.searchParams.get("body") || ""}`;
+          const feedback = document.getElementById("b2b-feedback");
+          try {
+            await navigator.clipboard.writeText(brief);
+            feedback.textContent = tx("xd_js_copie", "Copié ✓");
+          } catch (_) {
+            feedback.textContent = brief; // presse-papiers refusé : le texte reste lisible et copiable
+          }
+        });
+
+        const jour = () => new Date().toISOString().slice(0, 10);
+        const versCsv = (rows) => "\uFEFFsep=;\n" + rows.map((r) => r.join(";")).join("\n") + "\n";
+        const ENTETE = ["corridor", "montant", "taux_ref", "cout_pct", "ecart_bps", "net_central", "net_min", "net_max", "delai", "source_type"];
+        const ligne = (b, amount) => [b.corridor, amount, b.refRate.toFixed(6), b.effectiveCostPct.toFixed(2), Math.round(b.effectiveCostPct * 100), b.netCentral.toFixed(2), b.netMin.toFixed(2), b.netMax.toFixed(2), b.settlementDays, "modele"];
+        document.getElementById("xd-download-btn")?.addEventListener("click", () => {
+          const raw = document.getElementById("xd-json-output")?.dataset.rawJson;
+          if (raw) triggerFileDownload(raw, `xaalya-benchmark-${jour()}.json`, "application/json;charset=utf-8");
+        });
+        document.getElementById("xd-download-csv-btn")?.addEventListener("click", () => {
+          const raw = document.getElementById("xd-json-output")?.dataset.benchJson;
+          if (!raw) return;
+          const b = JSON.parse(raw);
+          triggerFileDownload(versCsv([ENTETE, ligne(b, b.amount)]), `xaalya-benchmark-${jour()}.csv`, "text/csv;charset=utf-8");
+        });
+        // 13 corridors × 4 paliers.
+        document.getElementById("xd-export-all-csv-btn")?.addEventListener("click", async () => {
+          const ratesData = await loadRatesIfAvailable();
+          const rows = window.XaalyaData.PALIERS.flatMap((amount) => window.XaalyaData.computeAllCorridors({ amount, ratesData }).map((b) => ligne(b, amount)));
+          triggerFileDownload(versCsv([ENTETE, ...rows]), `xaalya-benchmark-corridors-${jour()}.csv`, "text/csv;charset=utf-8");
+        });
 
         renderPreview();
         renderSnapshotComparison();
@@ -1213,6 +1297,23 @@
 
         const expSnapJsonBtn = document.getElementById("xd-export-snap-json");
         if (expSnapJsonBtn) expSnapJsonBtn.addEventListener("click", exportSnapshotsJson);
+
+        document.querySelectorAll(".xd-tier-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tierVal = Number(btn.getAttribute("data-xd-tier"));
+            const amtEl = document.getElementById("xd-amount");
+            if (amtEl && Number.isFinite(tierVal) && tierVal > 0) {
+              amtEl.value = String(tierVal);
+              renderPreview();
+            }
+          });
+        });
+
+        const filterEl = document.getElementById("xd-multi-filter");
+        if (filterEl) filterEl.addEventListener("input", renderPreview);
+
+        const sortEl = document.getElementById("xd-multi-sort");
+        if (sortEl) sortEl.addEventListener("change", renderPreview);
 
         ["xd-snap-a", "xd-snap-b"].forEach((id) => {
           const el = document.getElementById(id);

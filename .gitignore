@@ -16,3 +16,6 @@ operators-corridors.json
 
 # Fichiers locaux de Wrangler
 .wrangler/
+
+# Coefficients du coût privé (secret COUT_PRIVE du worker) : jamais dans le dépôt, que le site publie
+workers/cout-prive.json

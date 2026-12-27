@@ -7,7 +7,7 @@
 // data-model.test.js vérifie que les deux restent identiques. Si le modèle du site change,
 // changer aussi ce fichier et MODEL_VERSION : chaque relevé garde la version qui l'a produit.
 
-export const MODEL_VERSION = "2026-12-20-site-v1";
+export const MODEL_VERSION = "2026-12-27-site-v2";
 
 // 7 devises d'envoi × 42 devises africaines = 294 corridors (generate-rates.js).
 export const SOURCE_CURRENCIES = ["EUR", "USD", "GBP", "CHF", "AED", "CAD", "CNY"];
@@ -30,36 +30,22 @@ export const FIXED_EUR_PEGS = { XOF: 655.957, XAF: 655.957, KMF: 491.96775 };
 
 // Copie de OPERATOR_PROFILES (xaalyaRates.js) : coût total = 0,6 % + décalage de l'opérateur.
 export const OPERATORS = [
-  { id: "nala", name: "Nala", category: "digital", costOffset: -0.0025 },
-  { id: "sendwave", name: "Sendwave", category: "digital", costOffset: -0.0018 },
-  { id: "taptap", name: "Taptap Send", category: "digital", costOffset: -0.0012 },
-  { id: "lemfi", name: "Lemfi", category: "digital", costOffset: 0.0 },
-  { id: "paysend", name: "Paysend", category: "digital", costOffset: 0.0012 },
-  { id: "wise", name: "Wise", category: "digital", costOffset: 0.002 },
-  { id: "remitly", name: "Remitly", category: "digital", costOffset: 0.0028 },
-  { id: "worldremit", name: "WorldRemit", category: "digital", costOffset: 0.0035 },
-  { id: "wu", name: "Western Union", category: "traditional", costOffset: -0.003 },
-  { id: "mg", name: "MoneyGram", category: "traditional", costOffset: 0.0 },
-  { id: "ria", name: "Ria Money Transfer", category: "traditional", costOffset: 0.0025 },
+  { id: "nala", code: "op01", name: "Nala", category: "digital", costOffset: -0.0025, rails: ["mobile_money", "banque"] },
+  { id: "sendwave", code: "op02", name: "Sendwave", category: "digital", costOffset: -0.0018, rails: ["mobile_money", "banque"] },
+  { id: "taptap", code: "op03", name: "Taptap Send", category: "digital", costOffset: -0.0012, rails: ["mobile_money", "banque"] },
+  { id: "lemfi", code: "op04", name: "Lemfi", category: "digital", costOffset: 0.0, rails: ["mobile_money", "banque"] },
+  { id: "paysend", code: "op05", name: "Paysend", category: "digital", costOffset: 0.0012, rails: ["mobile_money", "banque"] },
+  { id: "wise", code: "op06", name: "Wise", category: "digital", costOffset: 0.002, rails: ["banque"] },
+  { id: "remitly", code: "op07", name: "Remitly", category: "digital", costOffset: 0.0028, rails: ["mobile_money", "cash_pickup", "banque"] },
+  { id: "worldremit", code: "op08", name: "WorldRemit", category: "digital", costOffset: 0.0035, rails: ["mobile_money", "cash_pickup", "banque"] },
+  { id: "wu", code: "op09", name: "Western Union", category: "traditional", costOffset: -0.003, rails: ["mobile_money", "cash_pickup", "banque"] },
+  { id: "mg", code: "op10", name: "MoneyGram", category: "traditional", costOffset: 0.0, rails: ["mobile_money", "cash_pickup", "banque"] },
+  { id: "ria", code: "op11", name: "Ria Money Transfer", category: "traditional", costOffset: 0.0025, rails: ["mobile_money", "cash_pickup", "banque"] },
 ];
 
-// Copie de SWIFT_BENCHMARKS et DEFAULT_SWIFT_BENCHMARK (xaalyaData.js), coût de base seulement.
-const SWIFT_BASE_COST = {
-  "EUR->XOF": 0.062,
-  "EUR->XAF": 0.064,
-  "USD->NGN": 0.072,
-  "GBP->NGN": 0.074,
-  "USD->XOF": 0.066,
-  "GBP->XOF": 0.067,
-  "EUR->MAD": 0.056,
-  "USD->KES": 0.066,
-  "GBP->GHS": 0.075,
-  "EUR->ZAR": 0.052,
-  "USD->TZS": 0.070,
-  "USD->UGX": 0.069,
-  "EUR->RWF": 0.068,
-};
-const SWIFT_DEFAULT_COST = 0.068;
+// « code » : identifiant stable de l'opérateur dans le journal. Ne jamais le réattribuer, même si
+// l'opérateur change de nom ou disparaît du site ; un nouvel opérateur prend le code suivant.
+export const RAILS = ["mobile_money", "cash_pickup", "banque"];
 
 // Montants indicatifs du relevé, dans la devise d'envoi (méthode Banque mondiale : 200).
 export const SNAPSHOT_AMOUNTS = [100, 200, 500, 1000];
@@ -67,14 +53,6 @@ export const SNAPSHOT_AMOUNTS = [100, 200, 500, 1000];
 export function operatorCostPct(operator) {
   const offset = typeof operator.costOffset === "number" ? operator.costOffset : 0.01;
   return Math.max(0.1, Number(((0.006 + offset) * 100).toFixed(2)));
-}
-
-export function bankCostPct(source, target, amount) {
-  const base = SWIFT_BASE_COST[`${source}->${target}`] ?? SWIFT_DEFAULT_COST;
-  const amt = Math.max(1, Number(amount || 0));
-  const sizeFactor = Math.max(0.7, Math.min(1.2, 500 / Math.max(1, amt)));
-  const ratio = Math.max(0.015, Math.min(0.25, base * sizeFactor));
-  return Number((ratio * 100).toFixed(2));
 }
 
 function positiveNumber(value) {
@@ -115,11 +93,26 @@ function round(value, digits) {
   return Math.round(value * f) / f;
 }
 
+// Pays des trois zones monétaires, copiés de pays.js (test de synchronisation). Pour les autres
+// monnaies, la devise désigne déjà le pays.
+export const ZONES = {
+  EUR: ["FR", "IT", "ES", "DE", "BE", "PT", "NL", "LU", "IE", "AT", "FI", "GR", "CY", "MT", "SI", "SK", "EE", "LV", "LT", "HR", "BG"],
+  XOF: ["SN", "CI", "ML", "BJ", "TG", "BF", "NE", "GW"],
+  XAF: ["CM", "GA", "CG", "TD", "CF", "GQ"],
+};
+
+// Pays noté au journal, ou « - » s'il n'est pas précisé. null = pays étranger à la zone : refusé.
+export function paysDeZone(devise, pays) {
+  if (!pays || pays === "-") return "-";
+  if (!ZONES[devise]) return "-";
+  return ZONES[devise].includes(pays) ? pays : null;
+}
+
 // Relevé d'un jour, compact (≈ 40 Ko) : pour chaque corridor, le taux de référence « r »,
 // le coût total des opérateurs « o » (même ordre que operators) et le repère bancaire « b »
 // pour chaque montant indicatif (même ordre que amounts). Un corridor sans taux est noté
-// dans « missing », jamais inventé.
-export function buildSnapshot(day, rates, sources, takenAt = new Date().toISOString()) {
+// dans « missing », jamais inventé. Sans la formule privée (coutBanque), « b » reste à null.
+export function buildSnapshot(day, rates, sources, takenAt = new Date().toISOString(), coutBanque = () => null) {
   const operatorCosts = OPERATORS.map(operatorCostPct);
   const corridors = {};
   const missing = [];
@@ -133,7 +126,10 @@ export function buildSnapshot(day, rates, sources, takenAt = new Date().toISOStr
     corridors[corridor] = {
       r: round(r, r >= 100 ? 4 : 8),
       o: operatorCosts,
-      b: SNAPSHOT_AMOUNTS.map((a) => bankCostPct(source, target, a)),
+      b: SNAPSHOT_AMOUNTS.map((a) => {
+        const cout = coutBanque(corridor, a);
+        return cout === null ? null : round(cout * 100, 2);
+      }),
     };
   }
   return {
@@ -204,4 +200,99 @@ export async function fetchPublicRates(fetchImpl = fetch) {
   const rates = mergeRates({ primary, backup, ecb });
   if (rates) used.push("BCEAO-BEAC-FixedParity");
   return { rates, sources: used, failures };
+}
+
+// ---------------------------------------------------------------------------------------
+// MarketPulse : indices calculés à la demande sur le journal quotidien. Entrées :
+//   recherches [{ day, ref, n }], clics [{ day, ref, op, rail, n }], releves [{ day, heure, r, o }]
+// Rien n'est lissé ni supprimé ici : « publiable » dit seulement si le seuil est atteint.
+
+export const SEUIL_PUBLICATION = 10;
+const SEMAINES_REFERENCE = 12;
+
+export function decalerJour(day, n) {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+const somme = (rows) => rows.reduce((s, r) => s + r.n, 0);
+
+export function quantile(values, q) {
+  const v = values.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const pos = (v.length - 1) * q;
+  const bas = Math.floor(pos);
+  return v[bas] + (v[Math.min(bas + 1, v.length - 1)] - v[bas]) * (pos - bas);
+}
+
+// Share of Intent = clics de l'opérateur (ou du mode de réception) / clics totaux, sur les lignes déjà filtrées.
+export function shareOfIntent(clics) {
+  const total = somme(clics);
+  const parts = (champ) => {
+    const cumul = new Map();
+    for (const c of clics) cumul.set(c[champ], (cumul.get(c[champ]) || 0) + c.n);
+    return [...cumul].map(([v, n]) => ({ [champ]: v, clics: n, part: n / total, publiable: n >= SEUIL_PUBLICATION })).sort((a, b) => b.clics - a.clics);
+  };
+  return { total, publiable: total >= SEUIL_PUBLICATION, operateurs: parts("op"), rails: parts("rail") };
+}
+
+// Export publiable du Share of Intent, par pays d'envoi x pays de réception x mode de réception.
+// Une cellule sous le seuil rejoint OTHER_UNDER_THRESHOLD. Si ce regroupement est lui-même sous le
+// seuil, ni sa part ni le total ne sortent : le total moins les autres lignes le révélerait.
+export function exporterSoi(clics) {
+  const cellules = new Map();
+  for (const c of clics) {
+    const cle = [c.depart, c.arrivee, c.rail].join("|");
+    cellules.set(cle, (cellules.get(cle) || 0) + c.n);
+  }
+  const total = somme(clics);
+  if (total < SEUIL_PUBLICATION) return [];
+  const visibles = [...cellules].filter(([, n]) => n >= SEUIL_PUBLICATION).sort((a, b) => b[1] - a[1]);
+  const reste = total - visibles.reduce((s, [, n]) => s + n, 0);
+  const base = reste > 0 && reste < SEUIL_PUBLICATION ? total - reste : total;
+  const rows = visibles.map(([cle, n]) => {
+    const [origin, dest, rail] = cle.split("|");
+    return { origin, dest, rail: rail === "-" ? "non_determine" : rail, part_pct: Number(((n / base) * 100).toFixed(1)), is_grouped: false, source_type: "observe" };
+  });
+  if (reste >= SEUIL_PUBLICATION) {
+    rows.push({ origin: "OTHER_UNDER_THRESHOLD", dest: "OTHER_UNDER_THRESHOLD", rail: "OTHER_UNDER_THRESHOLD", part_pct: Number(((reste / base) * 100).toFixed(1)), is_grouped: true, source_type: "observe" });
+  } else if (reste > 0) {
+    rows.push({ origin: "OTHER_UNDER_THRESHOLD", dest: "OTHER_UNDER_THRESHOLD", rail: "OTHER_UNDER_THRESHOLD", part_pct: null, is_grouped: true, source_type: "observe" });
+  }
+  return rows;
+}
+
+// TCR = 1 - (montant reçu converti au taux de référence / montant envoyé).
+export function tcr(envoye, recu, tauxReference) {
+  return envoye > 0 && tauxReference > 0 ? 1 - recu / tauxReference / envoye : null;
+}
+
+// FX Spread en points de base. Demande un vrai taux d'opérateur : le modèle du site ne sépare
+// pas les frais de la marge de change, il ne peut donc pas l'alimenter.
+export function fxSpreadBps(tauxOperateur, tauxReference) {
+  return tauxOperateur > 0 && tauxReference > 0 ? ((tauxReference - tauxOperateur) / tauxReference) * 10000 : null;
+}
+
+// Seasonality Factor = recherches des 7 jours finissant à « fin » / moyenne des 12 semaines
+// précédentes x 100. null tant que le journal n'a pas ces 12 semaines (« premierJour »).
+export function seasonality(recherches, fin, premierJour) {
+  const debutSemaine = decalerJour(fin, -6);
+  const debutReference = decalerJour(debutSemaine, -7 * SEMAINES_REFERENCE);
+  const semaine = somme(recherches.filter((r) => r.day >= debutSemaine && r.day <= fin));
+  const reference = somme(recherches.filter((r) => r.day >= debutReference && r.day < debutSemaine));
+  const jours = premierJour && premierJour < debutSemaine ? Math.round((Date.parse(debutSemaine) - Date.parse(premierJour)) / 86400000) : 0;
+  const semaines = Math.min(SEMAINES_REFERENCE, Math.floor(jours / 7));
+  const complet = semaines === SEMAINES_REFERENCE && reference > 0;
+  return { semaine, semaines, facteur: complet ? (semaine / (reference / SEMAINES_REFERENCE)) * 100 : null, publiable: complet && semaine >= SEUIL_PUBLICATION };
+}
+
+// Coût privé d'un corridor : somme de termes c x montant^e, plus un plancher par corridor. Les
+// coefficients ne sont pas dans le dépôt (le site publie ce fichier) : ils viennent du secret
+// COUT_PRIVE du worker. Sans secret valide, pas de valeur.
+export function coutPrive(params, corridor, montant) {
+  if (!params || !Array.isArray(params.termes) || !params.planchers || !(montant > 0)) return null;
+  const plancher = params.planchers[corridor] ?? params.planchers.defaut;
+  const cout = params.termes.reduce((s, [c, e]) => s + c * montant ** e, plancher);
+  return Number.isFinite(cout) ? Math.max(0, Math.min(1, cout)) : null;
 }

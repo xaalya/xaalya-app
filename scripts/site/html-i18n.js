@@ -15,6 +15,7 @@
 "use strict";
 
 const { parseHTML } = require("linkedom");
+const { ecrireNoms } = require("../../pays");
 
 const SITE = "https://xaalya.com";
 const LANGS = ["fr", "en", "zu", "ln", "sn", "de", "ar", "pt", "es", "zh", "it", "sw", "am", "yo", "ha", "wo", "bm"];
@@ -236,7 +237,7 @@ function reecrireLiens(document, lang, pagesDansLangue) {
  * @param {string} o.sourceLang      langue du HTML source
  * @param {string[]} o.langues       langues dans lesquelles la page existe
  * @param {object|null} o.dict       dictionnaire (commun + page) pour les pages en mode « page »
- * @param {object|null} o.accueil    { trad, heroTitle } pour l'accueil
+ * @param {object|null} o.accueil    { trad, heroTitle, nomsPays } pour l'accueil
  * @param {Set<string>} o.pagesDansLangue  slugs des pages qui existent dans cette langue
  */
 function traduirePage({ html, slug, lang, sourceLang, langues, dict, accueil, pagesDansLangue }) {
@@ -248,9 +249,13 @@ function traduirePage({ html, slug, lang, sourceLang, langues, dict, accueil, pa
     appliquerDictionnaireAccueil(document, accueil.trad);
     const hero = document.getElementById("dynamic-hero-title");
     if (hero && accueil.heroTitle) hero.textContent = accueil.heroTitle;
+    if (accueil.nomsPays) ecrireNoms(document, accueil.nomsPays);
   } else if (traduit && dict) {
     appliquerDictionnaire(document, dict);
   }
+
+  // Blocs commerciaux écrits en français seulement : absents des copies traduites.
+  if (lang !== "fr") document.querySelectorAll("[data-fr-seul]").forEach((n) => n.remove());
 
   const avis = document.getElementById("translation-notice");
   if (avis) {

@@ -3,14 +3,17 @@
 // Variation = écart avec la mise à jour précédente (previousRates, écrit par update-rates.js).
 // Couleurs : hausse en vert avec « + », baisse en rouge avec « − », stable ou sans historique en jaune.
 // Clic sur un couloir : sur l'accueil, il est choisi dans le comparateur ; ailleurs, c'est un lien
-// vers l'accueil (/?corridor=EUR-XOF), qui le présélectionne au chargement.
+// vers l'accueil (/?from=EUR&to=XOF&depart=FR&arrivee=ML), qui le présélectionne au chargement.
 (function () {
   "use strict";
 
+  // Devise d'envoi, devise reçue, pays d'envoi, pays de réception : mêmes corridors que le tableau
+  // de l'accueil. Les pays d'une même zone partagent le même cours (parité fixe du franc CFA).
   var CORRIDORS = [
-    ["EUR", "XOF"], ["EUR", "NGN"], ["GBP", "NGN"], ["EUR", "XAF"],
-    ["EUR", "MAD"], ["USD", "GHS"], ["EUR", "KES"], ["USD", "KES"],
-    ["USD", "NGN"], ["USD", "XOF"], ["CAD", "XOF"], ["EUR", "TND"]
+    ["EUR", "XOF", "FR", "SN"], ["EUR", "XOF", "FR", "CI"], ["EUR", "XOF", "FR", "ML"], ["EUR", "XAF", "FR", "CM"],
+    ["EUR", "XOF", "FR", "BJ"], ["EUR", "XOF", "FR", "TG"], ["EUR", "NGN", "FR", "NG"], ["GBP", "NGN", "GB", "NG"],
+    ["EUR", "MAD", "FR", "MA"], ["EUR", "TND", "FR", "TN"], ["EUR", "KES", "FR", "KE"], ["USD", "NGN", "US", "NG"],
+    ["USD", "GHS", "US", "GH"], ["USD", "KES", "US", "KE"], ["USD", "XOF", "US", "SN"], ["CAD", "XOF", "CA", "SN"]
   ];
 
   // Textes de la bande. "since" reçoit la date de la mise à jour précédente.
@@ -37,6 +40,7 @@
   var LOCALES = { fr: "fr-FR", en: "en-GB", es: "es-ES", pt: "pt-PT", de: "de-DE", it: "it-IT", ar: "ar", zh: "zh-CN", sw: "sw", am: "am", yo: "en-NG", ha: "en-NG", zu: "en-ZA", sn: "en-ZW", ln: "fr-CD", wo: "fr-SN", bm: "fr-ML" };
 
   var donnees = null;
+  var noms = {}; // langue -> { FR: "France", ... } (i18n/pays/<langue>.json)
 
   function langue() {
     var l = (document.documentElement.lang || "fr").toLowerCase().slice(0, 2);
@@ -82,6 +86,7 @@
   function construireItems(lang, interactif) {
     var t = TEXTES[lang];
     var loc = LOCALES[lang] || "en-GB";
+    var pays = function (code) { return (noms[lang] && noms[lang][code]) || code; };
     var frag = document.createDocumentFragment();
     CORRIDORS.forEach(function (paire) {
       var src = paire[0];
@@ -104,12 +109,12 @@
       if (balise === "button") {
         item.type = "button";
         item.addEventListener("click", function () {
-          window.selectCorridor(src, tgt);
+          window.selectCorridor(src, tgt, paire[2], paire[3]);
         });
       } else if (balise === "a") {
-        item.href = "/?corridor=" + src + "-" + tgt;
+        item.href = "/?from=" + src + "&to=" + tgt + "&depart=" + paire[2] + "&arrivee=" + paire[3];
       }
-      item.appendChild(creerElement("span", "font-semibold text-white", src + " ➔ " + tgt));
+      item.appendChild(creerElement("span", "font-semibold text-white", pays(paire[2]) + " / " + pays(paire[3])));
       item.appendChild(creerElement("span", "font-mono text-navy-200", format(actuel, loc, decimalesPour(actuel))));
       var badge = creerElement("span", "font-mono font-semibold " + couleur);
       badge.textContent = detail;
@@ -134,6 +139,14 @@
     if (!bande || !donnees) return;
     var lang = langue();
     var t = TEXTES[lang];
+    if (!noms[lang]) {
+      // Sans les noms, la bande s'affiche quand même, avec les codes des pays.
+      fetch("/i18n/pays/" + lang + ".json")
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .catch(function () { return {}; })
+        .then(function (n) { noms[lang] = n; rendre(); });
+      return;
+    }
 
     bande.setAttribute("aria-label", t.region);
     var etiquette = document.getElementById("rate-ticker-label");

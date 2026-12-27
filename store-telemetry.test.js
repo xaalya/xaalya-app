@@ -486,6 +486,7 @@ describe("Worker : données xaalyaData", () => {
   });
 
   test("/admin/data/series : un point par jour relevé, dans l'ordre", async () => {
+    env.COUT_PRIVE = JSON.stringify({ termes: [[10, -1]], planchers: { defaut: 0.01 } }); // coefficients fictifs
     jest.spyOn(console, "log").mockImplementation(() => {});
     globalThis.fetch = fakeRateFetch(ALL_SOURCES_OK);
     await worker.takeSnapshot(env);
@@ -498,7 +499,7 @@ describe("Worker : données xaalyaData", () => {
     const body = await (await adminGet(worker, env, "/admin/data/series?corridor=eur/xof&days=7")).json();
     expect(body.points.map((p) => p.day)).toEqual([d.toISOString().slice(0, 10), today]);
     expect(body.points[1].ops.wu).toBe(0.3);
-    expect(body.points[1].bank["200"]).toBe(7.44);
+    expect(body.points[1].bank["200"]).toBe(6);
     expect((await adminGet(worker, env, "/admin/data/series?corridor=EUR/USD")).status).toBe(400);
   });
 
@@ -512,5 +513,104 @@ describe("Worker : données xaalyaData", () => {
     expect((await call("/get", { keys: Array.from({ length: 129 }, () => "snap|2026-12-20") })).status).toBe(400);
     expect((await stub.fetch("https://aggregates/list?prefix=snap|")).status).toBe(400);
     expect((await call("/increment", { increments: [{ key: "s|2026-12-20|EUR/USD|100-200", n: 1 }] })).status).toBe(400);
+  });
+
+  describe("journal quotidien et MarketPulse", () => {
+    const click = (body) =>
+      worker.fetch(
+        new Request("https://worker.test/click", { method: "POST", headers: { "content-type": "application/json", origin: ORIGIN, "cf-connecting-ip": "198.51.100.4" }, body: JSON.stringify(body) }),
+        env
+      );
+    const at = (iso) => new Date(iso);
+    const data = () => env.STORE_AGGREGATES.storage.data;
+    const pulse = async (query) => (await adminGet(worker, env, `/admin/data/pulse?${query}`)).json();
+
+    beforeEach(() => {
+      jest.spyOn(console, "log").mockImplementation(() => {});
+      globalThis.fetch = fakeRateFetch(ALL_SOURCES_OK);
+    });
+
+    test("recherche et clic : des compteurs, avec le code de l'opérateur et jamais son nom", async () => {
+      await postSim(worker, env, { corridor: "EUR/XOF", band: "200-300", ref: 200 });
+      expect((await click({ corridor: "EUR/XOF", ref: 200, operator: "wise", rail: "banque", depart: "FR", arrivee: "SN" })).status).toBe(201);
+      await click({ corridor: "EUR/XOF", ref: 200, operator: "sendwave", rail: "" });
+      expect([...data().keys()].sort()).toEqual([
+        `c|${today}|EUR/XOF|200|-|-|op02|-`,
+        `c|${today}|EUR/XOF|200|FR|SN|op06|banque`,
+        `r|${today}|EUR/XOF|200|-|-`,
+        `s|${today}|EUR/XOF|200-300`,
+      ]);
+    });
+
+    test("refuse un opérateur inconnu, un montant libre ou un mode que l'opérateur n'a pas", async () => {
+      for (const bad of [{ operator: "inconnu" }, { ref: 250 }, { rail: "cash_pickup" }, { corridor: "EUR/USD" }, { arrivee: "CM" }]) {
+        expect((await click({ corridor: "EUR/XOF", ref: 200, operator: "wise", rail: "", ...bad })).status).toBe(400);
+      }
+      expect(data().size).toBe(0);
+    });
+
+    test("un relevé tarifaire n'est jamais écrasé ; un relevé manuel n'entre pas au journal", async () => {
+      await worker.takeSnapshot(env, globalThis.fetch, at("2026-12-26T02:00:00Z"));
+      const first = structuredClone(data().get("j|2026-12-26|0200"));
+      globalThis.fetch = fakeRateFetch({ ...ALL_SOURCES_OK, "open.er-api.com": 500 });
+      const again = await worker.takeSnapshot(env, globalThis.fetch, at("2026-12-26T02:00:00Z"));
+      expect(again.journal).toBe(false);
+      expect(data().get("j|2026-12-26|0200")).toEqual(first);
+      await worker.takeSnapshot(env, globalThis.fetch, at("2026-12-26T10:00:00Z"));
+      await worker.takeSnapshot(env);
+      expect([...data().keys()].filter((k) => k.startsWith("j|"))).toEqual(["j|2026-12-26|0200", "j|2026-12-26|1000"]);
+      expect(first.operators[0]).toBe("op01");
+      expect(JSON.stringify(first)).not.toMatch(/wise|sendwave|remitly/i);
+    });
+
+    test("journal : jeton requis, 31 jours au plus, relevés datés et compteurs séparés", async () => {
+      await worker.takeSnapshot(env, globalThis.fetch, at("2026-12-26T02:00:00Z"));
+      data().set("c|2026-12-26|EUR/XOF|200|FR|CI|op06|banque", 3);
+      const url = "/admin/data/journal?corridor=EUR/XOF&from=2026-12-26&to=2026-12-26";
+      expect((await adminGet(worker, env, url, {})).status).toBe(401);
+      expect((await adminGet(worker, env, "/admin/data/journal?corridor=EUR/XOF&from=2026-01-01&to=2026-12-26")).status).toBe(400);
+      const body = await (await adminGet(worker, env, url)).json();
+      expect(body.clics).toEqual([{ date: "2026-12-26", corridor: "EUR-XOF", montant_ref: 200, pays_depart: "FR", pays_arrivee: "CI", operateur: "op06", rail: "banque", nb_clics_sortants: 3, source_type: "observe" }]);
+      const line = body.releves.find((l) => l.operateur === "op06" && l.montant_ref === 200);
+      expect(line).toMatchObject({ date: "2026-12-26", heure_releve: "0200", taux_reference: 655.957, source_type: "modele", rail: "banque" });
+      expect(line.montant_recu_estime).toBeCloseTo((200 - line.frais_affiches) * 655.957, 0);
+    });
+
+    test("SOI sur 200 €, Mobile Money, les lundis ; k < 10 signalé mais pas supprimé", async () => {
+      data().set("c|2026-12-21|EUR/XOF|200|FR|SN|op02|mobile_money", 12); // lundi
+      data().set("c|2026-12-21|EUR/XOF|200|FR|CI|op03|mobile_money", 4);
+      data().set("c|2026-12-21|EUR/XOF|200|FR|CI|op06|banque", 50);
+      data().set("c|2026-12-21|EUR/XOF|500|FR|CI|op03|mobile_money", 50);
+      data().set("c|2026-12-22|EUR/XOF|200|FR|CI|op03|mobile_money", 50); // mardi
+      const r = await pulse("corridor=EUR/XOF&from=2026-12-15&to=2026-12-27&ref=200&rail=mobile_money&weekday=monday");
+      expect(r.shareOfIntent).toEqual({
+        total: 16,
+        publiable: true,
+        operateurs: [
+          { op: "op02", clics: 12, part: 0.75, publiable: true },
+          { op: "op03", clics: 4, part: 0.25, publiable: false },
+        ],
+        rails: [{ rail: "mobile_money", clics: 16, part: 1, publiable: true }],
+      });
+      // MarketPulse n'expose aucun chiffre modélisé.
+      expect(r.source_type).toBe("observe");
+      expect(Object.keys(r)).not.toEqual(expect.arrayContaining(["tcr"]));
+      expect(JSON.stringify(r)).not.toMatch(/"(tcr|banque|net|cout|fxSpread)":/);
+      const ci = await pulse("corridor=EUR/XOF&from=2026-12-15&to=2026-12-27&ref=200&rail=mobile_money&weekday=monday&arrivee=CI");
+      expect(ci.shareOfIntent.total).toBe(4);
+    });
+
+    test("Benchmark : coût privé absent sans secret, calculé avec, et réservé au jeton", async () => {
+      await worker.takeSnapshot(env, globalThis.fetch, at("2026-12-26T02:00:00Z"));
+      const query = "corridor=EUR/XOF&from=2026-12-26&to=2026-12-26";
+      const benchmark = async () => (await adminGet(worker, env, `/admin/data/benchmark?${query}`)).json();
+      expect((await benchmark()).banque).toBeNull();
+      expect(data().get("j|2026-12-26|0200").corridors["EUR/XOF"].b).toEqual([null, null, null, null]);
+      env.COUT_PRIVE = JSON.stringify({ termes: [[10, -1]], planchers: { "EUR/XOF": 0.01, defaut: 0.02 } }); // coefficients fictifs
+      const at200 = (await benchmark()).banque.find((b) => b.montant === 200);
+      expect(at200.cout).toBeCloseTo(0.06, 10);
+      expect(at200.net).toBeCloseTo(200 * 655.957 * 0.94, 4);
+      expect((await adminGet(worker, env, `/admin/data/benchmark?${query}`, {})).status).toBe(401);
+    });
   });
 });
