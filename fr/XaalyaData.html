@@ -198,7 +198,7 @@
       </div>
       <div data-fr-seul="" class="flex flex-wrap items-center gap-3">
         <a href="#b2b-contact" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-200 border border-navy-800 transition">Demander un extrait</a>
-        <a href="/XaalyaData/market-pulse.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-200 border border-navy-800 transition">Découvrir Market Pulse →</a>
+        <a href="/XaalyaDataPro/MarketPulse.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-200 border border-navy-800 transition">Découvrir MarketPulse →</a>
       </div>
     </header>
 
@@ -546,34 +546,6 @@
         </div>
       </div>
       <p class="text-sm text-navy-300">Le coût baisse avec le montant, sous l'effet des frais fixes et d'une marge de change dégressive. Il tend vers un plancher, sans jamais l'atteindre.</p>
-      <h3 class="font-semibold text-white">Indices et formules</h3>
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <article class="bg-navy-950/70 border border-navy-800/80 rounded-xl p-4 space-y-3 text-sm text-navy-300">
-          <h3 class="font-semibold text-white">TCR_index</h3>
-          <p><span class="inline-block text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Disponible</span></p>
-          <p>Coût complet pour un montant de référence M : frais fixes estimés, plus marge implicite de change.</p>
-          <p class="font-mono text-xs text-navy-200">TCR = [ F + M × (1 − R_mod / R_ref) ] / M × 100</p>
-          <p class="text-xs text-navy-400">Par corridor et par montant, en %.</p>
-          <p class="text-xs text-navy-400">Échantillon : un corridor, quatre semaines.</p>
-        </article>
-        <article class="bg-navy-950/70 border border-navy-800/80 rounded-xl p-4 space-y-3 text-sm text-navy-300">
-          <h3 class="font-semibold text-white">FX_spread_bps</h3>
-          <p><span class="inline-block text-xs px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">Écart central disponible, P25 / P50 / P75 en préparation</span></p>
-          <p>Écart entre le taux de zone et le taux modélisé, en points de base.</p>
-          <p class="font-mono text-xs text-navy-200">FX_spread_bps = (R_zone − R_mod) / R_zone × 10 000</p>
-          <p class="text-xs text-navy-400">Par corridor et par montant. 100 bps = 1 %.</p>
-          <p class="text-xs text-navy-400">Échantillon : le même corridor, sur la même fenêtre.</p>
-        </article>
-        <article class="bg-navy-950/70 border border-navy-800/80 rounded-xl p-4 space-y-3 text-sm text-navy-300">
-          <h3 class="font-semibold text-white">Rail_Friction_Gap</h3>
-          <p><span class="inline-block text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Disponible, banque contre numérique</span></p>
-          <p>Différence de coût total entre le circuit bancaire et le circuit numérique, pour un même corridor et un même montant.</p>
-          <p class="font-mono text-xs text-navy-200">Rail_Friction_Gap = TCR(banque) − TCR(numérique)</p>
-          <p class="text-xs text-navy-400">Par corridor, en points de % et en bps.</p>
-          <p class="text-xs text-navy-400">Échantillon : l'écart sur un corridor.</p>
-        </article>
-      </div>
-      <p class="text-xs text-navy-400">F : frais fixes estimés. R_ref : taux de référence du marché. R_zone : taux de la zone monétaire. R_mod : taux modélisé. Données modélisées, qui ne constituent pas une cotation garantie en direct.</p>
       <h3 class="font-semibold text-white">Grille tarifaire</h3>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-sm text-navy-300">
@@ -583,7 +555,6 @@
             <tr><td class="py-2.5 pr-3">Benchmark Growth</td><td class="py-2.5 pr-3">Jusqu'à 20 corridors + historique</td><td class="py-2.5 pr-3">Hebdomadaire</td><td class="py-2.5 pr-3">À partir de 1 500 €/mois</td></tr>
             <tr><td class="py-2.5 pr-3">Benchmark Enterprise</td><td class="py-2.5 pr-3">Corridors illimités + flux dédié</td><td class="py-2.5 pr-3">Quotidien</td><td class="py-2.5 pr-3">Sur devis</td></tr>
             <tr><td class="py-2.5 pr-3">Licence institution</td><td class="py-2.5 pr-3">Périmètre UEMOA ou CEMAC</td><td class="py-2.5 pr-3">Mensuel</td><td class="py-2.5 pr-3">Sur devis</td></tr>
-            <tr><td class="py-2.5 pr-3">Observatory Pack</td><td class="py-2.5 pr-3">Institutions et bailleurs : multi-pays, séries historiques et méthodologie Chow-Lin</td><td class="py-2.5 pr-3">Trimestriel (données + PDF)</td><td class="py-2.5 pr-3">Sur devis</td></tr>
           </tbody>
         </table>
       </div>
@@ -646,8 +617,8 @@
 
     <section data-fr-seul="" class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-4">
       <h2 class="text-xl font-bold text-white">Vous cherchez qui gagne l'intention des envoyeurs cette semaine ?</h2>
-      <p class="text-sm text-navy-300">Benchmark Corridors est un repère modélisé : il ne contient ni part d'intention, ni clics observés. Pour savoir qui capte l'intention réelle des envoyeurs, voir Market Pulse : il mesure la part d'intention agrégée par opérateur et par mode de réception sur EUR → XOF, et la saisonnalité des pics d'envoi.</p>
-      <a href="/XaalyaData/market-pulse.html" class="inline-block text-sm font-semibold text-emerald-400 hover:underline">Découvrir Market Pulse →</a>
+      <p class="text-sm text-navy-300">Benchmark Corridors est un repère modélisé : il ne contient ni part d'intention, ni clics observés. Pour savoir qui capte l'intention réelle des envoyeurs, voir MarketPulse : il mesure la part d'intention agrégée par opérateur et par mode de réception sur EUR → XOF, et la saisonnalité des pics d'envoi.</p>
+      <a href="/XaalyaDataPro/MarketPulse.html" class="inline-block text-sm font-semibold text-emerald-400 hover:underline">Découvrir MarketPulse →</a>
     </section>
 
     <section id="b2b-contact" class="bg-navy-900/90 border border-navy-800 rounded-2xl p-5 sm:p-7">
