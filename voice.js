@@ -96,6 +96,90 @@ function flashEstimateLabel(text) {
   setTimeout(() => { if (el.dataset.idleLabel) el.textContent = el.dataset.idleLabel; }, 3500);
 }
 
+
+const LANGUE_CHIFFRES = {
+  fr: 'fr-FR', wo: 'fr-FR', bm: 'fr-FR', ln: 'fr-FR',
+  sw: 'en-US', ha: 'en-US', yo: 'en-US', zu: 'en-US', sn: 'en-US', am: 'en-US', en: 'en-US',
+  es: 'es-ES', pt: 'pt-PT', de: 'de-DE', it: 'it-IT', ar: 'ar-SA', zh: 'zh-CN',
+};
+
+const SAALIA_TEMPLATES = {
+  fr: {
+    normal: "Bienvenue sur Saalia. Pour {montantEnvoye} vers {pays}, votre proche reçoit jusqu'à {montantRecuMax}, soit {gain} de plus que l'opérateur le moins avantageux. Vérifiez avant d'envoyer. À bientôt.",
+    faible: "Bienvenue sur Saalia. Pour {montantEnvoye} vers {pays}, votre proche reçoit jusqu'à {montantRecuMax}. Vérifiez avant d'envoyer. À bientôt.",
+  },
+  en: {
+    normal: 'Welcome to Saalia. For {montantEnvoye} to {pays}, your recipient receives up to {montantRecuMax}, which is {gain} more than the least competitive option. Check before sending. See you soon.',
+    faible: 'Welcome to Saalia. For {montantEnvoye} to {pays}, your recipient receives up to {montantRecuMax}. Check before sending. See you soon.',
+  },
+  es: {
+    normal: 'Bienvenido a Saalia. Por {montantEnvoye} hacia {pays}, tu destinatario recibe hasta {montantRecuMax}, es decir, {gain} más que la opción menos ventajosa. Verifica antes de enviar. Hasta pronto.',
+    faible: 'Bienvenido a Saalia. Por {montantEnvoye} hacia {pays}, tu destinatario recibe hasta {montantRecuMax}. Verifica antes de enviar. Hasta pronto.',
+  },
+  pt: {
+    normal: 'Bem-vindo à Saalia. Para {montantEnvoye} para {pays}, o seu destinatário recebe até {montantRecuMax}, ou seja, mais {gain} do que a opção menos vantajosa. Verifique antes de enviar. Até breve.',
+    faible: 'Bem-vindo à Saalia. Para {montantEnvoye} para {pays}, o seu destinatário recebe até {montantRecuMax}. Verifique antes de enviar. Até breve.',
+  },
+};
+
+const NOMS_DEVISES = {
+  XOF: { fr: 'francs CFA', en: 'CFA francs', es: 'francos CFA', pt: 'francos CFA' },
+  XAF: { fr: 'francs CFA', en: 'CFA francs', es: 'francos CFA', pt: 'francos CFA' },
+  EUR: { fr: 'euros', en: 'euros', es: 'euros', pt: 'euros' },
+  USD: { fr: 'dollars', en: 'US dollars', es: 'dólares estadounidenses', pt: 'dólares americanos' },
+  GBP: { fr: 'livres sterling', en: 'British pounds', es: 'libras esterlinas', pt: 'libras esterlinas' },
+};
+
+function formaterMontantAudio(valeur, devise, langueChiffres) {
+  const arrondi = Math.round(Number(valeur) || 0);
+  const code = String(devise || 'XOF').toUpperCase();
+  const isFr = langueChiffres.startsWith('fr');
+  const isEn = langueChiffres.startsWith('en');
+  const separateur = isFr ? ' ' : ',';
+  const nombre = Math.abs(arrondi).toString().replace(/\B(?=(\d{3})+(?!\d))/g, separateur);
+  const signe = arrondi < 0 ? '-' : '';
+  const famille = isFr ? 'fr' : isEn ? 'en' : langueChiffres.slice(0, 2);
+  const nomDevise = NOMS_DEVISES[code]?.[famille] || NOMS_DEVISES[code]?.fr || code;
+  return `${signe}${nombre} ${nomDevise}`;
+}
+
+function getSaaliaEstimatePayload() {
+  const state = window.__XAALYA_LAST_ESTIMATE__ || window.xaalyaLastEstimate;
+  if (state && Number.isFinite(Number(state.montantEnvoye))) {
+    const montants = (Array.isArray(state.resultats) ? state.resultats : [])
+      .map((r) => Number(r?.montantRecu ?? r))
+      .filter((n) => Number.isFinite(n));
+    return {
+      montantEnvoye: Number(state.montantEnvoye),
+      deviseEnvoi: state.deviseEnvoi || 'EUR',
+      pays: state.pays || '',
+      deviseReception: state.deviseReception || 'XOF',
+      montants,
+    };
+  }
+  const netEl = document.getElementById('xaalya-net-main') || document.getElementById('sim-net-display');
+  const rawNet = (netEl?.textContent || '').replace(/[^\d.,]/g, '').replace(/\s+/g, '');
+  const parsedNet = Math.round(Number(rawNet.replace(/,/g, '.')) || 0);
+  return { montantEnvoye: 0, deviseEnvoi: 'EUR', pays: '', deviseReception: 'XOF', montants: parsedNet > 0 ? [parsedNet] : [] };
+}
+
+function buildSaaliaSpeechText(lang, payload) {
+  const langKey = String(lang || 'fr').toLowerCase();
+  const langueChiffres = LANGUE_CHIFFRES[langKey] || 'fr-FR';
+  const templates = SAALIA_TEMPLATES[langKey] || (langueChiffres.startsWith('en') ? SAALIA_TEMPLATES.en : SAALIA_TEMPLATES.fr);
+  const max = payload.montants.length ? Math.round(Math.max(...payload.montants)) : 0;
+  const min = payload.montants.length ? Math.round(Math.min(...payload.montants)) : 0;
+  const gain = Math.max(0, max - min);
+  const variant = gain > 1 ? 'normal' : 'faible';
+  const texte = templates[variant]
+    .replace('{montantEnvoye}', formaterMontantAudio(payload.montantEnvoye, payload.deviseEnvoi, langueChiffres))
+    .replace('{pays}', payload.pays || (langueChiffres.startsWith('en') ? 'your destination' : 'le pays choisi'))
+    .replace('{montantRecuMax}', formaterMontantAudio(max, payload.deviseReception, langueChiffres))
+    .replace('{gain}', formaterMontantAudio(gain, payload.deviseReception, langueChiffres))
+    .replace(/\bXaalya\b/gi, 'Saalia');
+  return { texte, langueChiffres, gain, max, min };
+}
+
 function listenEstimateNow() {
   const uiLang = (document.getElementById('language-select')?.value || document.documentElement.lang || 'fr').toLowerCase().slice(0, 2);
   const unavailable = AUDIO_UNAVAILABLE_BY_LANG[uiLang] || AUDIO_UNAVAILABLE_BY_LANG[{ bm: 'fr', wo: 'fr', ln: 'fr' }[uiLang]] || AUDIO_UNAVAILABLE_BY_LANG.en;
