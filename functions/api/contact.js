@@ -17,7 +17,7 @@
 
 const DEFAULT_ALLOWED_ORIGINS = ["https://xaalya.com", "https://www.xaalya.com", "https://xaalya-app.pages.dev"];
 const MAX_BODY_BYTES = 8192;
-const SUJETS = ["erreur", "confidentialite", "presse", "partenariat", "autre"];
+const SUJETS = ["erreur", "confidentialite", "presse", "partenariat", "donnees", "autre"];
 const LIMITES = { nom: 100, email: 254, message: 3000 };
 const CONSERVATION_KV_SECONDES = 180 * 24 * 3600;
 const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";

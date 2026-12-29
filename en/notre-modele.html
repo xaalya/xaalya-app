@@ -55,12 +55,7 @@
     <div class="flex items-center gap-3">
       <a href="/en/" class="flex items-center gap-3">
         <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
-          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
-            <picture>
-              <source srcset="/assets/logo.webp" type="image/webp">
-              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
-            </picture>
-          </div>
+          <img src="/assets/logo.svg" alt="Xaalya Logo" width="64" height="64" class="w-9 h-9 shrink-0">
           <div class="flex flex-col">
             <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
             <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">Our Model</span>
@@ -72,9 +67,23 @@
     <nav id="main-menu" aria-label="Main menu" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
         <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
         <li><a href="/en/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparator</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">Corridors</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
+            <li><a href="/en/corridor-france-senegal.html" data-i18n="navC1">France → Senegal</a></li>
+            <li><a href="/en/corridor-france-cote-divoire.html" data-i18n="navC2">France → Côte d'Ivoire</a></li>
+            <li><a href="/en/corridor-france-mali.html" data-i18n="navC3">France → Mali</a></li>
+            <li><a href="/en/corridor-france-cameroun.html" data-i18n="navC4">France → Cameroon</a></li>
+            <li><a href="/en/corridor-royaume-uni-nigeria.html" data-i18n="navC5">UK → Nigeria</a></li>
+            <li><a href="/en/corridor-etats-unis-kenya.html" data-i18n="navC6">US → Kenya</a></li>
+            <li><a href="/en/corridors.html" data-i18n="navAllCorridors">All corridors</a></li>
+            <li><a href="/en/intra-afrique.html" data-i18n="navIntra">Top 10 intra-Afrique</a></li>
+          </ul></li>
         <li><a href="/en/notre-modele.html" data-i18n="navModel" aria-current="page" class="block py-2 xl:py-0 text-emerald-400">Our Model</a></li>
-        <li><a href="/en/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
-        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">Products</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-produits" class="nav-dd-liste">
+            <li><a href="/en/store.html">xaalyaStore</a></li>
+            <li><a href="/data-pro.html">xaalyaData</a></li>
+          </ul></li>
         <li><a href="/en/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partners</a></li>
         <li><a href="/en/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
         <li><a href="/en/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Contact</a></li>
@@ -120,7 +129,7 @@
   <p id="rate-ticker-note" class="sr-only"></p>
 </div>
 
-  <main class="[&_p]:max-w-[80ch] [&_li]:max-w-[80ch] w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 space-y-8">
+  <main class="[&_p]:max-w-[80ch] [&_li]:max-w-[80ch] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-10 space-y-10">
 
     <section class="space-y-4">
       <h1 data-i18n="nm_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Our model and our independence</h1>
@@ -131,13 +140,15 @@
       <p data-i18n="nm_lastUpdate" class="text-navy-500 text-xs italic">Last updated: 30 October 2026.</p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <div class="clair bande space-y-8">
+
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s1_title" class="text-xl font-bold text-emerald-400">1. Our model, in one sentence</h2>
       <p class="text-navy-300 text-sm leading-relaxed"><span data-i18n="nm_s1_p1a">Xaalya is funded by</span><strong data-i18n="nm_s1_p1Strong" class="text-white"> the advertising of financial advertisers</strong><span data-i18n="nm_s1_p1Mid"> (banks, insurers, savings fintechs, real estate players) and</span><strong data-i18n="nm_s1_p1Strong2" class="text-emerald-400"> never by money transfer operators</strong><span data-i18n="nm_s1_p1End">.</span></p>
       <p data-i18n="nm_s1_p2" class="text-navy-300 text-sm leading-relaxed">These ads are clearly labelled 'Partner', in the newsletter and on the site. They do not fund the ranking: they fund research time, rate collection and the writing of comparisons.</p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
       <h2 data-i18n="nm_s2_title" class="text-xl font-bold text-emerald-400">2. What we do not do</h2>
       <p data-i18n="nm_s2_intro" class="text-navy-400 text-xs">This section is the most important. It lists the practices we forbid ourselves, and which are common in the comparison industry.</p>
       <div class="space-y-3">
@@ -149,7 +160,7 @@
       </div>
     </section>
 
-        <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+        <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s3_title" class="text-xl font-bold text-emerald-400">3. How the ranking is calculated</h2>
       <p class="text-navy-300 text-sm leading-relaxed">
         <span data-i18n="nm_s3_p1a">The default ranking of each corridor is based on a single figure:</span>
@@ -181,7 +192,7 @@
       </p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s4_title" class="text-xl font-bold text-emerald-400">4. Separation between editorial and commercial</h2>
       <p data-i18n="nm_s4_p1" class="text-navy-300 text-sm leading-relaxed">The writing of comparisons, operator profiles, guides and studies is independent of the commercial function.</p>
       <div class="bg-navy-950 border border-navy-800 p-4 rounded-xl space-y-2 text-sm">
@@ -191,7 +202,7 @@
       <p data-i18n="nm_s4_p2" class="text-navy-300 text-sm leading-relaxed">Advertising placements never appear inside a comparison table, above the ranking, or in a block of figures.</p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s5_title" class="text-xl font-bold text-emerald-400">5. Errors and corrections</h2>
       <p data-i18n="nm_s5_p1" class="text-navy-300 text-sm leading-relaxed">A comparator claiming never to be wrong is not credible. Rates change, limits evolve, operators modify their pricing.</p>
       <ul class="text-navy-300 text-sm space-y-1 list-disc pl-5">
@@ -205,7 +216,7 @@
       </p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s6_title" class="text-xl font-bold text-emerald-400">6. How to verify what we claim</h2>
       <p data-i18n="nm_s6_intro" class="text-navy-300 text-sm leading-relaxed">We do not ask to be taken at our word. Each of the commitments above is verifiable:</p>
       <ul class="text-navy-300 text-sm space-y-2 list-disc pl-5">
@@ -216,7 +227,7 @@
       </ul>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
       <h2 data-i18n="nm_s7_title" class="text-xl font-bold text-emerald-400">7. Frequently asked questions</h2>
       <div class="space-y-4 text-sm">
         <div>
@@ -245,7 +256,7 @@
         <a href="/en/contact.html" data-i18n="nm_contactForm" class="text-emerald-400 hover:underline">contact form</a>
       </p>
     </section>
-
+    </div>
   </main>
 
   <footer class="border-t border-navy-800/80 bg-navy-950 py-6 text-sm text-navy-400">
@@ -267,6 +278,7 @@
 
 <script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>
+<script src="/design.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

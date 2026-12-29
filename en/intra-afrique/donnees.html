@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html data-lang-source="fr" data-lang-fixed="en" lang="en" class="dark" id="html-root" data-i18n-page="intra-afrique/donnees">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="di_title">Intra-African data: cost indices, pricing and samples | Xaalya</title>
+  <meta name="description" data-i18n="di_desc" content="Corridor cost index, gap between operators, alerts and reports on intra-African corridors: method, formulas and starting prices, excluding tax.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://xaalya.com/en/intra-afrique/donnees"><link rel="alternate" hreflang="fr" href="https://xaalya.com/fr/intra-afrique/donnees"><link rel="alternate" hreflang="en" href="https://xaalya.com/en/intra-afrique/donnees"><link rel="alternate" hreflang="x-default" href="https://xaalya.com/intra-afrique/donnees">
+  <!-- hreflang:debut (généré par npm run build:site) -->
+  
+  
+  
+  <!-- hreflang:fin -->
+  <link rel="icon" type="image/png" href="/assets/logo-optimized.png">
+  <link rel="apple-touch-icon" href="/assets/logo-optimized.png">
+  <meta property="og:site_name" content="Xaalya">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://xaalya.com/en/intra-afrique/donnees">
+  <meta property="og:title" content="Intra-African data: cost indices, pricing and samples | Xaalya">
+  <meta property="og:description" content="Corridor cost index, gap between operators, alerts and reports on intra-African corridors: method, formulas and starting prices, excluding tax.">
+  <meta property="og:image" content="https://xaalya.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Intra-African data: cost indices, pricing and samples | Xaalya">
+  <meta name="twitter:description" content="Corridor cost index, gap between operators, alerts and reports on intra-African corridors: method, formulas and starting prices, excluding tax.">
+  <meta name="twitter:image" content="https://xaalya.com/assets/og-image.jpg">
+  <link rel="stylesheet" href="/dist/output.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Xaalya","item":"https://xaalya.com/en/"},{"@type":"ListItem","position":2,"name":"Top 10 des corridors intra-africains","item":"https://xaalya.com/en/intra-afrique"},{"@type":"ListItem","position":3,"name":"Données intra-africaines","item":"https://xaalya.com/en/intra-afrique/donnees"}]}</script>
+</head>
+<body dir="ltr" class="bg-navy-950 text-navy-100 min-h-screen font-sans antialiased">
+
+<header class="border-b border-navy-800/80 bg-navy-950/80 backdrop-blur sticky top-0 z-50">
+  <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="/en/" class="flex items-center gap-3">
+        <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
+          <img src="/assets/logo.svg" alt="Xaalya Logo" width="64" height="64" class="w-9 h-9 shrink-0">
+          <div class="flex flex-col">
+            <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
+            <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">Intra-African data</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <nav id="main-menu" aria-label="Main menu" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
+        <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
+        <li><a href="/en/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparator</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">Corridors</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
+            <li><a href="/en/corridor-france-senegal.html" data-i18n="navC1">France → Senegal</a></li>
+            <li><a href="/en/corridor-france-cote-divoire.html" data-i18n="navC2">France → Côte d'Ivoire</a></li>
+            <li><a href="/en/corridor-france-mali.html" data-i18n="navC3">France → Mali</a></li>
+            <li><a href="/en/corridor-france-cameroun.html" data-i18n="navC4">France → Cameroon</a></li>
+            <li><a href="/en/corridor-royaume-uni-nigeria.html" data-i18n="navC5">UK → Nigeria</a></li>
+            <li><a href="/en/corridor-etats-unis-kenya.html" data-i18n="navC6">US → Kenya</a></li>
+            <li><a href="/en/corridors.html" data-i18n="navAllCorridors">All corridors</a></li>
+            <li><a href="/en/intra-afrique.html" data-i18n="navIntra">Intra-Africa top 10</a></li>
+          </ul></li>
+        <li><a href="/en/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Our Model</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">Products</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-produits" class="nav-dd-liste">
+            <li><a href="/en/store.html">xaalyaStore</a></li>
+            <li><a href="/data-pro.html">xaalyaData</a></li>
+          </ul></li>
+        <li><a href="/en/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partners</a></li>
+        <li><a href="/en/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
+        <li><a href="/en/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <label for="language-select" class="sr-only">Langue / Language</label>
+        <select id="language-select" class="bg-navy-950 border border-navy-700 text-white text-sm font-semibold rounded-lg px-3 py-2">
+            <option value="fr">🇫🇷 Français</option>
+            <option selected value="en">🇬🇧 English</option>
+            <option value="zu">🇿🇦 isiZulu</option>
+            <option value="ln">🇨🇩 Lingala</option>
+            <option value="sn">🇿🇼 Shona</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="sw">🇰🇪 Kiswahili</option>
+            <option value="am">🇪🇹 አማርኛ</option>
+            <option value="yo">🇳🇬 Èdè Yorùbá</option>
+            <option value="ha">🇳🇬 Hausa</option>
+            <option value="wo">🇸🇳 Wolof</option>
+            <option value="bm">🇲🇱 Bamanankan</option>
+        </select>
+        <button id="menu-toggle" type="button" class="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-navy-800 bg-navy-900 text-navy-200 hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-controls="main-menu" aria-expanded="false" aria-label="Menu" data-i18n-aria="menuToggleAria">
+          <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+<!-- Bande défilante des indices des top corridors (ticker.js). Masquée tant que les taux ne sont pas chargés. -->
+<div id="rate-ticker" role="region" aria-label="Indices des top corridors" class="xaalya-ticker border-b border-navy-800/80 bg-navy-900/70" hidden>
+  <div class="flex items-stretch">
+    <span id="rate-ticker-label" class="shrink-0 flex items-center px-3 sm:px-4 max-w-[7.5rem] sm:max-w-none leading-tight text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-navy-950/80 border-r border-navy-800/80">Indices top corridors</span>
+    <div class="xaalya-ticker-viewport relative flex-1 overflow-hidden py-1" dir="ltr">
+      <div id="rate-ticker-track" class="xaalya-ticker-track inline-flex"></div>
+    </div>
+  </div>
+  <p id="rate-ticker-note" class="sr-only"></p>
+</div>
+
+    <main class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 space-y-10 flex-grow">
+    <section class="space-y-4">
+      <p><a href="/en/intra-afrique.html" class="text-sm font-semibold text-emerald-400 hover:underline"><span aria-hidden="true">←</span> <span data-i18n="di_retour">Top 10 intra-African corridors</span></a></p>
+      <h1 data-i18n="di_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Intra-African corridor data</h1>
+      <p data-i18n="di_intro" class="text-navy-200 max-w-3xl">What a corridor costs, how far apart operators are and when it changes. For transfer operators, banks, regulators and development organisations.</p>
+      <div class="clair border border-navy-800 rounded-2xl p-5 space-y-1">
+        <p data-i18n="di_bientot" class="font-bold text-white">Coming soon</p>
+        <p data-i18n="di_bientot_txt" class="text-navy-200">These products are in preparation: none is delivered yet. Leave your address and we will write to you as soon as yours is ready.</p>
+      </div>
+      <p class="flex flex-wrap items-center gap-4"><a href="#demande" class="inline-flex justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition"><span data-i18n="di_prevenir">Notify me</span></a><a href="#tarifs" class="text-sm font-semibold text-emerald-300 underline"><span data-i18n="di_voir_tarifs">See pricing</span></a></p>
+    </section>
+    <section class="space-y-4" aria-labelledby="di-fiches">
+      <h2 id="di-fiches" data-i18n="di_fiches" class="text-2xl font-bold text-white">The products</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <article id="icc" class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+          <div class="space-y-2">
+            <h3 data-i18n="di_icc_nom" class="text-xl font-bold text-white">Corridor Cost Index (CCI)</h3>
+            <p data-i18n="di_icc_libelle" class="text-sm font-semibold text-emerald-400">Monthly estimate</p>
+            <p data-i18n="di_icc_contenu" class="text-navy-200">The estimated total cost of a corridor, month by month, as a % of the amount sent. 24 months of history, with a confidence interval.</p>
+          </div>
+          <dl class="space-y-3 text-sm"><div><dt data-i18n="di_l_methode" class="text-xs font-semibold text-navy-300">Method</dt><dd data-i18n="di_icc_methode" class="text-navy-200">Quarterly costs published by the World Bank (Remittance Prices Worldwide, CC BY 4.0) are spread over months with the Chow-Lin method (1971), guided by the exchange rate.</dd></div><div><dt data-i18n="di_l_formule" class="text-xs font-semibold text-navy-300">Formula</dt><dd data-i18n="di_icc_formule" class="font-semibold text-white">(month 1 cost + month 2 cost + month 3 cost) ÷ 3 = published quarterly cost</dd></div><div><dt data-i18n="di_l_limite" class="text-xs font-semibold text-navy-300">Limit</dt><dd data-i18n="di_icc_limite" class="text-navy-200">This is the average cost of a corridor, not an operator's price. The model is tested on the last 4 quarters and its average error is published. Not every corridor is covered: without reliable data, no estimate is given.</dd></div></dl>
+          <div class="mt-auto pt-2 flex flex-wrap items-center justify-between gap-3"><p class="text-sm"><span data-tarif="icc-1" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_icc_1">From €149</span> <span data-unite="" data-i18n="di_u_mois">/ month</span></span></p><a href="#demande" data-produit="icc" class="inline-flex justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition"><span data-i18n="di_prevenir">Notify me</span><span class="sr-only"> : <span data-i18n="di_icc_nom">Corridor Cost Index (CCI)</span></span></a></div>
+        </article>
+        <article id="ecart" class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+          <div class="space-y-2">
+            <h3 data-i18n="di_ecart_nom" class="text-xl font-bold text-white">Corridor gap</h3>
+            <p data-i18n="di_ecart_libelle" class="text-sm font-semibold text-emerald-400">Recorded prices</p>
+            <p data-i18n="di_ecart_contenu" class="text-navy-200">The gap between the operator delivering the most and the one delivering the least, every month, by channel: mobile money, cash or bank.</p>
+          </div>
+          <dl class="space-y-3 text-sm"><div><dt data-i18n="di_l_methode" class="text-xs font-semibold text-navy-300">Method</dt><dd data-i18n="di_ecart_methode" class="text-navy-200">Prices recorded by hand, dated and kept with evidence, for the same amount sent on the same day. The monthly index is the average of the recorded days.</dd></div><div><dt data-i18n="di_l_formule" class="text-xs font-semibold text-navy-300">Formula</dt><dd data-i18n="di_ecart_formule" class="font-semibold text-white">(highest amount received ÷ lowest amount received - 1) × 100</dd></div><div><dt data-i18n="di_l_limite" class="text-xs font-semibold text-navy-300">Limit</dt><dd data-i18n="di_ecart_limite" class="text-navy-200">At least 3 verified operators on the same day are required. No estimate enters this index.</dd></div></dl>
+          <div class="mt-auto pt-2 flex flex-wrap items-center justify-between gap-3"><p class="text-sm"><span data-tarif="ecart-1" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_ecart_1">From €99</span> <span data-unite="" data-i18n="di_u_mois">/ month</span></span></p><a href="#demande" data-produit="ecart" class="inline-flex justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition"><span data-i18n="di_prevenir">Notify me</span><span class="sr-only"> : <span data-i18n="di_ecart_nom">Corridor gap</span></span></a></div>
+        </article>
+        <article id="alerte" class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+          <div class="space-y-2">
+            <h3 data-i18n="di_alerte_nom" class="text-xl font-bold text-white">Variation alert</h3>
+            <p data-i18n="di_alerte_libelle" class="text-sm font-semibold text-emerald-400">Estimate or recorded price, stated in the alert</p>
+            <p data-i18n="di_alerte_contenu" class="text-navy-200">A monthly email when the cost of a tracked corridor moves by more than your threshold (5% by default).</p>
+          </div>
+          <dl class="space-y-3 text-sm"><div><dt data-i18n="di_l_methode" class="text-xs font-semibold text-navy-300">Method</dt><dd data-i18n="di_alerte_methode" class="text-navy-200">The month's cost is compared with the previous month's, always between data of the same kind.</dd></div><div><dt data-i18n="di_l_formule" class="text-xs font-semibold text-navy-300">Formula</dt><dd data-i18n="di_alerte_formule" class="font-semibold text-white">(month's cost ÷ previous month's cost - 1) × 100</dd></div><div><dt data-i18n="di_l_limite" class="text-xs font-semibold text-navy-300">Limit</dt><dd data-i18n="di_alerte_limite" class="text-navy-200">A monthly signal, not a real-time alert.</dd></div></dl>
+          <div class="mt-auto pt-2 flex flex-wrap items-center justify-between gap-3"><p class="text-sm"><span data-tarif="alerte-1" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_alerte_1">From €49</span> <span data-unite="" data-i18n="di_u_mois_corridor">/ month / corridor</span></span></p><a href="#demande" data-produit="alerte" class="inline-flex justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition"><span data-i18n="di_prevenir">Notify me</span><span class="sr-only"> : <span data-i18n="di_alerte_nom">Variation alert</span></span></a></div>
+        </article>
+        <article id="fiche" class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+          <div class="space-y-2">
+            <h3 data-i18n="di_fiche_nom" class="text-xl font-bold text-white">Corridor report</h3>
+            <p data-i18n="di_fiche_libelle" class="text-sm font-semibold text-emerald-400">Estimates and recorded prices, shown separately</p>
+            <p data-i18n="di_fiche_contenu" class="text-navy-200">A dated PDF on one corridor: cost index, gap between operators, high-volume operators, method and limits.</p>
+          </div>
+          <dl class="space-y-3 text-sm"><div><dt data-i18n="di_l_methode" class="text-xs font-semibold text-navy-300">Method</dt><dd data-i18n="di_fiche_methode" class="text-navy-200">It combines the CCI and the Gap for the same month, with the calculation date and the sources used.</dd></div><div><dt data-i18n="di_l_formule" class="text-xs font-semibold text-navy-300">Formula</dt><dd data-i18n="di_fiche_formule" class="font-semibold text-white">Those of the CCI and the Corridor gap, above</dd></div><div><dt data-i18n="di_l_limite" class="text-xs font-semibold text-navy-300">Limit</dt><dd data-i18n="di_fiche_limite" class="text-navy-200">A snapshot at its date: it is not updated after delivery.</dd></div></dl>
+          <div class="mt-auto pt-2 flex flex-wrap items-center justify-between gap-3"><p class="text-sm"><span data-tarif="fiche-1" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_fiche_1">From €290</span> <span data-unite="" data-i18n="di_u_fiche">/ report</span></span></p><a href="#demande" data-produit="fiche" class="inline-flex justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition"><span data-i18n="di_prevenir">Notify me</span><span class="sr-only"> : <span data-i18n="di_fiche_nom">Corridor report</span></span></a></div>
+        </article>
+      </div>
+    </section>
+    <section id="tarifs" class="clair border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-6" aria-labelledby="di-tarifs">
+      <div class="space-y-1">
+        <h2 id="di-tarifs" data-i18n="di_tarifs" class="text-2xl font-bold text-white">Pricing</h2>
+        <p data-i18n="di_tarifs_txt" class="text-navy-200">Launch prices in euros, excluding tax. Delivered as PDF and CSV by email.</p>
+      </div>
+      <table class="mp-table w-full text-left border-collapse text-sm text-navy-200" role="table">
+        <caption class="sr-only" data-i18n="di_tarifs">Pricing</caption>
+        <thead role="rowgroup"><tr role="row" class="border-b border-navy-800 text-xs text-navy-300"><th scope="col" role="columnheader" class="py-2.5 pr-3" data-i18n="di_c_indice">Index</th><th scope="col" role="columnheader" class="py-2.5 pr-3" data-i18n="di_c_perimetre">Scope</th><th scope="col" role="columnheader" class="py-2.5 pr-3" data-i18n="di_c_prix">Price excl. tax</th><th scope="col" role="columnheader" class="py-2.5 pr-3" data-i18n="di_c_ech">Free sample</th></tr></thead>
+        <tbody role="rowgroup" class="divide-y divide-navy-800/70">
+          <tr role="row"><th scope="row" role="rowheader" data-label="Indice" class="py-3 pr-3 align-top font-semibold text-white"><span data-i18n="di_icc_nom">Corridor Cost Index (CCI)</span></th><td role="cell" data-label="Périmètre" class="py-3 pr-3 align-top"><span data-i18n="di_perimetre_icc_1">1 corridor</span></td><td role="cell" data-label="Prix HT" class="py-3 pr-3 align-top"><span data-tarif="icc-1" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_icc_1">From €149</span> <span data-unite="" data-i18n="di_u_mois">/ month</span></span></td><td role="cell" data-label="Échantillon gratuit" class="py-3 pr-3 align-top"><span data-i18n="di_echantillon_icc_1">1 corridor, 1 month</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="Indice" class="py-3 pr-3 align-top font-semibold text-white"><span data-i18n="di_ecart_nom">Corridor gap</span></th><td role="cell" data-label="Périmètre" class="py-3 pr-3 align-top"><span data-i18n="di_perimetre_ecart_1">1 corridor</span></td><td role="cell" data-label="Prix HT" class="py-3 pr-3 align-top"><span data-tarif="ecart-1" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_ecart_1">From €99</span> <span data-unite="" data-i18n="di_u_mois">/ month</span></span></td><td role="cell" data-label="Échantillon gratuit" class="py-3 pr-3 align-top"><span data-i18n="di_echantillon_ecart_1">1 corridor, 1 month</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="Indice" class="py-3 pr-3 align-top font-semibold text-white"><span data-i18n="di_ecart_nom">Corridor gap</span></th><td role="cell" data-label="Périmètre" class="py-3 pr-3 align-top"><span data-i18n="di_perimetre_ecart_10">10 corridors</span></td><td role="cell" data-label="Prix HT" class="py-3 pr-3 align-top"><span data-tarif="ecart-10" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_ecart_10">From €499</span> <span data-unite="" data-i18n="di_u_mois">/ month</span></span></td><td role="cell" data-label="Échantillon gratuit" class="py-3 pr-3 align-top"><span data-i18n="di_echantillon_ecart_10">1 corridor, 1 month</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="Indice" class="py-3 pr-3 align-top font-semibold text-white"><span data-i18n="di_alerte_nom">Variation alert</span></th><td role="cell" data-label="Périmètre" class="py-3 pr-3 align-top"><span data-i18n="di_perimetre_alerte_1">Per corridor tracked</span></td><td role="cell" data-label="Prix HT" class="py-3 pr-3 align-top"><span data-tarif="alerte-1" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_alerte_1">From €49</span> <span data-unite="" data-i18n="di_u_mois_corridor">/ month / corridor</span></span></td><td role="cell" data-label="Échantillon gratuit" class="py-3 pr-3 align-top"><span data-i18n="di_echantillon_alerte_1">1 typical alert</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="Indice" class="py-3 pr-3 align-top font-semibold text-white"><span data-i18n="di_fiche_nom">Corridor report</span></th><td role="cell" data-label="Périmètre" class="py-3 pr-3 align-top"><span data-i18n="di_perimetre_fiche_1">1 corridor, one-off</span></td><td role="cell" data-label="Prix HT" class="py-3 pr-3 align-top"><span data-tarif="fiche-1" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_fiche_1">From €290</span> <span data-unite="" data-i18n="di_u_fiche">/ report</span></span></td><td role="cell" data-label="Échantillon gratuit" class="py-3 pr-3 align-top"><span data-i18n="di_echantillon_fiche_1">Contents and 1 page</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="Indice" class="py-3 pr-3 align-top font-semibold text-white"><span data-i18n="di_historique_nom">Long history</span><span data-i18n="di_historique_contenu" class="block font-normal text-navy-300">CCI beyond 24 months, depending on World Bank data</span></th><td role="cell" data-label="Périmètre" class="py-3 pr-3 align-top"><span data-i18n="di_perimetre_historique">Per corridor</span></td><td role="cell" data-label="Prix HT" class="py-3 pr-3 align-top"><span data-tarif="historique" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_historique">On request</span> <span data-unite="" data-i18n="di_u_corridor" class="hidden">/ corridor</span></span></td><td role="cell" data-label="Échantillon gratuit" class="py-3 pr-3 align-top"><span data-i18n="di_echantillon_historique">No</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="Indice" class="py-3 pr-3 align-top font-semibold text-white"><span data-i18n="di_surmesure_nom">Custom corridor</span><span data-i18n="di_surmesure_contenu" class="block font-normal text-navy-300">Feasibility study, then CCI if data is sufficient</span></th><td role="cell" data-label="Périmètre" class="py-3 pr-3 align-top"><span data-i18n="di_perimetre_sur_mesure">1 corridor outside the top 10</span></td><td role="cell" data-label="Prix HT" class="py-3 pr-3 align-top"><span data-tarif="sur-mesure" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_sur_mesure">On request</span> <span data-unite="" data-i18n="di_u_corridor" class="hidden">/ corridor</span></span></td><td role="cell" data-label="Échantillon gratuit" class="py-3 pr-3 align-top"><span data-i18n="di_echantillon_sur_mesure">Free feasibility study</span></td></tr>
+        </tbody>
+      </table>
+      <h3 data-i18n="di_formules" class="text-xl font-bold text-white">Packages</h3>
+      <table class="mp-table w-full text-left border-collapse text-sm text-navy-200" role="table">
+        <caption class="sr-only" data-i18n="di_formules">Packages</caption>
+        <thead role="rowgroup"><tr role="row" class="border-b border-navy-800 text-xs text-navy-300"><th scope="col" role="columnheader" class="py-2.5 pr-3" data-i18n="di_c_inclus">Indices included</th><th scope="col" role="columnheader" class="py-2.5 pr-3" data-i18n="di_c_formule">Package</th><th scope="col" role="columnheader" class="py-2.5 pr-3" data-i18n="di_c_perimetre">Scope</th><th scope="col" role="columnheader" class="py-2.5 pr-3" data-i18n="di_c_prix">Price excl. tax</th><th scope="col" role="columnheader" class="py-2.5 pr-3" data-i18n="di_c_cible">For whom</th></tr></thead>
+        <tbody role="rowgroup" class="divide-y divide-navy-800/70">
+          <tr role="row"><th scope="row" role="rowheader" data-label="Indices inclus" class="py-3 pr-3 align-top font-semibold text-white"><span data-i18n="di_inclus_formule_essentiel">Cost index + Gap</span></th><td role="cell" data-label="Formule" class="py-3 pr-3 align-top"><span data-i18n="di_nom_formule_essentiel">Essential</span></td><td role="cell" data-label="Périmètre" class="py-3 pr-3 align-top"><span data-i18n="di_perimetre_formule_essentiel">1 corridor</span></td><td role="cell" data-label="Prix HT" class="py-3 pr-3 align-top"><span data-tarif="formule-essentiel" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_formule_essentiel">From €199</span> <span data-unite="" data-i18n="di_u_mois">/ month</span></span></td><td role="cell" data-label="Pour qui" class="py-3 pr-3 align-top"><span data-i18n="di_cible_formule_essentiel">Operator active in 1 corridor</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="Indices inclus" class="py-3 pr-3 align-top font-semibold text-white"><span data-i18n="di_inclus_formule_pro">Cost index + Gap + Alert</span></th><td role="cell" data-label="Formule" class="py-3 pr-3 align-top"><span data-i18n="di_nom_formule_pro">Pro</span></td><td role="cell" data-label="Périmètre" class="py-3 pr-3 align-top"><span data-i18n="di_perimetre_formule_pro">4 priority corridors</span></td><td role="cell" data-label="Prix HT" class="py-3 pr-3 align-top"><span data-tarif="formule-pro" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_formule_pro">On request</span> <span data-unite="" data-i18n="di_u_mois" class="hidden">/ month</span></span></td><td role="cell" data-label="Pour qui" class="py-3 pr-3 align-top"><span data-i18n="di_cible_formule_pro">Operator, regional bank</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="Indices inclus" class="py-3 pr-3 align-top font-semibold text-white"><span data-i18n="di_inclus_formule_institutionnel">Cost index + Gap + Alerts + 4 corridor reports a year</span></th><td role="cell" data-label="Formule" class="py-3 pr-3 align-top"><span data-i18n="di_nom_formule_institutionnel">Institutional</span></td><td role="cell" data-label="Périmètre" class="py-3 pr-3 align-top"><span data-i18n="di_perimetre_formule_institutionnel">Top 10</span></td><td role="cell" data-label="Prix HT" class="py-3 pr-3 align-top"><span data-tarif="formule-institutionnel" class="font-semibold text-white tabular-nums"><span data-i18n="di_p_formule_institutionnel">On request</span> <span data-unite="" data-i18n="di_u_mois" class="hidden">/ month</span></span></td><td role="cell" data-label="Pour qui" class="py-3 pr-3 align-top"><span data-i18n="di_cible_formule_institutionnel">Regulator, central bank, development organisation, large operator</span></td></tr>
+        </tbody>
+      </table>
+      <p data-i18n="di_annuel" class="text-navy-200">12-month commitment: 15% off the monthly price, for any package.</p>
+      <h3 data-i18n="di_cond" class="text-xl font-bold text-white">Terms</h3>
+      <ul class="list-disc pl-5 space-y-2 text-navy-200"><li data-i18n="di_cond1">Prices exclude tax; VAT depends on the client's country. Payment by bank transfer.</li><li data-i18n="di_cond2">Each delivery states its reference month, the calculation date and the sources used.</li><li data-i18n="di_cond3">One free sample per product and per organisation, marked "sample", sent by email.</li><li data-i18n="di_cond4">Internal use: series may not be republished without written consent. Any figure made public must cite "Source: XaalyaData".</li></ul>
+    </section>
+    <section id="demande" class="w-full max-w-3xl mx-auto space-y-4" aria-labelledby="di-demande">
+      <h2 id="di-demande" data-i18n="di_demande" class="text-2xl font-bold text-white">Your request</h2>
+      <p data-i18n="di_demande_txt" class="text-navy-200">We reply by email. No payment is requested here.</p>
+      <form id="contact-form" class="clair lueur rounded-3xl p-5 sm:p-8 space-y-5" novalidate>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div><label for="di-type" data-i18n="di_f_type" class="block text-sm font-semibold mb-1.5">You would like</label><select id="di-type" class="w-full rounded-lg border border-navy-700 bg-navy-900 text-white px-3 py-2.5 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30"><option value="prevenir" data-i18n="di_t_prevenir">To be notified when available</option><option value="echantillon" data-i18n="di_t_echantillon">A free sample, as soon as it is ready</option><option value="devis" data-i18n="di_t_devis">A quote</option></select></div>
+          <div><label for="di-produit" data-i18n="di_f_produit" class="block text-sm font-semibold mb-1.5">Product or package</label><select id="di-produit" class="w-full rounded-lg border border-navy-700 bg-navy-900 text-white px-3 py-2.5 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30"><option value="icc" data-i18n="di_icc_nom">Corridor Cost Index (CCI)</option><option value="ecart" data-i18n="di_ecart_nom">Corridor gap</option><option value="alerte" data-i18n="di_alerte_nom">Variation alert</option><option value="fiche" data-i18n="di_fiche_nom">Corridor report</option><option value="historique" data-i18n="di_historique_nom">Long history</option><option value="surmesure" data-i18n="di_surmesure_nom">Custom corridor</option><option value="formule-essentiel" data-i18n="di_nom_formule_essentiel">Essential</option><option value="formule-pro" data-i18n="di_nom_formule_pro">Pro</option><option value="formule-institutionnel" data-i18n="di_nom_formule_institutionnel">Institutional</option></select></div>
+          <div><label for="di-corridor" data-i18n="di_f_corridor" class="block text-sm font-semibold mb-1.5">Corridor of interest</label><select id="di-corridor" class="w-full rounded-lg border border-navy-700 bg-navy-900 text-white px-3 py-2.5 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30"><option value="cameroun-nigeria" data-i18n="di_c_cameroun_nigeria">Cameroon → Nigeria</option><option value="nigeria-cameroun" data-i18n="di_c_nigeria_cameroun">Nigeria → Cameroon</option><option value="cote-divoire-ghana" data-i18n="di_c_cote_divoire_ghana">Côte d'Ivoire → Ghana</option><option value="ghana-nigeria" data-i18n="di_c_ghana_nigeria">Ghana → Nigeria</option><option value="nigeria-ghana" data-i18n="di_c_nigeria_ghana">Nigeria → Ghana</option><option value="benin-nigeria" data-i18n="di_c_benin_nigeria">Benin → Nigeria</option><option value="niger-nigeria" data-i18n="di_c_niger_nigeria">Niger → Nigeria</option><option value="burkina-faso-cote-divoire" data-i18n="di_c_burkina_faso_cote_divoire">Burkina Faso → Côte d'Ivoire</option><option value="afrique-du-sud-zimbabwe" data-i18n="di_c_afrique_du_sud_zimbabwe">South Africa → Zimbabwe</option><option value="kenya-ouganda" data-i18n="di_c_kenya_ouganda">Kenya → Uganda</option><option value="plusieurs" data-i18n="di_f_plusieurs">Several corridors</option><option value="autre" data-i18n="di_f_autre">Another corridor (please specify)</option></select></div>
+          <div><label for="di-org" data-i18n="di_f_org" class="block text-sm font-semibold mb-1.5">Organisation</label><input id="di-org" type="text" maxlength="120" autocomplete="organization" required aria-describedby="di-org-erreur" class="w-full rounded-lg border border-navy-700 bg-navy-900 text-white px-3 py-2.5 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30"><p id="di-org-erreur" class="hidden mt-1 text-sm text-red-400"></p></div>
+          <div><label for="di-fonction" data-i18n="di_f_fonction" class="block text-sm font-semibold mb-1.5">Job title</label><input id="di-fonction" type="text" maxlength="100" autocomplete="organization-title" required aria-describedby="di-fonction-erreur" class="w-full rounded-lg border border-navy-700 bg-navy-900 text-white px-3 py-2.5 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30"><p id="di-fonction-erreur" class="hidden mt-1 text-sm text-red-400"></p></div>
+          <div><label for="contact-nom" data-i18n="di_f_nom" class="block text-sm font-semibold mb-1.5">Name</label><input id="contact-nom" name="nom" type="text" maxlength="100" autocomplete="name" required aria-describedby="contact-nom-erreur" class="w-full rounded-lg border border-navy-700 bg-navy-900 text-white px-3 py-2.5 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30"><p id="contact-nom-erreur" class="hidden mt-1 text-sm text-red-400"></p></div>
+          <div><label for="contact-email" data-i18n="di_f_email" class="block text-sm font-semibold mb-1.5">Email address</label><input id="contact-email" name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="contact-email-erreur" class="w-full rounded-lg border border-navy-700 bg-navy-900 text-white px-3 py-2.5 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30"><p id="contact-email-erreur" class="hidden mt-1 text-sm text-red-400"></p></div>
+        </div>
+        <div><label for="di-details" data-i18n="di_f_details" class="block text-sm font-semibold mb-1.5">Details (optional)</label><textarea id="di-details" rows="4" maxlength="1500" class="w-full rounded-lg border border-navy-700 bg-navy-900 text-white px-3 py-2.5 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30"></textarea></div>
+        <!-- Champs lus par contact.js : le sujet est fixe, le message est composé par donnees-intra.js. -->
+        <input id="contact-sujet" type="hidden" value="donnees"><textarea id="contact-message" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
+        <div class="hidden" aria-hidden="true"><label for="contact-site" data-i18n="di_f_piege" class="block text-sm font-semibold mb-1.5">Do not fill in</label><input id="contact-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="flex items-start gap-3">
+          <input id="contact-consentement" type="checkbox" required class="mt-1 h-5 w-5 shrink-0 accent-emerald-600" aria-describedby="contact-consentement-erreur">
+          <label for="contact-consentement" data-i18n="di_f_accord" class="text-sm">I agree that Xaalya may use my name, email address, organisation, job title and request solely to reply to it. Details and rights: <a class="font-semibold text-emerald-400 underline" href="/en/confidentialite.html">privacy policy</a>.</label>
+        </div>
+        <p id="contact-consentement-erreur" class="hidden mt-1 text-sm text-red-400"></p>
+        <div class="flex flex-col items-center">
+          <!-- Clé de TEST de Cloudflare, comme sur Contact : à remplacer par la clé du site avant la mise en ligne. -->
+          <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-language="auto" data-theme="light"></div>
+          <p id="contact-verification-erreur" class="hidden mt-1 text-sm text-red-400"></p>
+        </div>
+        <div class="flex justify-center"><button id="contact-envoyer" type="submit" data-i18n="di_f_envoyer" class="inline-flex justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition disabled:opacity-60">Send message</button></div>
+        <div id="contact-statut" role="status" aria-live="polite" class="hidden rounded-lg p-4 text-sm"></div>
+      </form>
+    </section>
+  </main>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="/contact.js" defer></script>
+  <script src="/donnees-intra.js" defer></script>
+
+
+  <footer class="border-t border-navy-800/80 bg-navy-950 py-6 text-sm text-navy-400">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p data-i18n="footer_copy">© 2026 Xaalya. All rights reserved.</p>
+      <nav aria-label="Legal information" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-i18n-aria="footerAria">
+        <a href="/en/contact.html" data-i18n="footer_contact" class="text-navy-300 hover:text-emerald-400 transition-colors">Contact</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/en/transparence.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_transp">Transparency &amp; legal notice</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/en/confidentialite.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/lang-detect.js"></script>
+  <script src="/i18n.js"></script>
+<script src="/ticker.js" defer></script>
+<script src="/menu.js" defer></script>
+<script src="/design.js" defer></script>
+<script src="/select-popup.js" defer></script>
+<script src="/back-to-top.js" defer></script>
+</body>
+</html>

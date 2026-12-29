@@ -55,12 +55,7 @@
     <div class="flex items-center gap-3">
       <a href="/am/" class="flex items-center gap-3">
         <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
-          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
-            <picture>
-              <source srcset="/assets/logo.webp" type="image/webp">
-              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
-            </picture>
-          </div>
+          <img src="/assets/logo.svg" alt="Xaalya Logo" width="64" height="64" class="w-9 h-9 shrink-0">
           <div class="flex flex-col">
             <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
             <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">የእኛ ሞዴል</span>
@@ -72,9 +67,23 @@
     <nav id="main-menu" aria-label="ዋና ምናሌ" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
         <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
         <li><a href="/am/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">ማወዳደሪያ</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">የመላኪያ መስመሮች</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
+            <li><a href="/am/corridor-france-senegal.html" data-i18n="navC1">ፈረንሳይ → ሴኔጋል</a></li>
+            <li><a href="/am/corridor-france-cote-divoire.html" data-i18n="navC2">ፈረንሳይ → ኮት ዲቯር</a></li>
+            <li><a href="/am/corridor-france-mali.html" data-i18n="navC3">ፈረንሳይ → ማሊ</a></li>
+            <li><a href="/am/corridor-france-cameroun.html" data-i18n="navC4">ፈረንሳይ → ካሜሩን</a></li>
+            <li><a href="/am/corridor-royaume-uni-nigeria.html" data-i18n="navC5">ዩናይትድ ኪንግደም → ናይጄሪያ</a></li>
+            <li><a href="/am/corridor-etats-unis-kenya.html" data-i18n="navC6">አሜሪካ → ኬንያ</a></li>
+            <li><a href="/am/corridors.html" data-i18n="navAllCorridors">ሁሉም የመላኪያ መስመሮች</a></li>
+            <li><a href="/intra-afrique.html" data-i18n="navIntra">በአፍሪካ ውስጥ ምርጥ 10</a></li>
+          </ul></li>
         <li><a href="/am/notre-modele.html" data-i18n="navModel" aria-current="page" class="block py-2 xl:py-0 text-emerald-400">የእኛ ሞዴል</a></li>
-        <li><a href="/am/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
-        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">ምርቶች</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-produits" class="nav-dd-liste">
+            <li><a href="/am/store.html">xaalyaStore</a></li>
+            <li><a href="/data-pro.html">xaalyaData</a></li>
+          </ul></li>
         <li><a href="/am/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">አጋሮች</a></li>
         <li><a href="/am/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">ጥያቄዎች</a></li>
         <li><a href="/am/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">ያግኙን</a></li>
@@ -120,7 +129,7 @@
   <p id="rate-ticker-note" class="sr-only"></p>
 </div>
 
-  <main class="[&_p]:max-w-[80ch] [&_li]:max-w-[80ch] w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 space-y-8">
+  <main class="[&_p]:max-w-[80ch] [&_li]:max-w-[80ch] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-10 space-y-10">
 
     <section class="space-y-4">
       <h1 data-i18n="nm_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">የእኛ ሞዴል እና ነፃነታችን</h1>
@@ -131,13 +140,15 @@
       <p data-i18n="nm_lastUpdate" class="text-navy-500 text-xs italic">ለመጨረሻ ጊዜ የተሻሻለው፦ ጥቅምት 30 ቀን 2026።</p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <div class="clair bande space-y-8">
+
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s1_title" class="text-xl font-bold text-emerald-400">1. ሞዴላችን በአንድ ዓረፍተ ነገር</h2>
       <p class="text-navy-300 text-sm leading-relaxed"><span data-i18n="nm_s1_p1a">Xaalya የሚደገፈው በ</span><strong data-i18n="nm_s1_p1Strong" class="text-white"> የፋይናንስ አስተዋዋቂዎች ማስታወቂያ</strong><span data-i18n="nm_s1_p1Mid"> (ባንኮች፣ የኢንሹራንስ ድርጅቶች፣ የቁጠባ ፊንቴኮች፣ የሪል እስቴት ተዋናዮች) እና</span><strong data-i18n="nm_s1_p1Strong2" class="text-emerald-400"> በፍጹም በገንዘብ አስተላላፊዎች አይደለም</strong><span data-i18n="nm_s1_p1End">።</span></p>
       <p data-i18n="nm_s1_p2" class="text-navy-300 text-sm leading-relaxed">እነዚህ ማስታወቂያዎች በዜና መጽሔቱ እና በድረ-ገጹ ላይ «አጋር» ተብለው በግልጽ ተለይተዋል። ደረጃውን አይደግፉም፦ የምርምር ጊዜን፣ የተመን ስብሰባን እና የንጽጽሮችን ጽሑፍ ይደግፋሉ።</p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
       <h2 data-i18n="nm_s2_title" class="text-xl font-bold text-emerald-400">2. የማናደርገው</h2>
       <p data-i18n="nm_s2_intro" class="text-navy-400 text-xs">ይህ ክፍል በጣም አስፈላጊው ነው። በንጽጽር ዘርፍ የተለመዱትን ግን እኛ ራሳችንን የከለከልናቸውን ልማዶች ይዘረዝራል።</p>
       <div class="space-y-3">
@@ -149,7 +160,7 @@
       </div>
     </section>
 
-        <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+        <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s3_title" class="text-xl font-bold text-emerald-400">3. ደረጃው እንዴት ይሰላል</h2>
       <p class="text-navy-300 text-sm leading-relaxed">
         <span data-i18n="nm_s3_p1a">የእያንዳንዱ መስመር ነባሪ ደረጃ በአንድ አኃዝ ላይ የተመሠረተ ነው፦</span>
@@ -181,7 +192,7 @@
       </p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s4_title" class="text-xl font-bold text-emerald-400">4. በኤዲቶሪያል እና በንግድ መካከል ያለ መለያየት</h2>
       <p data-i18n="nm_s4_p1" class="text-navy-300 text-sm leading-relaxed">የንጽጽሮች፣ የአስተላላፊ መግለጫዎች፣ የመመሪያዎች እና የጥናቶች ጽሑፍ ከንግዱ ክፍል ነፃ ነው።</p>
       <div class="bg-navy-950 border border-navy-800 p-4 rounded-xl space-y-2 text-sm">
@@ -191,7 +202,7 @@
       <p data-i18n="nm_s4_p2" class="text-navy-300 text-sm leading-relaxed">የማስታወቂያ ቦታዎች በፍጹም በንጽጽር ሰንጠረዥ ውስጥ፣ ከደረጃው በላይ ወይም በአኃዝ ክፍል ውስጥ አይታዩም።</p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s5_title" class="text-xl font-bold text-emerald-400">5. ስህተቶች እና እርማቶች</h2>
       <p data-i18n="nm_s5_p1" class="text-navy-300 text-sm leading-relaxed">በፍጹም አልሳሳትም የሚል ማነፃፀሪያ ተአማኒ አይደለም። ተመኖች ይቀየራሉ፣ ገደቦች ይሻሻላሉ፣ አስተላላፊዎች ዋጋቸውን ይለውጣሉ።</p>
       <ul class="text-navy-300 text-sm space-y-1 list-disc pl-5">
@@ -205,7 +216,7 @@
       </p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s6_title" class="text-xl font-bold text-emerald-400">6. የምንለውን እንዴት ማረጋገጥ እንደሚቻል</h2>
       <p data-i18n="nm_s6_intro" class="text-navy-300 text-sm leading-relaxed">በቃላችን ብቻ እንድታምኑን አንጠይቅም። ከላይ ያሉት እያንዳንዳቸው ቃሎች ሊረጋገጡ ይችላሉ፦</p>
       <ul class="text-navy-300 text-sm space-y-2 list-disc pl-5">
@@ -216,7 +227,7 @@
       </ul>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
       <h2 data-i18n="nm_s7_title" class="text-xl font-bold text-emerald-400">7. ተደጋግመው የሚጠየቁ ጥያቄዎች</h2>
       <div class="space-y-4 text-sm">
         <div>
@@ -245,7 +256,7 @@
         <a href="/am/contact.html" data-i18n="nm_contactForm" class="text-emerald-400 hover:underline">የመገናኛ ቅጽ</a>
       </p>
     </section>
-
+    </div>
   </main>
 
   <footer class="border-t border-navy-800/80 bg-navy-950 py-6 text-sm text-navy-400">
@@ -267,6 +278,7 @@
 
 <script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>
+<script src="/design.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

@@ -55,12 +55,7 @@
     <div class="flex items-center gap-3">
       <a href="/ln/" class="flex items-center gap-3">
         <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
-          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
-            <picture>
-              <source srcset="/assets/logo.webp" type="image/webp">
-              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
-            </picture>
-          </div>
+          <img src="/assets/logo.svg" alt="Xaalya Logo" width="64" height="64" class="w-9 h-9 shrink-0">
           <div class="flex flex-col">
             <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
             <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">Ndenge na biso</span>
@@ -72,9 +67,23 @@
     <nav id="main-menu" aria-label="Menu monene" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
         <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
         <li><a href="/ln/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparateur</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">Banzela ya kotinda</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
+            <li><a href="/ln/corridor-france-senegal.html" data-i18n="navC1">Falansɛ → Senegale</a></li>
+            <li><a href="/ln/corridor-france-cote-divoire.html" data-i18n="navC2">Falansɛ → Côte d'Ivoire</a></li>
+            <li><a href="/ln/corridor-france-mali.html" data-i18n="navC3">Falansɛ → Mali</a></li>
+            <li><a href="/ln/corridor-france-cameroun.html" data-i18n="navC4">Falansɛ → Kamerun</a></li>
+            <li><a href="/ln/corridor-royaume-uni-nigeria.html" data-i18n="navC5">Angɛlɛtɛ́lɛ → Nizerya</a></li>
+            <li><a href="/ln/corridor-etats-unis-kenya.html" data-i18n="navC6">Amerika → Kenya</a></li>
+            <li><a href="/ln/corridors.html" data-i18n="navAllCorridors">Banzela nyonso</a></li>
+            <li><a href="/intra-afrique.html" data-i18n="navIntra">Banzela 10 ya kati ya Afrika</a></li>
+          </ul></li>
         <li><a href="/ln/notre-modele.html" data-i18n="navModel" aria-current="page" class="block py-2 xl:py-0 text-emerald-400">Ndenge na biso</a></li>
-        <li><a href="/ln/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
-        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">Biloko</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-produits" class="nav-dd-liste">
+            <li><a href="/ln/store.html">xaalyaStore</a></li>
+            <li><a href="/data-pro.html">xaalyaData</a></li>
+          </ul></li>
         <li><a href="/ln/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Baninga ya mosala</a></li>
         <li><a href="/ln/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Mituna</a></li>
         <li><a href="/ln/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Kosolola na biso</a></li>
@@ -120,7 +129,7 @@
   <p id="rate-ticker-note" class="sr-only"></p>
 </div>
 
-  <main class="[&_p]:max-w-[80ch] [&_li]:max-w-[80ch] w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 space-y-8">
+  <main class="[&_p]:max-w-[80ch] [&_li]:max-w-[80ch] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-10 space-y-10">
 
     <section class="space-y-4">
       <h1 data-i18n="nm_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Ndenge na biso mpe bonsomi na biso</h1>
@@ -131,13 +140,15 @@
       <p data-i18n="nm_lastUpdate" class="text-navy-500 text-xs italic">Bobongisi ya suka: 30 octobre 2026.</p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <div class="clair bande space-y-8">
+
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s1_title" class="text-xl font-bold text-emerald-400">1. Ndenge na biso, na liloba moko</h2>
       <p class="text-navy-300 text-sm leading-relaxed"><span data-i18n="nm_s1_p1a">Xaalya ezwaka mbongo na</span><strong data-i18n="nm_s1_p1Strong" class="text-white"> piblisite ya bato ya mombongo ya mbongo</strong><span data-i18n="nm_s1_p1Mid"> (ba banki, ba assurance, ba fintech ya kobomba mbongo, bato ya bandako) mpe</span><strong data-i18n="nm_s1_p1Strong2" class="text-emerald-400"> soko moke te na batindi mbongo</strong><span data-i18n="nm_s1_p1End">.</span></p>
       <p data-i18n="nm_s1_p2" class="text-navy-300 text-sm leading-relaxed">Ba piblisite oyo ekomami polele «Moninga ya mosala», na zulunalo mpe na site. Esungaka molongo te: esungaka ntango ya bolukiluki, kozwa ba taux mpe kokoma bokokanisi.</p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
       <h2 data-i18n="nm_s2_title" class="text-xl font-bold text-emerald-400">2. Oyo tosalaka te</h2>
       <p data-i18n="nm_s2_intro" class="text-navy-400 text-xs">Eteni oyo ezali na ntina koleka. Ezali kotanga makambo oyo tomipekisi, oyo ezali momesano na mosala ya bokokanisi.</p>
       <div class="space-y-3">
@@ -149,7 +160,7 @@
       </div>
     </section>
 
-        <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+        <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s3_title" class="text-xl font-bold text-emerald-400">3. Ndenge molongo etangamaka</h2>
       <p class="text-navy-300 text-sm leading-relaxed">
         <span data-i18n="nm_s3_p1a">Molongo ya liboso ya nzela moko na moko etongami na motuya moko kaka:</span>
@@ -181,7 +192,7 @@
       </p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s4_title" class="text-xl font-bold text-emerald-400">4. Bokabwani kati ya bokomi mpe mombongo</h2>
       <p data-i18n="nm_s4_p1" class="text-navy-300 text-sm leading-relaxed">Bokomi ya bokokanisi, ba fiche ya batindi mbongo, mikanda ya kolakisa mpe bolukiluki ezali na bonsomi liboso ya mosala ya mombongo.</p>
       <div class="bg-navy-950 border border-navy-800 p-4 rounded-xl space-y-2 text-sm">
@@ -191,7 +202,7 @@
       <p data-i18n="nm_s4_p2" class="text-navy-300 text-sm leading-relaxed">Bisika ya piblisite emonanaka soko moke te kati ya tableau ya bokokanisi, likolo ya molongo to na eteni ya mitango.</p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s5_title" class="text-xl font-bold text-emerald-400">5. Mabunga mpe bobongisi</h2>
       <p data-i18n="nm_s5_p1" class="text-navy-300 text-sm leading-relaxed">Comparateur oyo eloba ete esalaka libunga soko moke te ekoki kondimama te. Ba taux ebongwanaka, ndelo ebongwanaka, batindi mbongo babongolaka ntalo na bango.</p>
       <ul class="text-navy-300 text-sm space-y-1 list-disc pl-5">
@@ -205,7 +216,7 @@
       </p>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-3">
       <h2 data-i18n="nm_s6_title" class="text-xl font-bold text-emerald-400">6. Ndenge ya kotala soki tozali koloba solo</h2>
       <p data-i18n="nm_s6_intro" class="text-navy-300 text-sm leading-relaxed">Tosengaka te ete bondima biso kaka na maloba. Elaka nyonso oyo ezali likolo ekoki kotalama:</p>
       <ul class="text-navy-300 text-sm space-y-2 list-disc pl-5">
@@ -216,7 +227,7 @@
       </ul>
     </section>
 
-    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
+    <section class="revele bg-navy-900/90 border border-navy-800 p-6 rounded-2xl space-y-4">
       <h2 data-i18n="nm_s7_title" class="text-xl font-bold text-emerald-400">7. Mituna oyo batunaka mingi</h2>
       <div class="space-y-4 text-sm">
         <div>
@@ -245,7 +256,7 @@
         <a href="/ln/contact.html" data-i18n="nm_contactForm" class="text-emerald-400 hover:underline">formulaire ya kosolola</a>
       </p>
     </section>
-
+    </div>
   </main>
 
   <footer class="border-t border-navy-800/80 bg-navy-950 py-6 text-sm text-navy-400">
@@ -267,6 +278,7 @@
 
 <script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>
+<script src="/design.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

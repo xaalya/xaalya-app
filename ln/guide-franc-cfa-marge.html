@@ -46,12 +46,7 @@
     <div class="flex items-center gap-3">
       <a href="/ln/" class="flex items-center gap-3">
         <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
-          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
-            <picture>
-              <source srcset="/assets/logo.webp" type="image/webp">
-              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
-            </picture>
-          </div>
+          <img src="/assets/logo.svg" alt="Xaalya Logo" width="64" height="64" class="w-9 h-9 shrink-0">
           <div class="flex flex-col">
             <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
             <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">Litambwisi: franc CFA</span>
@@ -63,9 +58,23 @@
     <nav id="main-menu" aria-label="Menu monene" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
         <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
         <li><a href="/ln/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparateur</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">Banzela ya kotinda</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
+            <li><a href="/ln/corridor-france-senegal.html" data-i18n="navC1">Falansɛ → Senegale</a></li>
+            <li><a href="/ln/corridor-france-cote-divoire.html" data-i18n="navC2">Falansɛ → Côte d'Ivoire</a></li>
+            <li><a href="/ln/corridor-france-mali.html" data-i18n="navC3">Falansɛ → Mali</a></li>
+            <li><a href="/ln/corridor-france-cameroun.html" data-i18n="navC4">Falansɛ → Kamerun</a></li>
+            <li><a href="/ln/corridor-royaume-uni-nigeria.html" data-i18n="navC5">Angɛlɛtɛ́lɛ → Nizerya</a></li>
+            <li><a href="/ln/corridor-etats-unis-kenya.html" data-i18n="navC6">Amerika → Kenya</a></li>
+            <li><a href="/ln/corridors.html" data-i18n="navAllCorridors">Banzela nyonso</a></li>
+            <li><a href="/intra-afrique.html" data-i18n="navIntra">Banzela 10 ya kati ya Afrika</a></li>
+          </ul></li>
         <li><a href="/ln/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Ndenge na biso</a></li>
-        <li><a href="/ln/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
-        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">Biloko</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-produits" class="nav-dd-liste">
+            <li><a href="/ln/store.html">xaalyaStore</a></li>
+            <li><a href="/data-pro.html">xaalyaData</a></li>
+          </ul></li>
         <li><a href="/ln/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Baninga ya mosala</a></li>
         <li><a href="/ln/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Mituna</a></li>
         <li><a href="/ln/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Kosolola na biso</a></li>
@@ -123,7 +132,7 @@
         </ol>
       </nav>
       <h1 data-i18n="g_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Franc CFA: ndenge ya komona litomba oyo ebombami na taux</h1>
-      <div class="space-y-5 text-navy-300 leading-relaxed">
+      <div class="clair bande space-y-5 text-navy-300 leading-relaxed">
       <p data-i18n="g_0" class="text-lg text-navy-200 leading-relaxed">Kati ya euro na franc CFA, taux ya référence eningana ata mokolo moko te. Ezali nzela kaka moko epai litomba oyo opérateur abombi etangamaka mbala moko na taux na ye. Tala ndenge ya komona yango na ba seconde moke.</p>
       <h2 data-i18n="g_1" class="text-2xl font-bold text-white pt-4">Bokokani oyo ebongwanaka te banda 1999</h2>
       <p data-i18n="g_2">Banda euro ebandaki na 1999, <strong>1&#160;€ = 655,957 franc CFA</strong>. Taux oyo ezali mpo na ba franc CFA nyonso mibale: franc CFA ya Afrika ya Wɛsti (XOF), oyo BCEAO ebimisaka mpo na Benin, Burkina Faso, Côte d'Ivoire, Gine-Bisau, Mali, Nizere, Senegale mpe Togo; mpe franc CFA ya Afrika ya Katikati (XAF), oyo BEAC ebimisaka mpo na Kamerun, Repubiliki ya Afrika ya Katikati, Kongo, Gabon, Gine Ekwatorial mpe Tshad.</p>
@@ -189,6 +198,7 @@
   <script src="/i18n.js"></script>
 <script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>
+<script src="/design.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

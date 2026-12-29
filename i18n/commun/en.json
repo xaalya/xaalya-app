@@ -32,5 +32,15 @@
  "footer_transp": "Transparency & legal notice",
  "footer_privacy": "Privacy",
  "footer_contact": "Contact",
- "navContact": "Contact"
+ "navContact": "Contact",
+ "navCorridors": "Corridors",
+ "navProducts": "Products",
+ "navAllCorridors": "All corridors",
+ "navIntra": "Intra-Africa top 10",
+ "navC1": "France → Senegal",
+ "navC2": "France → Côte d'Ivoire",
+ "navC3": "France → Mali",
+ "navC4": "France → Cameroon",
+ "navC5": "UK → Nigeria",
+ "navC6": "US → Kenya"
 }

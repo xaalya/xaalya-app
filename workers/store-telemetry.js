@@ -25,12 +25,14 @@
 //   STORE_AGGREGATES      Durable Object StoreAggregates (obligatoire) : tient les compteurs
 //   STATS_TOKEN           secret des routes d'administration : /stats, /admin/* (obligatoire pour elles)
 //   ALLOWED_ORIGINS       origines autorisées à envoyer des signaux, séparées par des virgules (facultatif)
+//   RELEVEURS             secret JSON {"prénom": "jeton"} des releveurs de prix (facultatif, voir intra-releves.js)
 //   COUT_PRIVE            secret JSON du coût privé (facultatif, voir coutPrive dans data-model.js)
 //   SIGNAL_RATE_LIMITER   liaison « Rate Limiting » de Workers (facultative, fortement recommandée)
 //   STORE_SIGNALS         ancien espace KV des relevés individuels (facultatif) : seulement pour
 //                         POST /admin/migrate-legacy, qui les convertit en compteurs puis les efface
 
 import { CORRIDORS, OPERATORS, RAILS, SNAPSHOT_AMOUNTS, ZONES, buildSnapshot, coutPrive, decalerJour, exporterSoi, fetchPublicRates, isKnownCorridor, paysDeZone, quantile, seasonality, shareOfIntent, tcr } from "./data-model.js";
+import { iaRoutes, iaStockage } from "./intra-releves.js";
 
 const DEFAULT_ALLOWED_ORIGINS = ["https://xaalya.com", "https://www.xaalya.com", "https://xaalya-app.pages.dev"];
 const MAX_BODY_BYTES = 2048;
@@ -830,6 +832,7 @@ export class StoreAggregates {
     if (request.method === "POST" && url.pathname === "/append") return this.appendReading(request);
     if (request.method === "GET" && url.pathname === "/readings") return this.readings(url);
     if (request.method === "GET" && url.pathname === "/journal-start") return this.journalStart();
+    if (url.pathname.startsWith("/intra/")) return iaStockage(this, request, url);
     return plainJson({ error: "Not found" }, 404);
   }
 
@@ -986,6 +989,10 @@ export default {
 
     if (request.method === "POST" && url.pathname === "/admin/migrate-legacy") {
       return handleMigrateLegacy(request, env);
+    }
+
+    if (url.pathname === "/intra/releves" || url.pathname === "/intra/tarifs" || url.pathname.startsWith("/admin/intra/")) {
+      return iaRoutes(request, env, url, { jsonResponse, doJson, isAuthorized, safeEqual });
     }
 
     if (url.pathname.startsWith("/admin/data/")) {

@@ -32,5 +32,15 @@
  "footer_transp": "Transparenz & Impressum",
  "footer_privacy": "Datenschutz",
  "footer_contact": "Kontakt",
- "navContact": "Kontakt"
+ "navContact": "Kontakt",
+ "navCorridors": "Korridore",
+ "navProducts": "Produkte",
+ "navAllCorridors": "Alle Korridore",
+ "navIntra": "Top 10 innerhalb Afrikas",
+ "navC1": "Frankreich → Senegal",
+ "navC2": "Frankreich → Elfenbeinküste",
+ "navC3": "Frankreich → Mali",
+ "navC4": "Frankreich → Kamerun",
+ "navC5": "Großbritannien → Nigeria",
+ "navC6": "USA → Kenia"
 }

@@ -32,5 +32,15 @@
  "footer_transp": "ግልጽነት እና ሕጋዊ ማስታወቂያ",
  "footer_privacy": "ግላዊነት",
  "footer_contact": "ያግኙን",
- "navContact": "ያግኙን"
+ "navContact": "ያግኙን",
+ "navCorridors": "የመላኪያ መስመሮች",
+ "navProducts": "ምርቶች",
+ "navAllCorridors": "ሁሉም የመላኪያ መስመሮች",
+ "navIntra": "በአፍሪካ ውስጥ ምርጥ 10",
+ "navC1": "ፈረንሳይ → ሴኔጋል",
+ "navC2": "ፈረንሳይ → ኮት ዲቯር",
+ "navC3": "ፈረንሳይ → ማሊ",
+ "navC4": "ፈረንሳይ → ካሜሩን",
+ "navC5": "ዩናይትድ ኪንግደም → ናይጄሪያ",
+ "navC6": "አሜሪካ → ኬንያ"
 }

@@ -5,9 +5,9 @@ const path = require("path");
 // précédé de son module data-model.js (l'import est remplacé par le code du module).
 function loadWorker() {
   const read = (f) => fs.readFileSync(path.join(__dirname, "workers", f), "utf8");
-  const model = read("data-model.js").replace(/^export /gm, "");
+  const model = (read("data-model.js") + "\n" + read("intra-releves.js")).replace(/^export /gm, "");
   const worker = read("store-telemetry.js")
-    .replace(/^import .* from "\.\/data-model\.js";$/m, "")
+    .replace(/^import .* from "\.\/[a-z-]+\.js";$/gm, "")
     .replace("export default", "module.exports =")
     .replace(/^export /gm, "");
   const module = { exports: {} };

@@ -71,12 +71,7 @@
     <div class="flex items-center gap-3">
       <a href="/am/" class="flex items-center gap-3">
         <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
-          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
-            <picture>
-              <source srcset="/assets/logo.webp" type="image/webp">
-              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
-            </picture>
-          </div>
+          <img src="/assets/logo.svg" alt="Xaalya Logo" width="64" height="64" class="w-9 h-9 shrink-0">
           <div class="flex flex-col">
             <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
             <span data-i18n="pageName" class="hidden sm:block text-2xs text-emerald-400 font-medium">ግልጽነት</span>
@@ -88,9 +83,23 @@
     <nav id="main-menu" aria-label="Menu principal" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6">
         <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
         <li><a href="/am/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">ማወዳደሪያ</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">የመላኪያ መስመሮች</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
+            <li><a href="/am/corridor-france-senegal.html" data-i18n="navC1">ፈረንሳይ → ሴኔጋል</a></li>
+            <li><a href="/am/corridor-france-cote-divoire.html" data-i18n="navC2">ፈረንሳይ → ኮት ዲቯር</a></li>
+            <li><a href="/am/corridor-france-mali.html" data-i18n="navC3">ፈረንሳይ → ማሊ</a></li>
+            <li><a href="/am/corridor-france-cameroun.html" data-i18n="navC4">ፈረንሳይ → ካሜሩን</a></li>
+            <li><a href="/am/corridor-royaume-uni-nigeria.html" data-i18n="navC5">ዩናይትድ ኪንግደም → ናይጄሪያ</a></li>
+            <li><a href="/am/corridor-etats-unis-kenya.html" data-i18n="navC6">አሜሪካ → ኬንያ</a></li>
+            <li><a href="/am/corridors.html" data-i18n="navAllCorridors">ሁሉም የመላኪያ መስመሮች</a></li>
+            <li><a href="/intra-afrique.html" data-i18n="navIntra">በአፍሪካ ውስጥ ምርጥ 10</a></li>
+          </ul></li>
         <li><a href="/am/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">የእኛ ሞዴል</a></li>
-        <li><a href="/am/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
-        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">ምርቶች</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-produits" class="nav-dd-liste">
+            <li><a href="/am/store.html">xaalyaStore</a></li>
+            <li><a href="/data-pro.html">xaalyaData</a></li>
+          </ul></li>
         <li><a href="/am/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">አጋሮች</a></li>
         <li><a href="/am/transparence.html#faq" data-i18n="navFaq" aria-current="page" class="block py-2 xl:py-0 text-emerald-400">ጥያቄዎች</a></li>
         <li><a href="/am/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">ያግኙን</a></li>
@@ -137,7 +146,7 @@
 </div>
 
   <!-- CONTENU PRINCIPAL -->
-  <main class="[&_p]:max-w-[80ch] [&_li]:max-w-[80ch] w-full mx-auto px-4 sm:px-8 lg:px-12 py-12">
+  <main class="[&_p]:max-w-[80ch] [&_li]:max-w-[80ch] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-12">
 
     <div id="translation-notice" role="note" class="mb-8 flex items-start gap-3 rounded-lg border border-amber-400/40 bg-amber-400/10 p-4 text-sm text-amber-200">
       <span aria-hidden="true">⚠️</span>
@@ -188,7 +197,7 @@
       </ol>
     </nav>
 
-    <div class="space-y-16">
+    <div class="clair bande space-y-16">
 
       <!-- SECTION 1 : À PROPOS -->
       <section id="a-propos" class="border-t border-navy-800 pt-10">
@@ -205,7 +214,7 @@
             <ul class="list-disc pl-6 space-y-2">
               <li data-i18n="a_propos_04"><strong>የተቀበለው የተጣራ መጠን እውነት፦</strong> ቋሚ ክፍያዎችን እና ከባንኮች መካከል ተመን ጋር ሲነጻጸር በምንዛሪ ተመን ላይ የሚወሰደውን ትርፍ ከቀነስን በኋላ የመጨረሻውን ውጤት እናሰላለን።</li>
               <li data-i18n="a_propos_05"><strong>ፍጹም የአልጎሪዝም ገለልተኝነት፦</strong> የአገልግሎት ሰጪዎች ደረጃ የሚወሰነው በተጠቃሚው የገንዘብ ጥቅም ብቻ ነው፦ ከከፍተኛው የሚደርስ መጠን እስከ ዝቅተኛው።</li>
-              <li data-i18n="a_propos_06"><strong>ለሁሉም ተደራሽነት፦</strong> በይነገጻችን ያለ ምዝገባ፣ በ16 ቋንቋዎች (በርካታ የአፍሪካ እና የአውሮፓ ቋንቋዎችን ጨምሮ) እና ሁሉም እንዲጠቀምበት በፍላጎት የሚሰጥ የድምፅ ንባብ ጋር እንዲሠራ ተዘጋጅቷል።</li>
+              <li data-i18n="a_propos_06"><strong>ለሁሉም ተደራሽነት፦</strong> በይነገጻችን ያለ ምዝገባ፣ በ17 ቋንቋዎች (በርካታ የአፍሪካ እና የአውሮፓ ቋንቋዎችን ጨምሮ) እና ሁሉም እንዲጠቀምበት በፍላጎት የሚሰጥ የድምፅ ንባብ ጋር እንዲሠራ ተዘጋጅቷል።</li>
             </ul>
           </div>
 
@@ -445,6 +454,7 @@
 <script src="/i18n.js" defer></script>
 <script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>
+<script src="/design.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

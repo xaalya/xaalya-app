@@ -32,5 +32,15 @@
  "footer_transp": "Kuva pachena neziviso yemutemo",
  "footer_privacy": "Zvakavanzika",
  "footer_contact": "Taura nesu",
- "navContact": "Taura nesu"
+ "navContact": "Taura nesu",
+ "navCorridors": "Nzira dzekutumira",
+ "navProducts": "Zvigadzirwa",
+ "navAllCorridors": "Nzira dzese dzekutumira",
+ "navIntra": "Nzira 10 dzemukati meAfrica",
+ "navC1": "France → Senegal",
+ "navC2": "France → Côte d'Ivoire",
+ "navC3": "France → Mali",
+ "navC4": "France → Cameroon",
+ "navC5": "Britain → Nigeria",
+ "navC6": "America → Kenya"
 }

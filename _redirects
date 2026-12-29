@@ -2,3 +2,5 @@
 /XaalyaData/benchmark /XaalyaData 301
 /XaalyaData/market-pulse /XaalyaDataPro/MarketPulse 301
 /XaalyaDataPro /data-pro 301
+/en/intra-africa /en/intra-afrique 301
+/en/intra-africa/* /en/intra-afrique/:splat 301

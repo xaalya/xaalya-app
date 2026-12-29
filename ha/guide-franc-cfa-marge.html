@@ -46,12 +46,7 @@
     <div class="flex items-center gap-3">
       <a href="/ha/" class="flex items-center gap-3">
         <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
-          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
-            <picture>
-              <source srcset="/assets/logo.webp" type="image/webp">
-              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
-            </picture>
-          </div>
+          <img src="/assets/logo.svg" alt="Xaalya Logo" width="64" height="64" class="w-9 h-9 shrink-0">
           <div class="flex flex-col">
             <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
             <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">Jagora: franc CFA</span>
@@ -63,9 +58,23 @@
     <nav id="main-menu" aria-label="Babban menu" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
         <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
         <li><a href="/ha/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Mai kwatantawa</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">Hanyoyin aikawa</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
+            <li><a href="/ha/corridor-france-senegal.html" data-i18n="navC1">Faransa → Senegal</a></li>
+            <li><a href="/ha/corridor-france-cote-divoire.html" data-i18n="navC2">Faransa → Kwaddibuwa</a></li>
+            <li><a href="/ha/corridor-france-mali.html" data-i18n="navC3">Faransa → Mali</a></li>
+            <li><a href="/ha/corridor-france-cameroun.html" data-i18n="navC4">Faransa → Kamaru</a></li>
+            <li><a href="/ha/corridor-royaume-uni-nigeria.html" data-i18n="navC5">Birtaniya → Najeriya</a></li>
+            <li><a href="/ha/corridor-etats-unis-kenya.html" data-i18n="navC6">Amurka → Kenya</a></li>
+            <li><a href="/ha/corridors.html" data-i18n="navAllCorridors">Duk hanyoyin aikawa</a></li>
+            <li><a href="/intra-afrique.html" data-i18n="navIntra">Manyan hanyoyi 10 a cikin Afirka</a></li>
+          </ul></li>
         <li><a href="/ha/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Tsarinmu</a></li>
-        <li><a href="/ha/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
-        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">Kayayyaki</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-produits" class="nav-dd-liste">
+            <li><a href="/ha/store.html">xaalyaStore</a></li>
+            <li><a href="/data-pro.html">xaalyaData</a></li>
+          </ul></li>
         <li><a href="/ha/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Abokan hulɗa</a></li>
         <li><a href="/ha/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Tambayoyi</a></li>
         <li><a href="/ha/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Tuntuɓe mu</a></li>
@@ -123,7 +132,7 @@
         </ol>
       </nav>
       <h1 data-i18n="g_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Franc CFA: yadda za ka gano ɓoyayyiyar riba a cikin farashi</h1>
-      <div class="space-y-5 text-navy-300 leading-relaxed">
+      <div class="clair bande space-y-5 text-navy-300 leading-relaxed">
       <p data-i18n="g_0" class="text-lg text-navy-200 leading-relaxed">Tsakanin euro da franc CFA, farashin tunani ba ya motsawa ko kaɗan. Ita kaɗai ce hanyar aikawa inda ake karanta ɓoyayyiyar ribar mai bayar da sabis kai tsaye a kan farashinsa. Ga yadda za ka gano ta a cikin daƙiƙoƙi.</p>
       <h2 data-i18n="g_1" class="text-2xl font-bold text-white pt-4">Daidaito tsayayye tun 1999</h2>
       <p data-i18n="g_2">Tun da aka fara euro a 1999, <strong>€&#160;1 = 655.957 franc CFA</strong>. Wannan farashi yana aiki ga franc CFA biyun: franc CFA na Yammacin Afirka (XOF), wanda BCEAO ke bayarwa ga Benin, Burkina Faso, Kwaddibuwa, Gini Bissau, Mali, Nijar, Senegal da Togo; da franc CFA na Tsakiyar Afirka (XAF), wanda BEAC ke bayarwa ga Kamaru, Jamhuriyar Afirka ta Tsakiya, Kongo, Gabon, Gini Ikwatoriya da Chadi.</p>
@@ -189,6 +198,7 @@
   <script src="/i18n.js"></script>
 <script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>
+<script src="/design.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

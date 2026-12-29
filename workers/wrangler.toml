@@ -6,6 +6,7 @@
 #   - simulations du comparateur : compteurs jour × corridor × tranche (équivalent euros) ;
 #   - journal MarketPulse : recherches (jour × corridor × montant de référence), clics sortants
 #     (+ code opérateur × mode de réception) et trois relevés par jour, jamais écrasés ;
+#   - prix des corridors intra-africains relevés à la main, avec leur capture (intra-releves.js) ;
 #   - dernier relevé du jour des 294 corridors : taux de référence publics + modèle du site.
 # Confidentialité : aucun relevé individuel, aucune adresse IP, aucune heure précise, aucun
 # montant exact.
@@ -18,6 +19,7 @@
 #   npx wrangler deploy
 # Secret (jamais dans ce fichier) :
 #   npx wrangler secret put STATS_TOKEN
+#   npx wrangler secret put RELEVEURS   (JSON {"prénom": "jeton d'au moins 20 caractères"}, facultatif)
 #   npx wrangler secret put COUT_PRIVE < cout-prive.json   (fichier local, ignoré par git)
 #
 # À compléter par le propriétaire du compte avant le premier déploiement :
