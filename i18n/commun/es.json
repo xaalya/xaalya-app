@@ -32,5 +32,15 @@
  "footer_transp": "Transparencia y aviso legal",
  "footer_privacy": "Privacidad",
  "footer_contact": "Contacto",
- "navContact": "Contacto"
+ "navContact": "Contacto",
+ "navCorridors": "Corredores",
+ "navProducts": "Productos",
+ "navAllCorridors": "Todos los corredores",
+ "navIntra": "Top 10 intraafricano",
+ "navC1": "Francia → Senegal",
+ "navC2": "Francia → Costa de Marfil",
+ "navC3": "Francia → Malí",
+ "navC4": "Francia → Camerún",
+ "navC5": "Reino Unido → Nigeria",
+ "navC6": "EE. UU. → Kenia"
 }

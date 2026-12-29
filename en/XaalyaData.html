@@ -66,7 +66,7 @@
           return FALLBACK_RATES;
         }
         try {
-          const res = await fetch("./rates.json", { cache: "no-store" });
+          const res = await fetch("/rates.json", { cache: "no-store" });
           if (res && res.ok) {
             const data = await res.json();
             if (data && typeof data.rates === "object") {
@@ -100,10 +100,34 @@
     #xd-multi-controls input {
       max-width: 100%;
     }
+    /* Sur ordinateur, le bloc JSON descend aussi bas que l'aperçu voisin et défile à l'intérieur. */
+    @media (min-width: 1024px) {
+      #xd-json {
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+      }
+      #xd-json-output {
+        flex: 1 1 0;
+        min-height: 460px;
+        max-height: none;
+      }
+    }
     @media (max-width: 640px) {
       #xd-model-methodology-box .grid {
         grid-template-columns: 1fr;
       }
+    }
+  </style>
+  <style>
+    /* Grille tarifaire sur téléphone : une carte par offre, comme sur MarketPulse. */
+    @media (max-width: 1023px) {
+      .mp-table, .mp-table tbody, .mp-table tr, .mp-table th, .mp-table td { display: block; }
+      .mp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .mp-table tbody tr { border: 1px solid rgb(148 163 184 / 0.25); border-radius: 0.75rem; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
+      .mp-table tbody th, .mp-table tbody td { padding: 0.375rem 0; overflow-wrap: anywhere; }
+      .mp-table tbody th { font-weight: 700; }
+      .mp-table tbody td::before { content: attr(data-label); display: block; font: 600 0.75rem/1.4 system-ui, sans-serif; opacity: 0.8; }
     }
   </style>
 </head><body dir="ltr"></body>
@@ -114,12 +138,7 @@
     <div class="flex items-center gap-3">
       <a href="/en/" class="flex items-center gap-3">
         <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
-          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
-            <picture>
-              <source srcset="/assets/logo.webp" type="image/webp">
-              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
-            </picture>
-          </div>
+          <img src="/assets/logo.svg" alt="Xaalya Logo" width="64" height="64" class="w-9 h-9 shrink-0">
           <div class="flex flex-col">
             <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
             <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">xaalyaData</span>
@@ -131,9 +150,23 @@
     <nav id="main-menu" aria-label="Main menu" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
         <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
         <li><a href="/en/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparator</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">Corridors</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
+            <li><a href="/en/corridor-france-senegal.html" data-i18n="navC1">France → Senegal</a></li>
+            <li><a href="/en/corridor-france-cote-divoire.html" data-i18n="navC2">France → Côte d'Ivoire</a></li>
+            <li><a href="/en/corridor-france-mali.html" data-i18n="navC3">France → Mali</a></li>
+            <li><a href="/en/corridor-france-cameroun.html" data-i18n="navC4">France → Cameroon</a></li>
+            <li><a href="/en/corridor-royaume-uni-nigeria.html" data-i18n="navC5">UK → Nigeria</a></li>
+            <li><a href="/en/corridor-etats-unis-kenya.html" data-i18n="navC6">US → Kenya</a></li>
+            <li><a href="/en/corridors.html" data-i18n="navAllCorridors">All corridors</a></li>
+            <li><a href="/en/intra-afrique.html" data-i18n="navIntra">Intra-Africa top 10</a></li>
+          </ul></li>
         <li><a href="/en/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Our Model</a></li>
-        <li><a href="/en/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
-        <li><a href="/data-pro.html" aria-current="true" class="block py-2 xl:py-0 text-emerald-400">xaalyaData</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">Products</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-produits" class="nav-dd-liste">
+            <li><a href="/en/store.html">xaalyaStore</a></li>
+            <li><a href="/data-pro.html" aria-current="true" class="text-emerald-400">xaalyaData</a></li>
+          </ul></li>
         <li><a href="/en/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partners</a></li>
         <li><a href="/en/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
         <li><a href="/en/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Contact</a></li>
@@ -410,7 +443,7 @@
       </section>
 
       <!-- Bloc JSON copiable -->
-      <section class="lg:col-span-6 bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-4">
+      <section id="xd-json" class="lg:col-span-6 bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-xs font-bold uppercase tracking-wider text-navy-200" data-i18n="t049"> Structured JSON output </h2>
@@ -461,6 +494,8 @@
     <!-- Présentation commerciale : français seulement, retirée des copies traduites (data-fr-seul) -->
     
 
+    
+
     <!-- Bloc Contact B2B -->
 
 <section id="b2b-chowlin-model" aria-labelledby="b2b-model-title" class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-8">
@@ -498,6 +533,7 @@
         <div class="lg:col-span-7 space-y-2">
           <div class="text-xs font-mono uppercase tracking-wider text-emerald-400" data-i18n="t074"> B2B access &amp; discussions </div>
           <h2 class="text-xl font-bold text-white" data-i18n="t075"> Need a corridor extract or recurring monitoring? </h2>
+          
           <p class="text-sm text-navy-400" data-i18n="t076"> Talk directly with the Xaalya team to specify your target corridors, the frequency you want (daily or periodic snapshots) and your use case (fintech, treasury, import-export, research). </p>
           <div class="text-xs text-navy-400 pt-1" data-i18n="t077"> Direct contact: <span class="font-mono text-navy-200">info@xaalya.com</span> · Zero-trace architecture (no intrusive tracking). </div>
         </div>
@@ -514,7 +550,7 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <a id="b2b-contact-btn" data-i18n="xd_btn_contact" href="mailto:info@xaalya.com?subject=Xaalya%20Benchmark%20Corridors%20%E2%80%94%20Sample%20Request" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition cursor-pointer"> Contact info@xaalya.com </a>
+            <a id="b2b-contact-btn" data-i18n="xd_btn_contact" href="mailto:info@xaalya.com?subject=Xaalya%20Benchmark%20Corridors%20:%20Sample%20Request" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition cursor-pointer"> Contact info@xaalya.com </a>
             <button id="b2b-copy-brief-btn" type="button" class="inline-flex items-center justify-center px-3 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-navy-200 border border-navy-800 transition cursor-pointer" data-i18n="t079"> Copy the brief </button>
           </div>
           <p id="b2b-feedback" class="text-xs text-emerald-400 min-h-[16px]"></p>
@@ -576,7 +612,7 @@
           return cachedRatesData;
         }
         try {
-          const res = await fetch("./rates.json", { cache: "no-store" });
+          const res = await fetch("/rates.json", { cache: "no-store" });
           if (res && res.ok) {
             const data = await res.json();
             if (data && typeof data.rates === "object") {
@@ -729,7 +765,7 @@
         const profileVal = document.getElementById("b2b-usecase")?.value || "Veille corridors & benchmarks FX";
         const corridorText = bench && bench.corridor ? bench.corridor : "Multi-corridors";
         const amountText = bench && bench.amount ? bench.amount : "1000";
-        const subject = encodeURIComponent(`Xaalya Benchmark Corridors — Sample Request (${corridorText})`);
+        const subject = encodeURIComponent(`Xaalya Benchmark Corridors: Sample Request (${corridorText})`);
         const body = encodeURIComponent(
           `Bonjour l'equipe Xaalya,\n\nJe souhaite echanger au sujet de xaalyaData.\nProfil : ${profileVal}\nCorridor : ${corridorText}\nMontant de reference : ${amountText}\nContact : info@xaalya.com\n`
         );
@@ -1185,6 +1221,7 @@
     })();
     </script><script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>
+<script src="/design.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

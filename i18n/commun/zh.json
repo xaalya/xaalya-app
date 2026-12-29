@@ -32,5 +32,15 @@
  "footer_transp": "透明度与法律声明",
  "footer_privacy": "隐私",
  "footer_contact": "联系我们",
- "navContact": "联系我们"
+ "navContact": "联系我们",
+ "navCorridors": "汇款通道",
+ "navProducts": "产品",
+ "navAllCorridors": "所有汇款通道",
+ "navIntra": "非洲内部十大通道",
+ "navC1": "法国 → 塞内加尔",
+ "navC2": "法国 → 科特迪瓦",
+ "navC3": "法国 → 马里",
+ "navC4": "法国 → 喀麦隆",
+ "navC5": "英国 → 尼日利亚",
+ "navC6": "美国 → 肯尼亚"
 }

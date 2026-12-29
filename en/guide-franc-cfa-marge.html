@@ -46,12 +46,7 @@
     <div class="flex items-center gap-3">
       <a href="/en/" class="flex items-center gap-3">
         <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
-          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
-            <picture>
-              <source srcset="/assets/logo.webp" type="image/webp">
-              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
-            </picture>
-          </div>
+          <img src="/assets/logo.svg" alt="Xaalya Logo" width="64" height="64" class="w-9 h-9 shrink-0">
           <div class="flex flex-col">
             <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
             <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">Guide: CFA franc</span>
@@ -63,9 +58,23 @@
     <nav id="main-menu" aria-label="Main menu" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
         <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
         <li><a href="/en/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparator</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">Corridors</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
+            <li><a href="/en/corridor-france-senegal.html" data-i18n="navC1">France → Senegal</a></li>
+            <li><a href="/en/corridor-france-cote-divoire.html" data-i18n="navC2">France → Côte d'Ivoire</a></li>
+            <li><a href="/en/corridor-france-mali.html" data-i18n="navC3">France → Mali</a></li>
+            <li><a href="/en/corridor-france-cameroun.html" data-i18n="navC4">France → Cameroon</a></li>
+            <li><a href="/en/corridor-royaume-uni-nigeria.html" data-i18n="navC5">UK → Nigeria</a></li>
+            <li><a href="/en/corridor-etats-unis-kenya.html" data-i18n="navC6">US → Kenya</a></li>
+            <li><a href="/en/corridors.html" data-i18n="navAllCorridors">All corridors</a></li>
+            <li><a href="/en/intra-afrique.html" data-i18n="navIntra">Intra-Africa top 10</a></li>
+          </ul></li>
         <li><a href="/en/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Our Model</a></li>
-        <li><a href="/en/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
-        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">Products</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-produits" class="nav-dd-liste">
+            <li><a href="/en/store.html">xaalyaStore</a></li>
+            <li><a href="/data-pro.html">xaalyaData</a></li>
+          </ul></li>
         <li><a href="/en/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partners</a></li>
         <li><a href="/en/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
         <li><a href="/en/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Contact</a></li>
@@ -123,7 +132,7 @@
         </ol>
       </nav>
       <h1 data-i18n="g_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">CFA franc: how to spot the hidden margin on the rate</h1>
-      <div class="space-y-5 text-navy-300 leading-relaxed">
+      <div class="clair bande space-y-5 text-navy-300 leading-relaxed">
       <p data-i18n="g_0" class="text-lg text-navy-200 leading-relaxed">Between the euro and the CFA franc, the reference rate never moves. It is the only corridor where a provider's hidden margin shows directly in its rate. Here is how to spot it in seconds.</p>
       <h2 data-i18n="g_1" class="text-2xl font-bold text-white pt-4">A fixed parity since 1999</h2>
       <p data-i18n="g_2">Since the switch to the euro in 1999, <strong>€1 = 655.957 CFA francs</strong>. This rate applies to both CFA francs: the West African CFA franc (XOF), issued by the BCEAO for Benin, Burkina Faso, Côte d'Ivoire, Guinea-Bissau, Mali, Niger, Senegal and Togo; and the Central African CFA franc (XAF), issued by the BEAC for Cameroon, the Central African Republic, Congo, Gabon, Equatorial Guinea and Chad.</p>
@@ -189,6 +198,7 @@
   <script src="/i18n.js"></script>
 <script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>
+<script src="/design.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

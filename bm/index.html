@@ -246,12 +246,7 @@ body.light-mode #btnToggleVoice {
     <div class="flex items-center gap-3 cursor-pointer">
       <a href="https://xaalya.com/" class="flex items-center gap-3">
         <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
-          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
-            <picture>
-              <source srcset="/assets/logo.webp" type="image/webp">
-              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" width="300" height="300" class="w-full h-full object-cover">
-            </picture>
-          </div>
+          <img src="/assets/logo.svg" alt="Xaalya Logo" width="64" height="64" class="w-9 h-9 shrink-0">
           <div class="flex flex-col">
             <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
             <span data-i18n="logoSlogan" class="hidden sm:block text-2xs text-emerald-400 font-medium">Suma &amp; ka ci Mali la</span>
@@ -262,9 +257,23 @@ body.light-mode #btnToggleVoice {
 
     <nav id="main-menu" aria-label="Main menu" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6">
       <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">Wari ci siraw</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
+            <li><a href="/bm/corridor-france-senegal.html" data-i18n="navC1">Faransi → Senegali</a></li>
+            <li><a href="/bm/corridor-france-cote-divoire.html" data-i18n="navC2">Faransi → Kodiwari</a></li>
+            <li><a href="/bm/corridor-france-mali.html" data-i18n="navC3">Faransi → Mali</a></li>
+            <li><a href="/bm/corridor-france-cameroun.html" data-i18n="navC4">Faransi → Kameruni</a></li>
+            <li><a href="/bm/corridor-royaume-uni-nigeria.html" data-i18n="navC5">Angilitɛri → Nizeriya</a></li>
+            <li><a href="/bm/corridor-etats-unis-kenya.html" data-i18n="navC6">Ameriki → Keniya</a></li>
+            <li><a href="/bm/corridors.html" data-i18n="navAllCorridors">Wari ci siraw bɛɛ</a></li>
+            <li><a href="/intra-afrique.html" data-i18n="navIntra">Sira 10 fɔlɔw Afiriki kɔnɔ</a></li>
+          </ul></li>
         <li><a href="/bm/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Anw ka cogo</a></li>
-        <li><a href="/bm/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
-        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
+        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">Fɛnw</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
+          <ul id="dd-produits" class="nav-dd-liste">
+            <li><a href="/bm/store.html">xaalyaStore</a></li>
+            <li><a href="/data-pro.html">xaalyaData</a></li>
+          </ul></li>
         <li><a href="/bm/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partenaires</a></li>
         <li><a href="/bm/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Ɲininkaliw</a></li>
         <li><a href="/bm/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Kuma an fɛ</a></li>
@@ -317,15 +326,22 @@ body.light-mode #btnToggleVoice {
 </div>
 
 <!-- Main Container -->
-<main class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 space-y-10 flex-grow">
-  <section class="text-center space-y-3">
-    <p data-i18n="badgeTitle" class="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-emerald-400">JATELILAN GANSAN NI HƐRƐMA</p>
+<main class="w-full mx-auto px-4 sm:px-8 lg:px-12 flex-grow">
+  <section class="hero-plein">
+  <div class="hero-scene">
+    <p data-i18n="badgeTitle" class="text-sm font-bold uppercase tracking-wide text-emerald-400">JATELILAN GANSAN NI HƐRƐMA</p>
     <h1 id="dynamic-hero-title" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">I bɛ 300€ ci Afrika. Joli bɛ se?</h1>
-    <p data-i18n="heroSub" class="text-emerald-400 font-semibold max-w-2xl mx-auto text-sm sm:text-base">Sira 294 bɛ ladon tuma bɛɛ. Jatelilan gansan ni tilennen.</p>
-  </section>
-
-  <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl shadow-xl space-y-6">
-    <div class="comparator-form grid grid-cols-1 md:grid-cols-3 gap-4">
+    <p data-i18n="heroSub" class="text-emerald-400 font-semibold">Sira 294 bɛ ladon tuma bɛɛ. Jatelilan gansan ni tilennen.</p>
+    <svg id="carte-afrique" class="carte-hero" viewBox="0 26 680 662" width="680" height="662" aria-hidden="true" focusable="false" direction="ltr">
+      <path d="M101 165L173 147L229 136L239 136L236 157L263 164L280 166L306 175L322 170L320 159L344 154L362 160L397 160L412 153L424 154L427 163L444 186L460 203L476 223L482 239L504 260L538 278L541 285L552 292L606 274L606 293L589 331L571 351L546 377L534 392L526 418L536 438L547 451L554 482L527 506L511 524L520 540L522 554L503 570L503 588L493 609L472 627L454 638L424 644L408 650L394 648L389 630L371 609L356 595L346 568L322 536L316 526L326 491L316 468L306 449L293 436L271 415L274 400L272 383L262 376L242 381L225 368L197 375L174 387L157 386L129 396L113 387L93 382L76 370L58 357L41 347L33 332L40 318L36 298L28 286L33 264L43 245L53 230L75 215L74 201L90 183ZM621 450L635 475L627 498L621 546L605 553L588 537L591 514L586 487L606 474Z" transform="translate(14 84)" fill="#060e1d" opacity="0.55" />
+      <path d="M239 136L236 157V191L239 170ZM606 293L589 331V365L606 327ZM589 331L571 351V385L589 365ZM571 351L546 377V411L571 385ZM546 377L534 392V426L546 411ZM534 392L526 418V452L534 426ZM554 482L527 506V540L554 516ZM527 506L511 524V558L527 540ZM522 554L503 570V604L522 588ZM503 588L493 609V643L503 622ZM493 609L472 627V661L493 643ZM472 627L454 638V672L472 661ZM454 638L424 644V678L454 672ZM424 644L408 650V684L424 678ZM262 376L242 381V415L262 410ZM225 368L197 375V409L225 402ZM197 375L174 387V421L197 409ZM157 386L129 396V430L157 420ZM635 475L627 498V532L635 509ZM627 498L621 546V580L627 532ZM621 546L605 553V587L621 580Z" fill="#2d4772" /><path d="M322 170L320 159V193L322 204ZM408 650L394 648V682L408 684ZM394 648L389 630V664L394 682ZM389 630L371 609V643L389 664ZM371 609L356 595V629L371 643ZM356 595L346 568V602L356 629ZM346 568L322 536V570L346 602ZM322 536L316 526V560L322 570ZM326 491L316 468V502L326 525ZM316 468L306 449V483L316 502ZM306 449L293 436V470L306 483ZM293 436L271 415V449L293 470ZM274 400L272 383V417L274 434ZM272 383L262 376V410L272 417ZM242 381L225 368V402L242 415ZM174 387L157 386V420L174 421ZM129 396L113 387V421L129 430ZM113 387L93 382V416L113 421ZM93 382L76 370V404L93 416ZM76 370L58 357V391L76 404ZM58 357L41 347V381L58 391ZM41 347L33 332V366L41 381ZM40 318L36 298V332L40 352ZM36 298L28 286V320L36 332ZM75 215L74 201V235L75 249ZM605 553L588 537V571L605 587ZM591 514L586 487V521L591 548Z" fill="#172848" />
+      <path d="M101 165L173 147L229 136L239 136L236 157L263 164L280 166L306 175L322 170L320 159L344 154L362 160L397 160L412 153L424 154L427 163L444 186L460 203L476 223L482 239L504 260L538 278L541 285L552 292L606 274L606 293L589 331L571 351L546 377L534 392L526 418L536 438L547 451L554 482L527 506L511 524L520 540L522 554L503 570L503 588L493 609L472 627L454 638L424 644L408 650L394 648L389 630L371 609L356 595L346 568L322 536L316 526L326 491L316 468L306 449L293 436L271 415L274 400L272 383L262 376L242 381L225 368L197 375L174 387L157 386L129 396L113 387L93 382L76 370L58 357L41 347L33 332L40 318L36 298L28 286L33 264L43 245L53 230L75 215L74 201L90 183ZM621 450L635 475L627 498L621 546L605 553L588 537L591 514L586 487L606 474Z" fill="#48689f" stroke="#c7d3e8" stroke-width="2.5" stroke-linejoin="round" />
+      <defs><g id="epingle"><ellipse rx="8" ry="4" fill="#0c1a33" opacity="0.7" /><path fill-rule="evenodd" d="M0 0C-3 -8 -12 -13 -12 -22A12 12 0 0 1 12 -22C12 -13 3 -8 0 0ZM0 -27A5 5 0 0 0 0 -17A5 5 0 0 0 0 -27Z" fill="#34d399" stroke="#0c1a33" stroke-width="2" stroke-linejoin="round" paint-order="stroke" /></g></defs>
+      <g id="carte-trajets" /><use href="#epingle" x="92" y="185" /><use href="#epingle" x="35" y="332" /><use href="#epingle" x="114" y="337" /><use href="#epingle" x="216" y="366" /><use href="#epingle" x="273" y="377" /><use href="#epingle" x="156" y="383" /><use href="#epingle" x="504" y="386" /><use href="#epingle" x="330" y="434" /><text class="ville" x="50" y="337" text-anchor="start" fill="#f2f5fa" stroke="#233859" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Dakar</text><text class="ville" x="150" y="407" text-anchor="middle" fill="#f2f5fa" stroke="#233859" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Abidjan</text><text class="ville" x="114" y="297" text-anchor="middle" fill="#f2f5fa" stroke="#233859" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Bamako</text><text class="ville" x="288" y="382" text-anchor="start" fill="#f2f5fa" stroke="#233859" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Douala</text><text class="ville" x="222" y="392" text-anchor="middle" fill="#f2f5fa" stroke="#233859" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Lagos</text><text class="ville" x="504" y="410" text-anchor="middle" fill="#f2f5fa" stroke="#233859" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Nairobi</text><text class="ville" x="100" y="209" text-anchor="middle" fill="#f2f5fa" stroke="#233859" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Casablanca</text><text class="ville" x="330" y="458" text-anchor="middle" fill="#f2f5fa" stroke="#233859" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Kinshasa</text><g id="carte-reperes" />
+    </svg>
+  </div>
+    <div id="comparer" class="carte-calcul clair lueur space-y-3">
+    <div class="comparator-form grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3">
       <div class="field">
         <label for="sourceCurrency" data-i18n="labelSource" class="block text-xs font-semibold text-navy-400 uppercase tracking-wider mb-2">Wari bɛ bɔ min:</label>
         <select id="sourceCurrency" class="w-full bg-navy-950 border border-navy-800 rounded-xl px-4 py-3 text-white font-semibold focus:outline-none focus:border-brand-500 transition">
@@ -427,9 +443,12 @@ body.light-mode #btnToggleVoice {
           </optgroup>
         </select>
       </div>
-      <div class="field">
-        <label for="sendAmount" data-i18n="labelAmount" class="block text-xs font-semibold text-navy-400 uppercase tracking-wider mb-2">Hakɛ:</label>
+      <div class="field sm:col-span-2 grid sm:grid-cols-2 gap-x-4 items-end">
+        <div>
+        <label id="sendAmountLabel" for="sendAmount" data-i18n="labelAmount" class="block text-xs font-semibold text-navy-400 uppercase tracking-wider mb-2">Hakɛ:</label>
         <input type="number" id="sendAmount" value="300" min="1" step="10" class="w-full bg-navy-950 border border-navy-800 rounded-xl px-4 py-3 text-white font-bold focus:outline-none focus:border-brand-500 transition">
+        </div>
+        <input type="range" id="sendAmountRange" min="10" max="2000" step="10" value="300" aria-labelledby="sendAmountLabel">
       </div>
     </div>
     <div class="flex items-center justify-between pt-2 border-t border-navy-800/60 text-xs text-navy-400">
@@ -439,15 +458,17 @@ body.light-mode #btnToggleVoice {
       </div>
       <span id="lastUpdatedInfo"></span>
     </div>
+    <div id="xaalya-result-detached-host"></div>
+  </div>
   </section>
-  <section id="resultsContainer" class="space-y-4">
+  <section id="resultsContainer" class="clair bande space-y-4">
     <h3 class="text-xl font-bold text-white flex items-center justify-between">
       <span data-i18n="resultsTitle">Ɲɔgɔn-ma-suma</span>
       <span data-i18n="resultsRank" class="text-xs font-normal text-navy-400">Labɛnna ka kɛɲɛ ni wari tilennen ye</span>
     </h3>
 
 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-  <button id="btnListenResult" type="button" onclick="listenResultNow()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 transition cursor-pointer">
+  <button id="btnListenResult" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 transition cursor-pointer">
     <span>🔊</span>
     <span id="listenResultLabel" data-i18n="listenResult">Écouter le résultat</span>
   </button>
@@ -506,119 +527,126 @@ body.light-mode #btnToggleVoice {
 </div>
   </section>
   
-  <section class="space-y-4 pt-4">
+  <section class="bande grid lg:grid-cols-2 gap-x-12 gap-y-8 items-center" aria-labelledby="zero-frais">
+    <div class="space-y-4 revele">
+      <h2 id="zero-frais" data-i18n="zeroTitle" class="titre-bande text-white">An tɛ wari falen tɔnɔ dogo «sara 0» kɔfɛ.</h2>
+      <p data-i18n="zeroText" class="text-navy-200 max-w-prose">An ka cogoya bɛ wari falen tɔnɔ don musaka bɛɛ la, an b'a ɲɛfɔ.</p>
+    </div>
+    <div id="cout-echelle" class="revele"></div>
+  </section>
+  <section class="clair clair-2 bande space-y-6">
     <div class="flex items-center justify-between">
-      <h3 data-i18n="topCorridorsTitle" class="text-lg font-bold text-white flex items-center gap-2"><span class="text-brand-400">Sira minnu ka bon:</span> wari ci Afiriki</h3>
+      <h2 data-i18n="topCorridorsTitle" class="titre-bande text-white"><span class="text-brand-400">Sira minnu ka bon:</span> wari ci Afiriki</h2>
       <span data-i18n="topCorridorsSub" class="text-xs text-navy-400 hidden sm:inline">Wari falen hakɛ minnu ɲinina kosɛbɛ, u ye yan</span>
     </div>
 
-    <div id="top-corridors" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-      <a href="/bm/corridor-france-senegal.html" data-corridor="EUR-XOF" data-depart="FR" data-arrivee="SN" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+    <div id="top-corridors" class="revele grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <a href="/bm/corridor-france-senegal.html" data-corridor="EUR-XOF" data-depart="FR" data-arrivee="SN" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="FR">Faransi</span> / <span data-pays="SN">Senegali</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#002395" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#ED2939" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#00853F" /><rect x="8" width="8" height="16" fill="#FDEF42" /><rect x="16" width="8" height="16" fill="#E31B23" /><polygon points="12.0,5.2 12.7,7.1 14.7,7.1 13.1,8.3 13.6,10.3 12.0,9.1 10.4,10.3 10.9,8.3 9.3,7.1 11.3,7.1" fill="#00853F" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">EUR ➔ XOF</span>
       </a>
-      <a href="/bm/corridor-france-cote-divoire.html" data-corridor="EUR-XOF" data-depart="FR" data-arrivee="CI" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/corridor-france-cote-divoire.html" data-corridor="EUR-XOF" data-depart="FR" data-arrivee="CI" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="FR">Faransi</span> / <span data-pays="CI">Kodiwari</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#002395" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#ED2939" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#F77F00" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#009E60" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">EUR ➔ XOF</span>
       </a>
-      <a href="/bm/corridor-france-mali.html" data-corridor="EUR-XOF" data-depart="FR" data-arrivee="ML" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/corridor-france-mali.html" data-corridor="EUR-XOF" data-depart="FR" data-arrivee="ML" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="FR">Faransi</span> / <span data-pays="ML">Mali</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#002395" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#ED2939" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#14B53A" /><rect x="8" width="8" height="16" fill="#FCD116" /><rect x="16" width="8" height="16" fill="#CE1126" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">EUR ➔ XOF</span>
       </a>
-      <a href="/bm/corridor-france-cameroun.html" data-corridor="EUR-XAF" data-depart="FR" data-arrivee="CM" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/corridor-france-cameroun.html" data-corridor="EUR-XAF" data-depart="FR" data-arrivee="CM" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="FR">Faransi</span> / <span data-pays="CM">Kameruni</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#002395" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#ED2939" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#007A5E" /><rect x="8" width="8" height="16" fill="#CE1126" /><rect x="16" width="8" height="16" fill="#FCD116" /><polygon points="12.0,5.2 12.7,7.1 14.7,7.1 13.1,8.3 13.6,10.3 12.0,9.1 10.4,10.3 10.9,8.3 9.3,7.1 11.3,7.1" fill="#FCD116" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">EUR ➔ XAF</span>
       </a>
-      <a href="/bm/corridor-france-benin.html" data-corridor="EUR-XOF" data-depart="FR" data-arrivee="BJ" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/corridor-france-benin.html" data-corridor="EUR-XOF" data-depart="FR" data-arrivee="BJ" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="FR">Faransi</span> / <span data-pays="BJ">Benɛn</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#002395" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#ED2939" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#FCD116" /><rect y="8" width="24" height="8" fill="#E8112D" /><rect width="9.6" height="16" fill="#008751" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">EUR ➔ XOF</span>
       </a>
-      <a href="/bm/corridor-france-togo.html" data-corridor="EUR-XOF" data-depart="FR" data-arrivee="TG" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/corridor-france-togo.html" data-corridor="EUR-XOF" data-depart="FR" data-arrivee="TG" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="FR">Faransi</span> / <span data-pays="TG">Togo</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#002395" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#ED2939" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="3.2" fill="#006A4E" /><rect y="3.2" width="24" height="3.2" fill="#FFCE00" /><rect y="6.4" width="24" height="3.2" fill="#006A4E" /><rect y="9.6" width="24" height="3.2" fill="#FFCE00" /><rect y="12.8" width="24" height="3.2" fill="#006A4E" /><rect width="9.6" height="9.6" fill="#D21034" /><polygon points="4.8,1.8 5.5,3.8 7.7,3.9 5.9,5.2 6.6,7.2 4.8,6.0 3.0,7.2 3.7,5.2 1.9,3.9 4.1,3.8" fill="#FFFFFF" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">EUR ➔ XOF</span>
       </a>
-      <a href="/bm/?from=EUR&to=NGN&depart=FR&arrivee=NG" data-corridor="EUR-NGN" data-depart="FR" data-arrivee="NG" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/?from=EUR&to=NGN&depart=FR&arrivee=NG" data-corridor="EUR-NGN" data-depart="FR" data-arrivee="NG" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="FR">Faransi</span> / <span data-pays="NG">Nizeriya</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#002395" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#ED2939" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#008751" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#008751" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">EUR ➔ NGN</span>
       </a>
-      <a href="/bm/corridor-royaume-uni-nigeria.html" data-corridor="GBP-NGN" data-depart="GB" data-arrivee="NG" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/corridor-royaume-uni-nigeria.html" data-corridor="GBP-NGN" data-depart="GB" data-arrivee="NG" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="GB">Angilitɛri</span> / <span data-pays="NG">Nizeriya</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169" /><path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" stroke-width="3" /><path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.5" /><path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" stroke-width="5" /><path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#008751" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#008751" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">GBP ➔ NGN</span>
       </a>
-      <a href="/bm/?from=EUR&to=MAD&depart=FR&arrivee=MA" data-corridor="EUR-MAD" data-depart="FR" data-arrivee="MA" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/?from=EUR&to=MAD&depart=FR&arrivee=MA" data-corridor="EUR-MAD" data-depart="FR" data-arrivee="MA" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="FR">Faransi</span> / <span data-pays="MA">Marɔku</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#002395" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#ED2939" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#C1272D" /><polygon points="12,4.5 13.8,10.2 9,6.7 15,6.7 10.2,10.2" fill="none" stroke="#006233" stroke-width="1.1" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">EUR ➔ MAD</span>
       </a>
-      <a href="/bm/?from=EUR&to=TND&depart=FR&arrivee=TN" data-corridor="EUR-TND" data-depart="FR" data-arrivee="TN" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/?from=EUR&to=TND&depart=FR&arrivee=TN" data-corridor="EUR-TND" data-depart="FR" data-arrivee="TN" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="FR">Faransi</span> / <span data-pays="TN">Tunizi</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#002395" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#ED2939" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#E70013" /><circle cx="12" cy="8" r="4.3" fill="#FFFFFF" /><circle cx="12.5" cy="8" r="3.1" fill="#E70013" /><circle cx="13.2" cy="8" r="2.4" fill="#FFFFFF" /><polygon points="13.8,6.5 14.2,7.6 15.3,7.6 14.4,8.2 14.7,9.3 13.8,8.7 12.9,9.3 13.2,8.2 12.3,7.6 13.4,7.6" fill="#E70013" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">EUR ➔ TND</span>
       </a>
-      <a href="/bm/?from=EUR&to=KES&depart=FR&arrivee=KE" data-corridor="EUR-KES" data-depart="FR" data-arrivee="KE" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/?from=EUR&to=KES&depart=FR&arrivee=KE" data-corridor="EUR-KES" data-depart="FR" data-arrivee="KE" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="FR">Faransi</span> / <span data-pays="KE">Keniya</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#002395" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#ED2939" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="4.8" fill="#000000" /><rect y="4.8" width="24" height="1.2" fill="#FFFFFF" /><rect y="6" width="24" height="4" fill="#BB0000" /><rect y="10" width="24" height="1.2" fill="#FFFFFF" /><rect y="11.2" width="24" height="4.8" fill="#006600" /><ellipse cx="12" cy="8" rx="2.1" ry="3.6" fill="#BB0000" stroke="#FFFFFF" stroke-width="0.7" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">EUR ➔ KES</span>
       </a>
-      <a href="/bm/?from=USD&to=NGN&depart=US&arrivee=NG" data-corridor="USD-NGN" data-depart="US" data-arrivee="NG" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/?from=USD&to=NGN&depart=US&arrivee=NG" data-corridor="USD-NGN" data-depart="US" data-arrivee="NG" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="US">Ameriki</span> / <span data-pays="NG">Nizeriya</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#B22234" /><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3" /><rect width="10.5" height="8.6" fill="#3C3B6E" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#008751" /><rect x="8" width="8" height="16" fill="#FFFFFF" /><rect x="16" width="8" height="16" fill="#008751" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">USD ➔ NGN</span>
       </a>
-      <a href="/bm/?from=USD&to=GHS&depart=US&arrivee=GH" data-corridor="USD-GHS" data-depart="US" data-arrivee="GH" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/?from=USD&to=GHS&depart=US&arrivee=GH" data-corridor="USD-GHS" data-depart="US" data-arrivee="GH" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="US">Ameriki</span> / <span data-pays="GH">Gana</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#B22234" /><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3" /><rect width="10.5" height="8.6" fill="#3C3B6E" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.34" fill="#CE1126" /><rect y="5.34" width="24" height="5.33" fill="#FCD116" /><rect y="10.67" width="24" height="5.33" fill="#006B3F" /><polygon points="12,5.5 12.7,7.5 14.8,7.5 13.1,8.8 13.7,10.8 12,9.5 10.3,10.8 10.9,8.8 9.2,7.5 11.3,7.5" fill="#000000" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">USD ➔ GHS</span>
       </a>
-      <a href="/bm/corridor-etats-unis-kenya.html" data-corridor="USD-KES" data-depart="US" data-arrivee="KE" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/corridor-etats-unis-kenya.html" data-corridor="USD-KES" data-depart="US" data-arrivee="KE" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="US">Ameriki</span> / <span data-pays="KE">Keniya</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#B22234" /><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3" /><rect width="10.5" height="8.6" fill="#3C3B6E" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="4.8" fill="#000000" /><rect y="4.8" width="24" height="1.2" fill="#FFFFFF" /><rect y="6" width="24" height="4" fill="#BB0000" /><rect y="10" width="24" height="1.2" fill="#FFFFFF" /><rect y="11.2" width="24" height="4.8" fill="#006600" /><ellipse cx="12" cy="8" rx="2.1" ry="3.6" fill="#BB0000" stroke="#FFFFFF" stroke-width="0.7" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">USD ➔ KES</span>
       </a>
-      <a href="/bm/?from=USD&to=XOF&depart=US&arrivee=SN" data-corridor="USD-XOF" data-depart="US" data-arrivee="SN" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/?from=USD&to=XOF&depart=US&arrivee=SN" data-corridor="USD-XOF" data-depart="US" data-arrivee="SN" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="US">Ameriki</span> / <span data-pays="SN">Senegali</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#B22234" /><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3" /><rect width="10.5" height="8.6" fill="#3C3B6E" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#00853F" /><rect x="8" width="8" height="16" fill="#FDEF42" /><rect x="16" width="8" height="16" fill="#E31B23" /><polygon points="12.0,5.2 12.7,7.1 14.7,7.1 13.1,8.3 13.6,10.3 12.0,9.1 10.4,10.3 10.9,8.3 9.3,7.1 11.3,7.1" fill="#00853F" /></svg></span>
         </span>
         <span class="block text-xs text-navy-400 leading-tight">USD ➔ XOF</span>
       </a>
-      <a href="/bm/?from=CAD&to=XOF&depart=CA&arrivee=SN" data-corridor="CAD-XOF" data-depart="CA" data-arrivee="SN" class="block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+      <a href="/bm/?from=CAD&to=XOF&depart=CA&arrivee=SN" data-corridor="CAD-XOF" data-depart="CA" data-arrivee="SN" class="tuile block bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl text-left transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
         <span class="flex items-center justify-between mb-1">
           <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition"><span data-pays="CA">Kanada</span> / <span data-pays="SN">Senegali</span></span>
           <span class="inline-flex items-center gap-1 text-xs"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect width="6" height="16" fill="#FF0000" /><rect x="6" width="12" height="16" fill="#FFFFFF" /><rect x="18" width="6" height="16" fill="#FF0000" /><circle cx="12" cy="8" r="2.6" fill="#FF0000" /></svg> <span class="text-navy-500" aria-hidden="true">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-hidden="true"><rect x="0" width="8" height="16" fill="#00853F" /><rect x="8" width="8" height="16" fill="#FDEF42" /><rect x="16" width="8" height="16" fill="#E31B23" /><polygon points="12.0,5.2 12.7,7.1 14.7,7.1 13.1,8.3 13.6,10.3 12.0,9.1 10.4,10.3 10.9,8.3 9.3,7.1 11.3,7.1" fill="#00853F" /></svg></span>
@@ -654,6 +682,7 @@ let currentLang = 'en';
 // Dictionnaire propre à index.html
 const TRANSLATIONS = {
   fr: {
+    navCorridors: "Corridors", navProducts: "Produits", navAllCorridors: "Tous les corridors", navIntra: "Top 10 intra-Afrique", navC1: "France → Sénégal", navC2: "France → Côte d'Ivoire", navC3: "France → Mali", navC4: "France → Cameroun", navC5: "Royaume-Uni → Nigeria", navC6: "États-Unis → Kenya", zeroTitle: "Nous ne cachons pas les marges de change derrière des « 0 frais ».", zeroText: "Notre méthode intègre la marge de change dans le coût total, et nous l'expliquons.",
     corridorGuideFrSn: "Comparer les transferts d'argent de la France vers le Sénégal",
     badgeTitle: "COMPARATEUR GRATUIT & INDÉPENDANT", logoSlogan: "Comparez & Transférez en toute simplicité",
     navAbout: "À Propos", navModel: "Notre Modèle", navFaq: "FAQ", navSecurity: "Sécurité",
@@ -670,6 +699,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Actualisé le :"
     },
   en: {
+    navCorridors: "Corridors", navProducts: "Products", navAllCorridors: "All corridors", navIntra: "Intra-Africa top 10", navC1: "France → Senegal", navC2: "France → Côte d'Ivoire", navC3: "France → Mali", navC4: "France → Cameroon", navC5: "UK → Nigeria", navC6: "US → Kenya", zeroTitle: "We do not hide exchange rate margins behind '0 fees'.", zeroText: "Our method includes the exchange rate margin in the total cost, and we explain it.",
     corridorGuideFrSn: "Compare money transfers from France to Senegal",
     badgeTitle: "FREE & INDEPENDENT COMPARATOR", logoSlogan: "Compare & Transfer with ease",
     navAbout: "About", navModel: "Our Model", navFaq: "FAQ", navSecurity: "Security",
@@ -686,6 +716,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Updated on:"
     },
   zu: {
+    navCorridors: "Izindlela zokuthumela", navProducts: "Imikhiqizo", navAllCorridors: "Zonke izindlela", navIntra: "Izindlela eziyi-10 phakathi kwe-Afrika", navC1: "iFrance → iSenegal", navC2: "iFrance → iCôte d'Ivoire", navC3: "iFrance → iMali", navC4: "iFrance → iCameroon", navC5: "i-UK → iNigeria", navC6: "i-USA → iKenya", zeroTitle: "Asifihli inzuzo yokushintshisana ngemuva kwe-\"0 izimali\".", zeroText: "Indlela yethu ifaka inzuzo yokushintshisana ezindlekweni eziphelele, futhi siyayichaza.",
     corridorGuideFrSn: "Qhathanisa ukuthunyelwa kwemali kusuka eFrance kuya eSenegal", badgeTitle: "INKAMPANI YAMAHHALA NEYEZIRO", logoSlogan: "Qhathanisa & Thumela kalula", navAbout: "Mayelana", navModel: "Imodeli Yethu", navFaq: "Imibuzo", navSecurity: "Ukuphepha", heroTitleTpl: "Uthumela i-{amount}{symbol} e-Afrika. Kukangakhi okufika?", heroSub: "Imihubhe engu-294 ivuselelwa ngesikhathi sangempela.", labelSource: "Imali ethunyelwayo:", labelTarget: "Imali eyemukelwayo:", labelAmount: "Inani:", statusConnected: "Kuguqulwe", resultsTitle: "Ukuqhathaniswa", resultsRank: "Kuhlelwe ngezinga", thRank: "Isikhundla", thOperator: "Inkampani", thRate: "Izinga", thFee: "Imali", thReceived: "Inani", thDelivery: "Isikhathi", thAction: "Isenzo", btnSend: "Thumela ➔", freeFee: "Mahhala", instantDelay: "Ngokushesha", bestRateBadge: "Eshibhe", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ VALA", audioSuffix: "eshibhe kakhulu",
       navTransparency: "Ukungafihli Nezaziso Zomthetho", navPrivacy: "Ubumfihlo", navPartners: "Ozakwethu", topCorridorsTitle: "<span class=\"text-brand-400\">Imizila edumile:</span> ukuthumela imali e-Afrika", topCorridorsSub: "Finyelela ngqo kumanani afunwa kakhulu", navContact: "Xhumana nathi",
       howWeCalculateLink: "[Sikubala kanjani lesi silinganiso?]",
@@ -693,6 +724,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Kubuyekezwe ngomhla:"
     },
   ln: {
+    navCorridors: "Banzela ya kotinda", navProducts: "Biloko", navAllCorridors: "Banzela nyonso", navIntra: "Banzela 10 ya kati ya Afrika", navC1: "Falansɛ → Senegale", navC2: "Falansɛ → Côte d'Ivoire", navC3: "Falansɛ → Mali", navC4: "Falansɛ → Kamerun", navC5: "Angɛlɛtɛ́lɛ → Nizerya", navC6: "Amerika → Kenya", zeroTitle: "Tobombaka litomba ya mbongo te nsima ya «mbongo ya mosala 0».", zeroText: "Ndenge na biso ya mosala etiaka litomba ya mbongo na ntalo mobimba, mpe tolimbolaka yango.",
     corridorGuideFrSn: "Kokokanisa kotinda mbongo banda Falansa kino Senegale", badgeTitle: "MOPESIPASO YA SOLO", logoSlogan: "Kokokanisa & Kotinda", navAbout: "Makambo", navModel: "Model na Biso", navFaq: "Mituna", navSecurity: "Bokengi", heroTitleTpl: "Ozali kotinda {amount}{symbol} na Afrika. Ndenge nini?", heroSub: "Nzelá 294.", labelSource: "Mbongo:", labelTarget: "Mbongo ya koyamba:", labelAmount: "Motuya:", statusConnected: "Ekitisami", resultsTitle: "Kokokanisa", resultsRank: "Ebongisami", thRank: "Esika", thOperator: "Kompani", thRate: "Motuya", thFee: "Fɔti", thReceived: "Motuya", thDelivery: "Ntango", thAction: "Kosala", btnSend: "Tinda ➔", freeFee: "Efuti te", instantDelay: "Na mbala moko", bestRateBadge: "Ere moke", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ KANGISA", audioSuffix: "ya ntalo moke",
       navTransparency: "Polele & Maloba ya Mibeko", navPrivacy: "Sekele", navContact: "Kosolola na biso", topCorridorsTitle: "<span class=\"text-brand-400\">Banzela oyo eyebani mingi:</span> kotinda mbongo na Afrika", topCorridorsSub: "Kɔta mbala moko na ba taux oyo bato balukaka mingi", navPartners: "Partenaires",
       howWeCalculateLink: "[Ndenge nini tosalaka bokanisi oyo?]",
@@ -700,6 +732,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Etiamisami na mokolo ya:"
     },
   sn: {
+    navCorridors: "Nzira dzekutumira", navProducts: "Zvigadzirwa", navAllCorridors: "Nzira dzese dzekutumira", navIntra: "Nzira 10 dzemukati meAfrica", navC1: "France → Senegal", navC2: "France → Côte d'Ivoire", navC3: "France → Mali", navC4: "France → Cameroon", navC5: "Britain → Nigeria", navC6: "America → Kenya", zeroTitle: "Hativanzi purofiti yekuchinjanisa seri kwe\"miripo 0\".", zeroText: "Nzira yedu inoisa purofiti yekuchinjanisa mumutengo wese, uye tinoitsanangura.",
     corridorGuideFrSn: "Enzanisa kutumira mari kubva kuFrance kuenda kuSenegal", badgeTitle: "MUCHANANIDZI WEMAHARA", logoSlogan: "Enzanisai & Mutumire", navAbout: "Nezve", navModel: "Mhando Yedu", navFaq: "Mibvuniko", navSecurity: "Chengetedzo", heroTitleTpl: "Uri kutuma {amount}{symbol} kuAfrica. Zvii?", heroSub: "Nzira 294.", labelSource: "Mari:", labelTarget: "Mari inogamuchirwa:", labelAmount: "Mari:", statusConnected: "Yakashandurwa", resultsTitle: "Kufananidza", resultsRank: "Yakarongwa", thRank: "Chinzvimbo", thOperator: "Kambani", thRate: "Mutengo", thFee: "Mutero", thReceived: "Mari", thDelivery: "Nguva", thAction: "Chiito", btnSend: "Tumira ➔", freeFee: "Mahara", instantDelay: "Pakarepo", bestRateBadge: "Yakachipa", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ VHARAI", audioSuffix: "yakachipa zvikuru",
       navTransparency: "Kujeka & Zviziviso Zvemutemo", navPrivacy: "Zvakavanzika", navPartners: "Vadyidzana", navContact: "Taurai nesu", topCorridorsTitle: "<span class=\"text-brand-400\">Nzira dzinonyanya kushandiswa:</span> kutumira mari kuAfrica", topCorridorsSub: "Svika zvakananga pamareti anonyanya kutsvakwa",
       howWeCalculateLink: "[Tinoiverenga sei fungidziro iyi?]",
@@ -707,6 +740,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Yavandudzwa musi wa:"
     },
   de: {
+    navCorridors: "Korridore", navProducts: "Produkte", navAllCorridors: "Alle Korridore", navIntra: "Top 10 innerhalb Afrikas", navC1: "Frankreich → Senegal", navC2: "Frankreich → Elfenbeinküste", navC3: "Frankreich → Mali", navC4: "Frankreich → Kamerun", navC5: "Großbritannien → Nigeria", navC6: "USA → Kenia", zeroTitle: "Wir verstecken Wechselkursmargen nicht hinter „0 Gebühren“.", zeroText: "Unsere Methode bezieht die Wechselkursmarge in die Gesamtkosten ein, und wir erklären sie.",
     corridorGuideFrSn: "Geldtransfers von Frankreich in den Senegal vergleichen", badgeTitle: "KOSTENLOSER & UNABHÄNGIGER VERGLEICH", logoSlogan: "Einfach vergleichen", navAbout: "Über uns", navModel: "Unser Modell", navFaq: "FAQ", navSecurity: "Sicherheit", heroTitleTpl: "Sie senden {amount}{symbol} nach Afrika. Wie viel kommt an?", heroSub: "294 Korridore.", labelSource: "Sende-Währung:", labelTarget: "Empfangs-Währung:", labelAmount: "Betrag:", statusConnected: "Umgerechnet", resultsTitle: "Anbietervergleich", resultsRank: "Nach Nettobetrag", thRank: "Rang", thOperator: "Anbieter", thRate: "Wechselkurs", thFee: "Gebühr", thReceived: "Empfangener Betrag", thDelivery: "Zeit", thAction: "Aktion", btnSend: "Senden ➔", freeFee: "Kostenlos", instantDelay: "Sofort", bestRateBadge: "Am günstigsten", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ SCHLIESSEN", audioSuffix: "am günstigsten",
       navTransparency: "Transparenz & Impressum", navPrivacy: "Datenschutz", navPartners: "Partner", topCorridorsTitle: "<span class=\"text-brand-400\">Top-Korridore:</span> Überweisungen nach Afrika", topCorridorsSub: "Direkter Zugriff auf gefragte Kurse", navContact: "Kontakt",
       howWeCalculateLink: "[Wie berechnen wir diese Schätzung?]",
@@ -714,6 +748,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Aktualisiert am:"
     },
   ar: {
+    navCorridors: "الممرات", navProducts: "المنتجات", navAllCorridors: "كل الممرات", navIntra: "أفضل 10 ممرات داخل أفريقيا", navC1: "فرنسا ← السنغال", navC2: "فرنسا ← كوت ديفوار", navC3: "فرنسا ← مالي", navC4: "فرنسا ← الكاميرون", navC5: "المملكة المتحدة ← نيجيريا", navC6: "الولايات المتحدة ← كينيا", zeroTitle: "لا نخفي هوامش الصرف وراء عبارة «بدون رسوم».", zeroText: "تُدرج طريقتنا هامش الصرف في التكلفة الإجمالية، ونشرحه.",
     corridorGuideFrSn: "قارن تحويلات الأموال من فرنسا إلى السنغال", badgeTitle: "مقارن مجاني ومستقل", logoSlogan: "قارن وحول بكل سهولة", navAbout: "عن المنصة", navModel: "نموذجنا", navFaq: "الأسئلة الشائعة", navSecurity: "الأمان", heroTitleTpl: "أنت ترسل {amount}{symbol} إلى أفريقيا. كم يصل؟", heroSub: "294 ممرًا ماليًا.", labelSource: "عملة الإرسال:", labelTarget: "عملة الاستلام:", labelAmount: "المبلغ:", statusConnected: "محولة بالأسعار العالمية", resultsTitle: "مقارنة المشغلين", resultsRank: "مرتبة حسب أفضل مبلغ", thRank: "الترتيب", thOperator: "الشركة", thRate: "سعر الصرف", thFee: "رسوم التحويل", thReceived: "المبلغ المستلم", thDelivery: "الوقت المقدر", thAction: "الإجراء", btnSend: "إرسال ➔", freeFee: "مجاناً", instantDelay: "فوري", bestRateBadge: "الأرخص", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ إغلاق", audioSuffix: "الأرخص",
       navTransparency: "الشفافية والإشعارات القانونية", navPrivacy: "الخصوصية", navPartners: "الشركاء", topCorridorsTitle: "<span class=\"text-brand-400\">أبرز الممرات:</span> التحويلات إلى أفريقيا", topCorridorsSub: "وصول مباشر إلى الأسعار الأكثر طلبًا", navContact: "اتصل بنا",
       howWeCalculateLink: "[كيف نحسب هذا التقدير؟]",
@@ -721,6 +756,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "محدّث بتاريخ:"
     },
   pt: {
+    navCorridors: "Corredores", navProducts: "Produtos", navAllCorridors: "Todos os corredores", navIntra: "Top 10 intra-África", navC1: "França → Senegal", navC2: "França → Costa do Marfim", navC3: "França → Mali", navC4: "França → Camarões", navC5: "Reino Unido → Nigéria", navC6: "EUA → Quénia", zeroTitle: "Não escondemos as margens de câmbio atrás de «0 comissões».", zeroText: "O nosso método integra a margem de câmbio no custo total, e explicamo-la.",
     corridorGuideFrSn: "Comparar transferências de dinheiro de França para o Senegal", badgeTitle: "COMPARADOR GRATUITO E INDEPENDENTE", logoSlogan: "Compare e transfira", navAbout: "Sobre", navModel: "Nosso Modelo", navFaq: "FAQ", navSecurity: "Segurança", heroTitleTpl: "Você envia {amount}{symbol} para a África. Quanto chega?", heroSub: "294 corredores.", labelSource: "Moeda de envio:", labelTarget: "Moeda de recebimento:", labelAmount: "Valor enviado:", statusConnected: "Convertido às taxas mundiais", resultsTitle: "Comparação de operadoras", resultsRank: "Classificado pela melhor taxa", thRank: "Posição", thOperator: "Operadora", thRate: "Taxa de Câmbio", thFee: "Taxa de Envio", thReceived: "Valor Recebido", thDelivery: "Tempo Estimado", thAction: "Ação", btnSend: "Enviar ➔", freeFee: "Gratuito", instantDelay: "Instantâneo", bestRateBadge: "Mais Barato", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ FECHAR", audioSuffix: "o mais barato",
       navTransparency: "Transparência e Avisos Legais", navPrivacy: "Privacidade", navPartners: "Parceiros", topCorridorsTitle: "<span class=\"text-brand-400\">Corredores em destaque:</span> transferências para África", topCorridorsSub: "Acesso direto às taxas mais procuradas", navContact: "Contato",
       howWeCalculateLink: "[Como calculamos esta estimativa?]",
@@ -728,6 +764,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Atualizado em:"
     },
   es: {
+    navCorridors: "Corredores", navProducts: "Productos", navAllCorridors: "Todos los corredores", navIntra: "Top 10 intraafricano", navC1: "Francia → Senegal", navC2: "Francia → Costa de Marfil", navC3: "Francia → Malí", navC4: "Francia → Camerún", navC5: "Reino Unido → Nigeria", navC6: "EE. UU. → Kenia", zeroTitle: "No escondemos los márgenes de cambio detrás de «0 comisiones».", zeroText: "Nuestro método integra el margen de cambio en el coste total, y lo explicamos.",
     corridorGuideFrSn: "Comparar envíos de dinero de Francia a Senegal", badgeTitle: "COMPARADOR GRATUITO E INDEPENDIENTE", logoSlogan: "Compare y transfiera", navAbout: "Acerca de", navModel: "Nuestro Modelo", navFaq: "FAQ", navSecurity: "Seguridad", heroTitleTpl: "Envías {amount}{symbol} a África. ¿Cuánto llega?", heroSub: "294 corredores.", labelSource: "Moneda de envío:", labelTarget: "Moneda de recepción:", labelAmount: "Monto enviado:", statusConnected: "Convertido a tasas mundiales", resultsTitle: "Comparativa de operadores", resultsRank: "Clasificado por mejor tasa", thRank: "Puesto", thOperator: "Operador", thRate: "Tipo de Cambio", thFee: "Comisión", thReceived: "Monto Recibido", thDelivery: "Tiempo Est.", thAction: "Acción", btnSend: "Enviar ➔", freeFee: "Gratis", instantDelay: "Instantáneo", bestRateBadge: "El Más Barato", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ CERRAR", audioSuffix: "el más barato",
       navTransparency: "Transparencia y Avisos Legales", navPrivacy: "Privacidad", navPartners: "Socios", topCorridorsTitle: "<span class=\"text-brand-400\">Corredores destacados:</span> envíos a África", topCorridorsSub: "Acceso directo a los tipos más consultados", navContact: "Contacto",
       howWeCalculateLink: "[¿Cómo calculamos esta estimación?]",
@@ -735,6 +772,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Actualizado el:"
     },
   zh: {
+    navCorridors: "汇款通道", navProducts: "产品", navAllCorridors: "所有汇款通道", navIntra: "非洲内部十大通道", navC1: "法国 → 塞内加尔", navC2: "法国 → 科特迪瓦", navC3: "法国 → 马里", navC4: "法国 → 喀麦隆", navC5: "英国 → 尼日利亚", navC6: "美国 → 肯尼亚", zeroTitle: "我们不会把汇率差价藏在“零手续费”背后。", zeroText: "我们的方法把汇率差价计入总成本，并加以说明。",
     corridorGuideFrSn: "比较从法国到塞内加尔的汇款", badgeTitle: "免费独立汇率比较平台", logoSlogan: "轻松比较与汇款", navAbout: "关于我们", navModel: "我们的模式", navFaq: "常见问题", navSecurity: "安全保障", heroTitleTpl: "您向非洲汇出 {amount}{symbol}。实际到账多少？", heroSub: "294条金融走廊实时更新。", labelSource: "汇出货币：", labelTarget: "收款货币：", labelAmount: "汇款金额：", statusConnected: "按全球实时汇率转换", resultsTitle: "服务商比较", resultsRank: "按最优净到账金额排序", thRank: "排名", thOperator: "汇款服务商", thRate: "实时汇率", thFee: "手续费", thReceived: "预计到账", thDelivery: "预计时间", thAction: "操作", btnSend: "去汇款 ➔", freeFee: "免费", instantDelay: "即时到账", bestRateBadge: "最划算", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ 关闭", audioSuffix: "最划算",
       navTransparency: "透明度与法律声明", navPrivacy: "隐私", navPartners: "合作伙伴", topCorridorsTitle: "<span class=\"text-brand-400\">热门汇款路线：</span> 汇往非洲", topCorridorsSub: "直达热门汇率", navContact: "联系我们",
       howWeCalculateLink: "[我们如何计算此预估？]",
@@ -742,6 +780,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "更新日期："
     },
   it: {
+    navCorridors: "Corridoi", navProducts: "Prodotti", navAllCorridors: "Tutti i corridoi", navIntra: "Top 10 intra-Africa", navC1: "Francia → Senegal", navC2: "Francia → Costa d'Avorio", navC3: "Francia → Mali", navC4: "Francia → Camerun", navC5: "Regno Unito → Nigeria", navC6: "USA → Kenya", zeroTitle: "Non nascondiamo i margini di cambio dietro «0 commissioni».", zeroText: "Il nostro metodo include il margine di cambio nel costo totale, e lo spieghiamo.",
     corridorGuideFrSn: "Confronta i trasferimenti di denaro dalla Francia al Senegal", badgeTitle: "COMPARATORE GRATUITO E INDIPENDENTE", logoSlogan: "Confronta e trasferisci", navAbout: "Chi siamo", navModel: "Il Nostro Modello", navFaq: "FAQ", navSecurity: "Sicurezza", heroTitleTpl: "Invii {amount}{symbol} in Africa. Quanto arriva?", heroSub: "294 corridoi.", labelSource: "Valuta di invio:", labelTarget: "Valuta di ricezione:", labelAmount: "Importo inviato:", statusConnected: "Convertito ai tassi globali", resultsTitle: "Confronto operatori", resultsRank: "Classificato per miglior importo netto", thRank: "Posizione", thOperator: "Operatore", thRate: "Tasso di Cambio", thFee: "Commissione", thReceived: "Importo Ricevuto", thDelivery: "Tempo Est.", thAction: "Azione", btnSend: "Invia ➔", freeFee: "Gratuito", instantDelay: "Istantaneo", bestRateBadge: "Il Più Economico", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ CHIUDI", audioSuffix: "il più economico",
       navTransparency: "Trasparenza e Note Legali", navPrivacy: "Privacy", navPartners: "Partner", topCorridorsTitle: "<span class=\"text-brand-400\">Corridoi principali:</span> trasferimenti verso l'Africa", topCorridorsSub: "Accesso diretto ai tassi più richiesti", navContact: "Contatti",
       howWeCalculateLink: "[Come calcoliamo questa stima?]",
@@ -749,6 +788,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Aggiornato il:"
     },
   sw: {
+    navCorridors: "Njia za kutuma", navProducts: "Bidhaa", navAllCorridors: "Njia zote", navIntra: "Njia 10 bora ndani ya Afrika", navC1: "Ufaransa → Senegal", navC2: "Ufaransa → Côte d'Ivoire", navC3: "Ufaransa → Mali", navC4: "Ufaransa → Kamerun", navC5: "Uingereza → Nigeria", navC6: "Marekani → Kenya", zeroTitle: "Hatufichi faida ya ubadilishaji nyuma ya \"ada 0\".", zeroText: "Mbinu yetu inajumuisha faida ya ubadilishaji katika gharama jumla, na tunaieleza.",
     corridorGuideFrSn: "Linganisha utumaji wa pesa kutoka Ufaransa kwenda Senegal", badgeTitle: "MILINGANISHO HURU NA BUKURE", logoSlogan: "Linganisha na utume", navAbout: "Kuhusu", navModel: "Mfumo Wetu", navFaq: "Maswali", navSecurity: "Usalama", heroTitleTpl: "Unatuma {amount}{symbol} kwenda Afrika. Kiasi gani?", heroSub: "Njia 294.", labelSource: "Mata ya kutuma:", labelTarget: "Mata ya kupokea:", labelAmount: "Kiasi:", statusConnected: "Imebadilishwa", resultsTitle: "Mlinganisho", resultsRank: "Panga kwa kiwango bora", thRank: "Nafasi", thOperator: "Kampuni", thRate: "Kiwango", thFee: "Ada", thReceived: "Kiasi", thDelivery: "Muda", thAction: "Kitendo", btnSend: "Tuma ➔", freeFee: "Bure", instantDelay: "Mara Moja", bestRateBadge: "Raha Zaidi", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ FUNGWA", audioSuffix: "ndiyo nafuu zaidi",
       navTransparency: "Uwazi na Taarifa za Kisheria", navPrivacy: "Faragha", navPartners: "Washirika", topCorridorsTitle: "<span class=\"text-brand-400\">Njia maarufu:</span> kutuma pesa Afrika", topCorridorsSub: "Fikia moja kwa moja viwango vinavyotafutwa zaidi", navContact: "Wasiliana nasi",
       howWeCalculateLink: "[Tunakadiriaje makadirio haya?]",
@@ -756,6 +796,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Imesasishwa tarehe:"
     },
   am: {
+    navCorridors: "የመላኪያ መስመሮች", navProducts: "ምርቶች", navAllCorridors: "ሁሉም የመላኪያ መስመሮች", navIntra: "በአፍሪካ ውስጥ ምርጥ 10", navC1: "ፈረንሳይ → ሴኔጋል", navC2: "ፈረንሳይ → ኮት ዲቯር", navC3: "ፈረንሳይ → ማሊ", navC4: "ፈረንሳይ → ካሜሩን", navC5: "ዩናይትድ ኪንግደም → ናይጄሪያ", navC6: "አሜሪካ → ኬንያ", zeroTitle: "የምንዛሪ ትርፍን ከ«0 ክፍያ» ጀርባ አንደብቅም።", zeroText: "ዘዴያችን የምንዛሪ ትርፍን በጠቅላላ ወጪ ውስጥ ያካትታል፣ እናብራራዋለንም።",
     corridorGuideFrSn: "ከፈረንሳይ ወደ ሴኔጋል የገንዘብ ዝውውሮችን ያወዳድሩ", badgeTitle: "ነፃ እና ስብዕና አወዳዳሪ", logoSlogan: "በቀላሉ ያወዳድሩ", navAbout: "ስለ እኛ", navModel: "የእኛ ሞዴል", navFaq: "ጥያቄዎች", navSecurity: "ደህንነት", heroTitleTpl: "ወደ አፍሪካ {amount}{symbol} እየላኩ ነው። ስንት ይደርሳል?", heroSub: "294 የገንዘብ መስመሮች።", labelSource: "የመላኪያ ገንዘብ:", labelTarget: "የመቀበያ ገንዘብ:", labelAmount: "መጠን:", statusConnected: "የተለወጠ", resultsTitle: "ማወዳደሪያ", resultsRank: "በተሻለ ተመን", thRank: "ደረጃ", thOperator: "አገልግሎት ሰጪ", thRate: "ተመን", thFee: "ክፍያ", thReceived: "መጠን", thDelivery: "ጊዜ", thAction: "ተግባር", btnSend: "ላክ ➔", freeFee: "ነፃ", instantDelay: "ወዲያውኑ", bestRateBadge: "ርካሹ", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ ዝጋ", audioSuffix: "በጣም ርካሹ",
       navTransparency: "ግልጽነት እና ሕጋዊ ማሳሰቢያዎች", navPrivacy: "ግላዊነት", navPartners: "አጋሮች", topCorridorsTitle: "<span class=\"text-brand-400\">ታዋቂ መስመሮች፦</span> ወደ አፍሪካ የሚላክ ገንዘብ", topCorridorsSub: "ተፈላጊ ተመኖችን በቀጥታ ይመልከቱ", navContact: "ያግኙን",
       howWeCalculateLink: "[ይህን ግምት እንዴት እናሰላለን?]",
@@ -763,6 +804,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "የተሻሻለበት ቀን፡"
     },
   yo: {
+    navCorridors: "Àwọn ọ̀nà ìfiránṣẹ́", navProducts: "Àwọn ọjà", navAllCorridors: "Gbogbo àwọn ọ̀nà ìfiránṣẹ́", navIntra: "Ọ̀nà 10 tó ga jù láàárín Áfíríkà", navC1: "Faranse → Senegal", navC2: "Faranse → Côte d'Ivoire", navC3: "Faranse → Mali", navC4: "Faranse → Kamẹrúùnù", navC5: "Ilẹ̀ Gẹ̀ẹ́sì → Nàìjíríà", navC6: "Amẹ́ríkà → Kenya", zeroTitle: "A kì í fi èrè pàṣípààrọ̀ pamọ́ sẹ́yìn \"owó iṣẹ́ 0\".", zeroText: "Ọ̀nà wa ń fi èrè pàṣípààrọ̀ sínú iye owó àpapọ̀, a sì ń ṣàlàyé rẹ̀.",
     corridorGuideFrSn: "Ṣe àfiwé fífi owó ránṣẹ́ láti Faransé sí Senegal", badgeTitle: "OBAWANDI OLOFE", logoSlogan: "Fiwe ati firanse", navAbout: "Nipa wa", navModel: "Awoṣe Wa", navFaq: "Awọn ibeere", navSecurity: "Aabo", heroTitleTpl: "O n firanse {amount}{symbol} si Africa. Elo?", heroSub: "Awọn ọna inawo 294.", labelSource: "Owo ti o firanse:", labelTarget: "Owo ti o gba:", labelAmount: "Iye:", statusConnected: "Yipada", resultsTitle: "Afiwe", resultsRank: "Ti wa ni ipo", thRank: "Ipo", thOperator: "Oniṣẹ", thRate: "Oṣuwọn", thFee: "Owo", thReceived: "Iye", thDelivery: "Akoko", thAction: "Igbese", btnSend: "Firanṣẹ ➔", freeFee: "Ọfẹ", instantDelay: "Lẹsẹkẹsẹ", bestRateBadge: "Olowo julọ", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ PA", audioSuffix: "ni o din owo julọ",
       navTransparency: "Ìfarahàn àti Àkíyèsí Òfin", navPrivacy: "Àṣírí", navPartners: "Àwọn alábàáṣiṣẹ́pọ̀", topCorridorsTitle: "<span class=\"text-brand-400\">Àwọn ọ̀nà tó gbajúmọ̀:</span> fífi owó ránṣẹ́ sí Áfíríkà", topCorridorsSub: "Wọlé tààrà sí àwọn oṣùwọ̀n tí wọ́n ń wá jù", navContact: "Kàn sí wa",
       howWeCalculateLink: "[Báwo la ṣe ń ṣírò ìṣirò yìí?]",
@@ -770,6 +812,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "A ṣe àtúnṣe rẹ̀ ní:"
     },
   ha: {
+    navCorridors: "Hanyoyin aikawa", navProducts: "Kayayyaki", navAllCorridors: "Duk hanyoyin aikawa", navIntra: "Manyan hanyoyi 10 a cikin Afirka", navC1: "Faransa → Senegal", navC2: "Faransa → Kwaddibuwa", navC3: "Faransa → Mali", navC4: "Faransa → Kamaru", navC5: "Birtaniya → Najeriya", navC6: "Amurka → Kenya", zeroTitle: "Ba ma ɓoye ribar musaya a bayan \"kuɗin aiki 0\".", zeroText: "Hanyarmu tana saka ribar musaya cikin jimlar kuɗi, kuma muna bayyana ta.",
     corridorGuideFrSn: "Kwatanta aikin kuɗi daga Faransa zuwa Senegal", badgeTitle: "MAI KWATANCEN KYAUTA", logoSlogan: "Kwatanta & Aika", navAbout: "Game da mu", navModel: "Tsarinmu", navFaq: "Tambayoyi", navSecurity: "Tsaro", heroTitleTpl: "Kana aika {amount}{symbol} zuwa Afrika. Nawa ne?", heroSub: "Hanyoyin kudi 294.", labelSource: "Kudin aikawa:", labelTarget: "Kudin karba:", labelAmount: "Adadin:", statusConnected: "An canza", resultsTitle: "Kwatancen", resultsRank: "An jera", thRank: "Matsayi", thOperator: "Kamfani", thRate: "Kudin Musanya", thFee: "Kudin Aikawa", thReceived: "Adadin", thDelivery: "Lokaci", thAction: "Aiki", btnSend: "Aika ➔", freeFee: "Kyauta", instantDelay: "Nan take", bestRateBadge: "Mafi Arha", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ RUFE", audioSuffix: "shi ne mafi sauki",
       navTransparency: "Bayyanawa da Sanarwar Shari'a", navPrivacy: "Sirri", navPartners: "Abokan hulɗa", topCorridorsTitle: "<span class=\"text-brand-400\">Manyan hanyoyi:</span> tura kuɗi zuwa Afirka", topCorridorsSub: "Samun farashin da aka fi nema kai tsaye", navContact: "Tuntuɓe mu",
       howWeCalculateLink: "[Yaya muke lissafin wannan kimantawa?]",
@@ -777,6 +820,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "An sabunta a ranar:"
     },
   wo: {
+    navCorridors: "Yoni yónnee", navProducts: "Produit yi", navAllCorridors: "Yoni yónnee yépp", navIntra: "10 yoon yi gën ci biir Afrig", navC1: "Faraas → Senegaal", navC2: "Faraas → Kodiwaar", navC3: "Faraas → Mali", navC4: "Faraas → Kamerun", navC5: "Angalteer → Niseriya", navC6: "Amerig → Keña", zeroTitle: "Dunu nëbb njariñu fees bi ginnaaw «peyu liggéey 0».", zeroText: "Sunu doxalin dafay boole njariñu fees bi ci njëg li yépp, te danu koy leeral.",
     corridorGuideFrSn: "Méngale yónnee xaalis dale Faraas ba Senegaal", badgeTitle: "COMPARATEUR GRATUIT & INDÉPENDANT", logoSlogan: "Comparez & Transférez", navAbout: "Ci xaalya", navModel: "Sunu Modele", navFaq: "Laaj", navSecurity: "Kaaraange", heroTitleTpl: "Dga yónnee {amount}{symbol} ci Afrik. Ñata mooy?", heroSub: "294 yooni xalis.", labelSource: "Xalis bu yónnee:", labelTarget: "Xalis bu jot:", labelAmount: "Lùn:", statusConnected: "Nattal", resultsTitle: "Nattukaay", resultsRank: "Kañ ci ki gën a yomb", thRank: "Palaas", thOperator: "Liggéeykat", thRate: "Njégat Wéccu", thFee: "Faytu Yónnee", thReceived: "Lùn Jot", thDelivery: "Waxtu", thAction: "Jëf", btnSend: "Yónnee ➔", freeFee: "Amul fay", instantDelay: "Sogal", bestRateBadge: "Ki gën a yomb", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ TEJ", audioSuffix: "móo gën a yomb",
       navTransparency: "Leer ak Yoonu Téere", navPrivacy: "Sutura", topCorridorsTitle: "<span class=\"text-brand-400\">Yoon yi gën a siiw:</span> yónnee xaalis ci Afrig", topCorridorsSub: "Gis ci saa si fees yi ñu gën a seet", navContact: "Jokkoo ak nun", navPartners: "Partenaires",
       howWeCalculateLink: "[Naka lanuy waññee lim bii?]",
@@ -784,6 +828,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Yeesal nañu ko ci:"
     },
   bm: {
+    navCorridors: "Wari ci siraw", navProducts: "Fɛnw", navAllCorridors: "Wari ci siraw bɛɛ", navIntra: "Sira 10 fɔlɔw Afiriki kɔnɔ", navC1: "Faransi → Senegali", navC2: "Faransi → Kodiwari", navC3: "Faransi → Mali", navC4: "Faransi → Kameruni", navC5: "Angilitɛri → Nizeriya", navC6: "Ameriki → Keniya", zeroTitle: "An tɛ wari falen tɔnɔ dogo «sara 0» kɔfɛ.", zeroText: "An ka cogoya bɛ wari falen tɔnɔ don musaka bɛɛ la, an b'a ɲɛfɔ.",
     corridorGuideFrSn: "Wari ciw sanga ka bɔ Faransi ka taa Senegali",
     badgeTitle: "JATELILAN GANSAN NI HƐRƐMA",
     logoSlogan: "Suma & ka ci Mali la",
@@ -874,11 +919,41 @@ function setLanguage(lang, save) {
     const messagesMaj = {"fr":"Actualisé le : ","en":"Updated on: ","zu":"Kubuyekezwe ngomhla: ","ln":"Etiamisami na mokolo ya: ","sn":"Yavandudzwa musi wa: ","de":"Aktualisiert am: ","ar":"محدّث بتاريخ: ","pt":"Atualizado em: ","es":"Actualizado el: ","zh":"更新日期：","it":"Aggiornato il: ","sw":"Imesasishwa tarehe: ","am":"የተሻሻለበት ቀን፡ ","yo":"A ṣe àtúnṣe rẹ̀ ní: ","ha":"An sabunta a ranar: ","wo":"Yeesal nañu ko ci: ","bm":"A kɛra kura ye: "};
     info.textContent = (messagesMaj[lang] || messagesMaj['en']) + new Date().toLocaleDateString('en-GB');
   }
+  sommetSelonLangue(lang);
+}
+
+// Sommet de la carte d'Afrique (point de départ des trajets) : un pays par langue. S'il est dans la
+// liste d'envoi, le calculateur part aussi de ce pays ; sinon (langues africaines) seule la carte
+// change, le comparateur n'ayant pas de taux d'envoi depuis l'Afrique. Un pays d'envoi choisi par le
+// visiteur l'emporte, jusqu'au prochain changement de langue.
+const SOMMET_PAR_LANGUE = { fr: 'FR', en: 'GB', de: 'DE', es: 'ES', it: 'IT', pt: 'PT', zh: 'CN', ar: 'AE', zu: 'ZA', ln: 'CD', sn: 'ZW', sw: 'KE', am: 'ET', yo: 'NG', ha: 'NE', wo: 'SN', bm: 'ML' };
+
+function envoiChoisi(oui) {
+  try { if (oui) sessionStorage.setItem('xaalya_envoi_choisi', '1'); else sessionStorage.removeItem('xaalya_envoi_choisi'); } catch (e) {}
+  if (oui) document.getElementById('carte-afrique').removeAttribute('data-sommet');
+}
+
+function sommetSelonLangue(lang) {
+  const pays = SOMMET_PAR_LANGUE[lang];
+  let choisi = null;
+  try { choisi = sessionStorage.getItem('xaalya_envoi_choisi'); } catch (e) {}
+  if (!pays || choisi) return;
+  document.getElementById('carte-afrique').setAttribute('data-sommet', pays);
+  const liste = document.getElementById('sourceCurrency');
+  const option = Array.from(liste.options).find((o) => o.getAttribute('data-pays') === pays);
+  if (option && !option.selected) {
+    option.selected = true;
+    updateHeroTitle();
+    if (window.xaalyaSyncCurrencyFlags) window.xaalyaSyncCurrencyFlags();
+    if (window.XaalyaModel && typeof window.XaalyaModel.run === 'function') window.XaalyaModel.run();
+  }
+  document.dispatchEvent(new CustomEvent('xaalya:sommet'));
 }
 
 // Copies traduites (/fr/, /de/... : <html data-lang-fixed>) : la langue suit l'adresse. Choisir une
 // autre langue mène à la copie de cette langue (lien hreflang), le choix est retenu pour la suite.
 function xaalyaChoisirLangue(lang) {
+  envoiChoisi(false);
   const fixe = document.documentElement.getAttribute('data-lang-fixed');
   if (fixe) {
     try { localStorage.setItem('xaalya-lang', lang); } catch (e) {}
@@ -911,7 +986,15 @@ function updateHeroTitle() {
   const trad = Object.assign({}, modelTrad, pageTrad);
   
   const tpl = trad.heroTitleTpl || TRANSLATIONS['en'].heroTitleTpl;
-  heroHeading.textContent = tpl.replace('{amount}', amount).replace('{symbol}', symbol);
+  // Le montant est mis en couleur : nœuds de texte seulement, jamais de HTML venant de la saisie.
+  heroHeading.replaceChildren(...tpl.split(/(\{amount\}\s*\{symbol\})/).map((part) => {
+    const texte = part.replace('{amount}', amount).replace('{symbol}', symbol);
+    if (texte === part) return document.createTextNode(texte);
+    const montant = document.createElement('span');
+    montant.className = 'montant';
+    montant.textContent = texte;
+    return montant;
+  }));
 }
 
 
@@ -921,6 +1004,7 @@ function selectCorridor(source, target, depart, arrivee) {
   const srcSelect = document.getElementById('sourceCurrency');
   const tgtSelect = document.getElementById('targetCurrency');
   if (srcSelect && tgtSelect) {
+    envoiChoisi(true);
     window.XaalyaPays.choisir(srcSelect, source, depart);
     window.XaalyaPays.choisir(tgtSelect, target, arrivee);
     updateHeroTitle();
@@ -939,25 +1023,6 @@ document.getElementById('top-corridors').addEventListener('click', (e) => {
   const [source, target] = carte.dataset.corridor.split('-');
   window.selectCorridor(source, target, carte.dataset.depart, carte.dataset.arrivee);
 });
-
-const VOICE_CONFIG_16 = {
-  fr: { lang: 'fr-FR', prefix: 'Le moins cher est' },
-  en: { lang: 'en-US', prefix: 'The cheapest is' },
-  de: { lang: 'de-DE', prefix: 'Der günstigste Anbieter ist' },
-  pt: { lang: 'pt-PT', prefix: 'O mais barato é' },
-  es: { lang: 'es-ES', prefix: 'El más barato es' },
-  zh: { lang: 'zh-CN', prefix: '最便宜的是' },
-  it: { lang: 'it-IT', prefix: 'Il più economico è' },
-  ar: { lang: 'ar-SA', prefix: 'الأرخص هو' },
-  am: { lang: 'am-ET', prefix: 'በጣም ርካሹ' },
-  ha: { lang: 'en-GB', prefix: 'Mafi arha shine' },
-  zu: { lang: 'zu-ZA', prefix: 'Oshibhile kakhulu ngu' },
-  ln: { lang: 'fr-FR', prefix: 'Oyo ya ntalo moke ezali' },
-  sn: { lang: 'en-GB', prefix: 'Yakachipa kupfuura dzose i' },
-  sw: { lang: 'sw-KE', prefix: 'Ya bei nafuu zaidi ni' },
-  yo: { lang: 'en-GB', prefix: 'Ti o din owo julọ ni' },
-  wo: { lang: 'fr-FR', prefix: 'Bi gëna yomb mooy' }
-};
 
 const CURRENCY_SPOKEN_NAMES = {
   XOF: { fr: 'francs CFA', en: 'CFA francs', es: 'francos CFA', pt: 'francos CFA', de: 'CFA-Franc', it: 'franchi CFA', ar: 'CFA francs', zh: '非洲金融共同体法郎', wo: 'dërëm CFA', default: 'CFA francs' },
@@ -1037,6 +1102,12 @@ function getSpokenCurrency(code, lang) {
 
   document.getElementById('sourceCurrency').addEventListener('change', updateHeroTitle);
   document.getElementById('sendAmount').addEventListener('input', updateHeroTitle);
+  // Curseur du montant : il remplit le champ, qui relance le calcul comme une saisie.
+  document.getElementById('sendAmountRange').addEventListener('input', (e) => {
+    const champ = document.getElementById('sendAmount');
+    champ.value = e.target.value;
+    champ.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   const themeToggle = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
   if (themeToggle) {
@@ -1095,6 +1166,7 @@ function getSpokenCurrency(code, lang) {
     if (!fromUrl && !raw) return;
     try {
       const state = fromUrl || JSON.parse(raw);
+      if (fromUrl) envoiChoisi(true);
       let restored = false;
       fields.forEach(id => {
         const el = document.getElementById(id);
@@ -1107,6 +1179,14 @@ function getSpokenCurrency(code, lang) {
         }
       });
       if (restored && typeof updateHeroTitle === 'function') updateHeroTitle();
+      // Venu d'une page corridor : sur téléphone, on descend au calculateur, placé sous la carte.
+      if (restored && fromUrl) {
+        const montrer = () => {
+          if (window.matchMedia('(max-width: 1023px)').matches) document.getElementById('comparer').scrollIntoView({ behavior: 'instant' });
+        };
+        montrer();
+        document.addEventListener('xaalya:rendu', () => requestAnimationFrame(montrer), { once: true }); // la page a grandi
+      }
       if (restored && window.xaalyaSyncCurrencyFlags) window.xaalyaSyncCurrencyFlags();
       if (restored && window.XaalyaModel && typeof window.XaalyaModel.run === 'function') {
         window.XaalyaModel.run();
@@ -1116,6 +1196,8 @@ function getSpokenCurrency(code, lang) {
 
   window.addEventListener('DOMContentLoaded', () => {
     window.restoreComparatorState();
+    sommetSelonLangue(currentLang);
+    document.getElementById('sourceCurrency').addEventListener('change', () => envoiChoisi(true));
 
     fields.forEach(id => {
       const el = document.getElementById(id);
@@ -1302,6 +1384,8 @@ function getSpokenCurrency(code, lang) {
 </script>
 
 <script src="/menu.js" defer></script>
+<script src="/design.js" defer></script>
+<script src="/carte.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

@@ -19,6 +19,8 @@ const vm = require("vm");
 const { LANGS, SITE, pageUrl, traduirePage, poserHreflangSource } = require("./site/html-i18n");
 const corridors = require("./site/corridors");
 const guides = require("./site/guides");
+const intra = require("./site/intra");
+const donneesIntra = require("./site/donnees-intra");
 const langues = require("./site/langues");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -59,14 +61,14 @@ const gabarit = require("./site/gabarit").creer(lire("scripts/site/gabarit.html"
 const LANGUES_GENEREES = langues.languesDisponibles(LANGS);
 
 /** textesDe(lang) donne les textes d'une langue ; le français fait la page source. */
-function pageGeneree({ slug, textesDe, main, jsonld, cleTitre, cleDesc, commentaire }) {
+function pageGeneree({ slug, textesDe, main, jsonld, cleTitre, cleDesc, commentaire, languesPage = LANGUES_GENEREES }) {
   const T = textesDe("fr");
   const html = gabarit.page({ slug, title: T[cleTitre], desc: T[cleDesc], pageName: T.pageName, jsonld: jsonld(T), main: main(T), cleTitre, cleDesc, commentaire });
   memoire.set(`${slug}.html`, html); // écrit avec son bloc hreflang à l'étape 2
   const cles = Object.keys(T).sort().join(",");
   for (const lang of LANGS.filter((l) => l !== "fr")) {
     const rel = `i18n/${slug}/${lang}.json`;
-    if (!LANGUES_GENEREES.includes(lang)) {
+    if (!languesPage.includes(lang)) {
       // Traduction retirée : l'ancien dictionnaire ne doit pas créer une copie dans cette langue.
       if (fs.existsSync(path.join(ROOT, rel))) {
         if (CHECK) ecarts.push(`${rel} (à supprimer)`);
@@ -106,6 +108,20 @@ for (const g of guides.GUIDES) {
 {
   pageGeneree({ slug: "corridors", textesDe: (lang) => guides.textesHub(lang, rates, updatedAt), main: (T) => guides.mainHub(T), jsonld: () => [], cleTitre: "h_title", cleDesc: "h_desc", commentaire: "Page Corridors." });
   generees.push("corridors");
+}
+
+// Corridors intra-africains : français et anglais.
+{
+  const commun = { cleTitre: "ia_title", cleDesc: "ia_desc", languesPage: intra.LANGUES };
+  pageGeneree({ ...commun, slug: intra.SLUG, textesDe: (lang) => intra.textesHub(lang, rates, updatedAt), main: (T) => intra.mainHub(T), jsonld: (T) => intra.jsonLdHub(T), commentaire: "Top corridors intra-africains." });
+  generees.push(intra.SLUG);
+  for (const c of intra.CORRIDORS.filter((x) => x.page)) {
+    pageGeneree({ ...commun, slug: intra.slugCorridor(c), textesDe: (lang) => intra.textesCorridor(c, lang, rates, updatedAt), main: (T) => intra.mainCorridor(c, T, rates), jsonld: (T) => intra.jsonLdCorridor(c, T), commentaire: `Corridor intra-africain ${c.fr}.` });
+    generees.push(intra.slugCorridor(c));
+  }
+  const d = donneesIntra;
+  pageGeneree({ slug: d.SLUG, languesPage: d.LANGUES, cleTitre: "di_title", cleDesc: "di_desc", textesDe: d.textes, main: d.main, jsonld: d.jsonLd, commentaire: "Données intra-africaines : fiches produits, tarifs, demande." });
+  generees.push(d.SLUG);
 }
 
 // ---------- 2. Copies traduites ----------

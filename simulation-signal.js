@@ -153,7 +153,7 @@
     const wire = () => {
       doc.addEventListener("click", onOperatorClick);
       doc.addEventListener("auxclick", onOperatorClick); // clic du milieu
-      for (const id of ["sourceCurrency", "targetCurrency", "sendAmount"]) {
+      for (const id of ["sourceCurrency", "targetCurrency", "sendAmount", "sendAmountRange"]) {
         const el = doc.getElementById(id);
         if (!el) continue;
         el.addEventListener("change", onUserChange);
