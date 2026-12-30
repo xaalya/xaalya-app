@@ -161,5 +161,77 @@
   "guides_title": "Magwaro",
   "cta": "Nzira yako haisi pachinyorwa? Muenzanisi anobata nzira 294.",
   "cta_link": "Vhura muenzanisi"
+ },
+ "intra": {
+  "commun": {
+   "ia_statut": "Kuunganidza kuri kuenderera",
+   "ia_donnees": "Nyanzvi: zviratidzo zvemitengo, mitengo nemienzaniso (muchiFrench nechiRungu)",
+   "ia_ref_titre": "Pamutengo wereferensi, mari yebasa isati yabviswa",
+   "ia_methode_titre": "Rondedzero inogadzirwa sei",
+   "ia_m1": "Rondedzero inobva pamari inogamuchirwa pamari imwe chete yatumirwa, kwete pamari yebasa chete.",
+   "ia_m2": "Mitengo inonyorwa nemaoko uye ine zuva rayo. Vapi vebasa vose venzira imwe vanonyorwa zuva rimwe chete. Hapana kuunganidza kunoitwa nemuchina kuvapi vebasa.",
+   "ia_m3": "Vapi vebasa vane rezinesi nenyika yavanotumira zvakasimbiswa chete ndivo vanopinda murondedzero. Panodiwa vanosvika 3 panzira imwe neimwe.",
+   "ia_m4": "Mutengo wakanyorwa maawa anopfuura 72 apfuura unobuda murondedzero.",
+   "ia_m5": "Mamakisi kubva mu100: musiyano pakati pevapi vebasa 40, avhareji yemutengo wese 25, nhamba yevapi vebasa 20, kutsva kwemitengo 15.",
+   "ia_m6": "Hapana nzvimbo inotengeswa: hapana rondedzero yakabhadharwa, uye fungidziro hadzimbosanganiswi nemitengo yakanyorwa."
+  },
+  "hub": {
+   "ia_title": "Nzira huru dzemukati meAfrica: kutumira mari kubva kune imwe nyika yeAfrica kuenda kune imwe",
+   "ia_desc": "Nzira 10 dzemukati meAfrica dzinoteverwa neXaalya, maererano nemari inogamuchirwa chaizvo: mitengo yakanyorwa nemaoko, ine zuva, yevapi vebasa vakasimbiswa.",
+   "pageName": "Mukati meAfrica",
+   "ia_h1": "Nzira 10 dzepamusoro dzemukati meAfrica",
+   "ia_intro": "Kubva kuCameroon kuenda kuNigeria, kubva kuKenya kuenda kuUganda: hama yako inogamuchira marii chaizvo kana mari ichigara muAfrica.",
+   "ia_volc_titre": "Nzira dzinopfuura nemari yakawanda",
+   "ia_volc_conf": "Kuvimbika B: fungidziro yemuenzaniso",
+   "ia_volc_sans": "Dzimwe dzinoteverwa, dzisina huwandu hwakaburitswa munzvimbo ino, saka hadzina chinzvimbo: {liste}.",
+   "ia_volc_lire": "Kuvimbika A: mashoko epamutemo. B: fungidziro yenzvimbo inozivikanwa. C: mashoko asina kukwana. Huwandu hunoratidza kunofamba mari, kwete kutumira kwakachipa.",
+   "ia_class_titre": "Rondedzero maererano nemari inogamuchirwa",
+   "ia_class_vide": "Hapana nzira iri murondedzero parizvino. Nzira inopinda kana vapi vebasa 3 vakasimbiswa vanyorwa zuva rimwe chete. Parizvino, hedzino nzira dzatinotevera nemitengo yadzo yereferensi.",
+   "ia_liste_titre": "Nzira 10 dzatinotevera",
+   "ia_liste_note": "Mitengo yereferensi ya{date}. Uyu hausi mutengo wemupi webasa: ndiyo mari yepamusoro-soro inofungidzirwa, mari yebasa nepurofiti yekuchinjana zvisati zvabviswa.",
+   "ia_voir": "Ona nzira",
+   "ia_vol_note": "Huwandu: fungidziro dzemuenzaniso dza2024 dzeCenter for Global Development, dzakataurwa ne<a>Afridigest</a>. Hakusi kutumira kwakayerwa, uye mari inotumirwa kunze kwenzira dzepamutemo ingangove yakaverengwa pasi pechokwadi. Nzira dzisina huwandu hadzina fungidziro munzvimbo ino."
+  },
+  "corridor": {
+   "ia_title": "{nom}: hama yako inogamuchira marii? | Xaalya",
+   "ia_desc": "Kutumira mari {nom}: mari inogamuchirwa pamutengo wereferensi nenzira yekuenzanisa vapi vebasa vakasimbiswa.",
+   "ia_retour": "Nzira dzose dzemukati meAfrica",
+   "ia_intro": "Isa mari: mhedzisiro pamutengo wereferensi ndiyo yepamusoro-soro inofungidzirwa. Mupi webasa paanoswedera pairi, kutumira kunodhura zvishoma.",
+   "ia_montant": "Mari yatumirwa ({de})",
+   "ia_offres_titre": "Mitengo yakanyorwa kuvapi vebasa",
+   "ia_offres_vide": "Kuunganidza kuri kuenderera: vapi vebasa venzira ino vari kusimbiswa. Mitengo yavo ichaonekwa pano kana 3 vavo vanyorwa zuva rimwe chete.",
+   "ia_histo_titre": "Mari yepamusoro yakagamuchirwa mumazuva 30",
+   "ia_histo_vide": "Girafu richaonekwa mushure memazuva maviri emitengo yakanyorwa."
+  },
+  "script": {
+   "envoi": "Mari yatumirwa",
+   "recu": "Mari yepamusoro inogamuchirwa",
+   "op": "Mupi webasa nenzira",
+   "cout": "Mutengo wese",
+   "ecart": "Musiyano pakati pevapi vebasa",
+   "nb": "Vapi vebasa vakanyorwa",
+   "releve": "Zvakanyorwa pakupedzisira",
+   "score": "Mamakisi",
+   "heures": "maawa {h} apfuura",
+   "classe": "Iri murondedzero",
+   "releve_prix": "mutengo wakanyorwa",
+   "estimation": "fungidziro, maererano nemutengo wakanyorwa",
+   "delai": "Nguva",
+   "envoyer": "Ona chipo",
+   "cash": "mari muruoko",
+   "banque": "bhangi",
+   "wallet": "wallet"
+  },
+  "volume": "Fungidziro ya2024: madhora mabhiriyoni {v} pagore",
+  "intro_meme": "Mari imwe chete kumativi ose: hapana kuchinjana. Mari yebasa chete ndiyo inoderedza mari inogamuchirwa.",
+  "taux_date": "mutengo wereferensi wa{date}",
+  "taux_meme": "Kutumira nekugamuchira mu{de}, pasina mutengo wekuchinjana",
+  "pays": {
+   "BF": "Burkina Faso",
+   "NE": "Niger",
+   "ZA": "South Africa",
+   "ZW": "Zimbabwe",
+   "UG": "Uganda"
+  }
  }
 }

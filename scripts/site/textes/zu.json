@@ -161,5 +161,77 @@
   "guides_title": "Imihlahlandlela",
   "cta": "Indlela yakho ayikho ohlwini? Isiqhathanisi sihlanganisa izindlela ezingu-294.",
   "cta_link": "Vula isiqhathanisi"
+ },
+ "intra": {
+  "commun": {
+   "ia_statut": "Ukuqoqwa kuyaqhubeka",
+   "ia_donnees": "Ochwepheshe: izinkomba zezindleko, amanani namasampula (ngesiFulentshi nangesiNgisi)",
+   "ia_ref_titre": "Ngenani eliyireferensi, ngaphambi kwemali yesevisi",
+   "ia_methode_titre": "Uhlu lwenziwa kanjani",
+   "ia_m1": "Uhlu lusekelwe emalini etholwayo ngemali efanayo ethunyelwe, hhayi emalini yesevisi kuphela.",
+   "ia_m2": "Amanani abhalwa ngesandla futhi afakwa usuku. Bonke abahlinzeki bendlela eyodwa babhalwa ngosuku olulodwa. Akukho kuqoqwa okuzenzakalelayo kubahlinzeki.",
+   "ia_m3": "Abahlinzeki abanelayisense nezwe labo eliqinisekisiwe kuphela abangena ohlwini. Kudingeka okungenani aba-3 endleleni ngayinye.",
+   "ia_m4": "Inani elibhalwe emahoreni angaphezu kwangu-72 adlule liyaphuma ohlwini.",
+   "ia_m5": "Amaphuzu ku-100: umehluko phakathi kwabahlinzeki 40, isilinganiso sezindleko zonke 25, inani labahlinzeki 20, ubusha bokubhaliwe 15.",
+   "ia_m6": "Ayikho indawo ethengiswayo: alukho uhlu olukhokhelwe, futhi izilinganiso azihlanganiswa namanani abhaliwe."
+  },
+  "hub": {
+   "ia_title": "Izindlela eziphambili ngaphakathi e-Afrika: ukuthumela imali phakathi kwamazwe ase-Afrika",
+   "ia_desc": "Izindlela ezingu-10 ngaphakathi e-Afrika ezilandelwa yi-Xaalya, ngokwemali etholwa ngempela: amanani abhalwe ngesandla, anosuku, abahlinzeki abaqinisekisiwe.",
+   "pageName": "Ngaphakathi e-Afrika",
+   "ia_h1": "Izindlela ezingu-10 eziphambili ngaphakathi e-Afrika",
+   "ia_intro": "Ukusuka eCameroon kuya eNigeria, eKenya kuya e-Uganda: isihlobo sakho sithola malini ngempela uma imali ihlala e-Afrika.",
+   "ia_volc_titre": "Izindlela okudlula kuzo imali eningi",
+   "ia_volc_conf": "Ukwethembeka B: isilinganiso semodeli",
+   "ia_volc_sans": "Ezinye ezilandelwayo, ezingenayo imali eshicilelwe kulo mthombo, ngakho azinasikhundla: {liste}.",
+   "ia_volc_lire": "Ukwethembeka A: idatha esemthethweni. B: isilinganiso somthombo owaziwayo. C: idatha engaphelele. Inani lemali likhombisa lapho imali ihamba khona, hhayi ukuthumela okushibhile.",
+   "ia_class_titre": "Uhlu ngokwemali etholwayo",
+   "ia_class_vide": "Ayikho indlela esohlwini okwamanje. Indlela ingena ohlwini uma abahlinzeki abaqinisekisiwe aba-3 bebhalwe ngosuku olulodwa. Okwamanje, nazi izindlela esizilandelayo namanani azo ayireferensi.",
+   "ia_liste_titre": "Izindlela ezingu-10 esizilandelayo",
+   "ia_liste_note": "Amanani ayireferensi omhla ka-{date}. Lokhu akulona inani lomhlinzeki: yimali enkulu kunazo zonke ngokwethiyori, ngaphambi kwemali yesevisi nenzuzo yokushintshisana.",
+   "ia_voir": "Buka indlela",
+   "ia_vol_note": "Amanani emali: izilinganiso zemodeli zika-2024 ze-Center for Global Development, ezicashunwe yi-<a>Afridigest</a>. Akukhona ukuthunyelwa okulinganisiwe, futhi imali ethunyelwa ngaphandle kwemizila esemthethweni kungenzeka ibalwe ngaphansi. Izindlela ezingenanani azinaso isilinganiso kulo mthombo."
+  },
+  "corridor": {
+   "ia_title": "{nom}: isihlobo sakho sithola malini? | Xaalya",
+   "ia_desc": "Ukuthumela imali {nom}: imali etholwayo ngenani eliyireferensi nendlela yokuqhathanisa abahlinzeki abaqinisekisiwe.",
+   "ia_retour": "Zonke izindlela zangaphakathi e-Afrika",
+   "ia_intro": "Faka imali: umphumela ngenani eliyireferensi uyimali enkulu kunazo zonke ngokwethiyori. Uma umhlinzeki esondela kakhulu kuyo, ukuthumela kubiza kancane.",
+   "ia_montant": "Imali ethunyelwayo ({de})",
+   "ia_offres_titre": "Amanani abhalwe kubahlinzeki",
+   "ia_offres_vide": "Ukuqoqwa kuyaqhubeka: abahlinzeki bale ndlela bayaqinisekiswa. Amanani abo azovela lapha uma aba-3 kubo bebhalwe ngosuku olulodwa.",
+   "ia_histo_titre": "Imali engcono kakhulu etholwe ezinsukwini ezingu-30",
+   "ia_histo_vide": "Igrafu izovela ngemva kwezinsuku ezimbili zokubhala amanani."
+  },
+  "script": {
+   "envoi": "Imali ethunyelwayo",
+   "recu": "Imali engcono kakhulu etholwayo",
+   "op": "Umhlinzeki nendlela",
+   "cout": "Izindleko zonke",
+   "ecart": "Umehluko phakathi kwabahlinzeki",
+   "nb": "Abahlinzeki ababhaliwe",
+   "releve": "Okubhalwe kamuva",
+   "score": "Amaphuzu",
+   "heures": "emahoreni angu-{h} adlule",
+   "classe": "Kusohlwini",
+   "releve_prix": "inani elibhaliwe",
+   "estimation": "isilinganiso, ngokwenani elibhaliwe",
+   "delai": "Isikhathi",
+   "envoyer": "Buka okunikezwayo",
+   "cash": "imali esandleni",
+   "banque": "ibhange",
+   "wallet": "i-wallet"
+  },
+  "volume": "Isilinganiso sika-2024: izigidigidi ezingu-{v} zamadola ngonyaka",
+  "intro_meme": "Imali efanayo nhlangothi zombili: akukho kushintshisana. Imali yesevisi yomhlinzeki kuphela enciphisa imali etholwayo.",
+  "taux_date": "inani eliyireferensi lomhla ka-{date}",
+  "taux_meme": "Ukuthumela nokwamukela nge-{de}, ngaphandle kwenani lokushintshisana",
+  "pays": {
+   "BF": "iBurkina Faso",
+   "NE": "iNiger",
+   "ZA": "iNingizimu Afrika",
+   "ZW": "iZimbabwe",
+   "UG": "i-Uganda"
+  }
  }
 }

@@ -161,5 +161,77 @@
   "guides_title": "Gindikaay yi",
   "cta": "Sa yoon nekkul ci lim bi? Méngalekaay bi dafa am 294 yoni yónnee.",
   "cta_link": "Ubbil méngalekaay bi"
+ },
+ "intra": {
+  "commun": {
+   "ia_statut": "Mu ngi ci yoon",
+   "ia_donnees": "Liggéeykat yi: màndargay njëg, njëg ak misaal yi (ci Farañse ak Àngale)",
+   "ia_ref_titre": "Ci njëgu misaal bi, balaa fees yi",
+   "ia_methode_titre": "Naka lañuy defaree toftale gi",
+   "ia_m1": "Toftale gi mu ngi aju ci xaalis bi ñuy jot ci benn xaalis bu ñu yónnee, du ci fees yi rekk.",
+   "ia_m2": "Loxo lañuy bindee njëg yi, ànd ak seen bis. Jëfandikukaayi benn yoon yépp, benn bis lañu leen di bind. Amul benn dajale bu masin def ci ñoom.",
+   "ia_m3": "Jëfandikukaay yi ñu wóoral seen lisaas ak réew mi ñuy yónnee rekk ñooy dugg ci toftale gi. Laaj na lu mu néew néew 3 ci yoon wu nekk.",
+   "ia_m4": "Njëg lu weesu 72 waxtu day génn ci toftale gi.",
+   "ia_m5": "Poñ ci 100: wuute diggante jëfandikukaay yi 40, njëg gu yépp ci diggu 25, limu jëfandikukaay yi 20, yeesaayu njëg yi 15.",
+   "ia_m6": "Kenn du jaay palaas: amul toftale gu ñu fey, te duñu jaxase mukk njortu ak njëg yu ñu bind."
+  },
+  "hub": {
+   "ia_title": "Yoon yi gëna mag ci biir Afrig: yónnee xaalis réewu Afrig ba ci beneen",
+   "ia_desc": "10 yoon ci biir Afrig yi Xaalya di topp, ci li ñuy jot dëgg: njëg yu ñu binde loxo, am bis, bawoo ci jëfandikukaay yu ñu wóoral.",
+   "pageName": "Ci biir Afrig",
+   "ia_h1": "10 yoon yi gëna mag ci biir Afrig",
+   "ia_intro": "Kamerun ba Niseriya, Keña ba Ugandaa: ñaata la sa mbokk di jot dëgg su xaalis bi desee Afrig.",
+   "ia_volc_titre": "Yoon yi xaalis bi gëna jaar",
+   "ia_volc_conf": "Kóolute B: njortu bu ñu xayma",
+   "ia_volc_sans": "Ñu ngi topp yii itam, waaye gis-gis bii siiwalul seen lim, moo tax amuñu palaas: {liste}.",
+   "ia_volc_lire": "Kóolute A: xibaaru nguur. B: njortu bu bawoo ci bérab bu ñu xam. C: xibaar bu matul. Lim bi day wone fu xaalis bi di jaar, du wone yónnee bu gëna yomb.",
+   "ia_class_titre": "Toftale gi ci xaalis bi ñuy jot",
+   "ia_class_vide": "Amagul benn yoon ci toftale gi. Yoon day dugg su ñu bindee 3 jëfandikukaay yu ñu wóoral ci benn bis. Balaa loolu, yoon yi ñuy topp ak seen njëgu misaal a ngii.",
+   "ia_liste_titre": "10 yoon yi ñuy topp",
+   "ia_liste_note": "Njëgu misaal yu {date}. Du njëgu jëfandikukaay: mooy li gëna kawe ci xayma, balaa fees yi ak ndëndu weccit bi.",
+   "ia_voir": "Xool yoon wi",
+   "ia_vol_note": "Lim yi: njortu 2024 yu Center for Global Development, <a>Afridigest</a> moo ko tudd. Duñu yónnee yu ñu natt, te xaalis bi jaarul ci yoonu nguur mën na am ñu wàññi ko. Yoon yi amul lim amuñu njortu ci gis-gis bii."
+  },
+  "corridor": {
+   "ia_title": "{nom}: ñaata la sa mbokk di jot? | Xaalya",
+   "ia_desc": "Yónnee xaalis {nom}: li ñuy jot ci njëgu misaal bi ak naka lañuy méngalee jëfandikukaay yi ñu wóoral.",
+   "ia_retour": "Yoon yi yépp ci biir Afrig",
+   "ia_intro": "Bindal xaalis: li mu joxe ci njëgu misaal bi mooy li gëna kawe ci xayma. Su ko jëfandikukaay bi gënee jege, yónnee bi gëna yomb.",
+   "ia_montant": "Xaalis bi ñu yónnee ({de})",
+   "ia_offres_titre": "Njëg yi ñu bind ci jëfandikukaay yi",
+   "ia_offres_vide": "Mu ngi ci yoon: ñu ngi wóoral jëfandikukaay yi ci yoon wii. Seen njëg dina feeñ fii su ñu bindee 3 ci ñoom ci benn bis.",
+   "ia_histo_titre": "Xaalis bi gëna bare bi ñu jot ci 30 fan",
+   "ia_histo_vide": "Nataal bi dina feeñ ginaaw ñaari fan yu ñu bind njëg."
+  },
+  "script": {
+   "envoi": "Xaalis bi ñu yónnee",
+   "recu": "Li gëna bare li ñuy jot",
+   "op": "Jëfandikukaay ak yoonu fey",
+   "cout": "Njëg gu yépp",
+   "ecart": "Wuute diggante jëfandikukaay yi",
+   "nb": "Jëfandikukaay yi ñu bind",
+   "releve": "Mbind mu mujj",
+   "score": "Poñ",
+   "heures": "{h} waxtu ci ginaaw",
+   "classe": "Ci toftale gi",
+   "releve_prix": "njëg gu ñu bind",
+   "estimation": "njortu, méngook njëg gi ñu bind",
+   "delai": "Diir",
+   "envoyer": "Xool li ñuy joxe",
+   "cash": "xaalis ci loxo",
+   "banque": "bank",
+   "wallet": "wallet"
+  },
+  "volume": "Njortu 2024: {v} milyaar dolaar at mu nekk",
+  "intro_meme": "Benn xaalis ci ñaari wet yi: amul weccit. Fees yu jëfandikukaay bi rekk ñooy wàññi li ñuy jot.",
+  "taux_date": "njëgu misaal bu {date}",
+  "taux_meme": "Yónnee ak jot ci {de}, amul njëgu weccit",
+  "pays": {
+   "BF": "Burkina Faaso",
+   "NE": "Niseer",
+   "ZA": "Afrig gu Bëj-saalum",
+   "ZW": "Simbaabwe",
+   "UG": "Ugandaa"
+  }
  }
 }

@@ -69,11 +69,13 @@
 
   // ---------- Affichage ----------
 
-  const FR = (document.documentElement.lang || "fr").slice(0, 2) === "fr";
-  const LOCALE = FR ? "fr-FR" : "en-GB";
-  const T = FR
-    ? { envoi: "Montant envoyé", recu: "Meilleur montant reçu", op: "Opérateur et canal", cout: "Coût total", ecart: "Écart entre opérateurs", nb: "Opérateurs relevés", releve: "Dernier relevé", score: "Score", heures: (h) => `il y a ${h} h`, detail: "Voir le corridor", classe: "Classé", relevePrix: "prix relevé", estimation: "estimation, au prorata du relevé", recuCol: "Montant reçu", delai: "Délai", envoyer: "Voir l'offre", canal: { mobile_money: "mobile money", cash: "espèces", banque: "banque", wallet: "portefeuille" } }
-    : { envoi: "Amount sent", recu: "Best amount received", op: "Operator and channel", cout: "Total cost", ecart: "Gap between operators", nb: "Operators recorded", releve: "Last recorded", score: "Score", heures: (h) => `${h}h ago`, detail: "View corridor", classe: "Ranked", relevePrix: "recorded price", estimation: "estimate, pro rata to the recorded price", recuCol: "Amount received", delai: "Delivery time", envoyer: "View offer", canal: { mobile_money: "mobile money", cash: "cash", banque: "bank", wallet: "wallet" } };
+  // Textes de la langue affichée, posés dans la page par scripts/site/intra.js (#ia-textes).
+  const texte = (cle) => {
+    const n = document.querySelector(`[data-i18n="ia_${cle}"]`);
+    return n ? n.textContent : "";
+  };
+  const T = new Proxy({}, { get: (_, cle) => texte(`j_${cle}`) });
+  const LOCALE = { fr: "fr-FR", en: "en-GB", ar: "ar-u-nu-latn" }[document.documentElement.lang.slice(0, 2)] || [document.documentElement.lang, "fr-FR"];
   const nombre = (v, dec = 0) => new Intl.NumberFormat(LOCALE, { maximumFractionDigits: dec }).format(v);
   const pct = (v) => `${nombre(v, 1)} %`;
 
@@ -83,11 +85,11 @@
     [].concat(contenu === undefined ? [] : contenu).forEach((c) => n.append(c));
     return n;
   }
-  const canal = (r) => T.canal[r.canal] || r.canal;
+  const canal = (r) => (r.canal === "mobile_money" ? "mobile money" : T[r.canal] || r.canal);
 
   function badgeFraicheur(heures) {
     const couleur = heures < 24 ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30" : "bg-amber-500/10 text-amber-300 border-amber-500/30";
-    return el("span", `inline-block text-xs font-semibold px-2 py-0.5 rounded border ${couleur}`, T.heures(Math.max(1, Math.round(heures))));
+    return el("span", `inline-block text-xs font-semibold px-2 py-0.5 rounded border ${couleur}`, T.heures.replace("{h}", Math.max(1, Math.round(heures))));
   }
 
   function afficherClassement(donnees, maintenant) {
@@ -116,7 +118,7 @@
       ];
       const lien = c.querySelector("a[href]");
       if (lien) {
-        const a = el("a", "inline-block text-sm font-semibold text-emerald-400 hover:underline", `${T.detail} →`);
+        const a = el("a", "inline-block text-sm font-semibold text-emerald-400 hover:underline", `${texte("voir")} →`);
         a.href = lien.getAttribute("href");
         contenu.push(a);
       }
@@ -166,7 +168,7 @@
         const exact = montant === r.montant_envoye;
         const li = el("li", "bg-navy-900/80 border border-navy-800 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-3 items-center gap-4", [
           el("div", "", [el("p", "font-bold text-white", r.nom), el("p", "text-xs text-navy-300", [canal(r), r.delai ? ` · ${T.delai} : ${r.delai}` : ""].join(""))]),
-          el("div", "", [el("p", "text-xl font-bold text-emerald-400 tabular-nums", `${nombre((r.montant_recu * montant) / r.montant_envoye)} ${devise}`), el("p", "text-xs text-navy-300", `${exact ? T.relevePrix : T.estimation} · ${T.cout} ${pct(r.coutPct)} · ${new Date(r.date).toLocaleString(LOCALE, { dateStyle: "short", timeStyle: "short" })}`)]),
+          el("div", "", [el("p", "text-xl font-bold text-emerald-400 tabular-nums", `${nombre((r.montant_recu * montant) / r.montant_envoye)} ${devise}`), el("p", "text-xs text-navy-300", `${exact ? T.releve_prix : T.estimation} · ${T.cout} ${pct(r.coutPct)} · ${new Date(r.date).toLocaleString(LOCALE, { dateStyle: "short", timeStyle: "short" })}`)]),
         ]);
         if (/^https:\/\//.test(r.lien || "")) {
           const a = el("a", "justify-self-start sm:justify-self-end px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 transition", T.envoyer);

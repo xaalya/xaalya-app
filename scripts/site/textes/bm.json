@@ -161,5 +161,77 @@
   "guides_title": "Ɲɛfɔsɛbɛnw",
   "cta": "I ka sira tɛ lisi kɔnɔ wa? Sangalan bɛ sira 294 ta.",
   "cta_link": "Sangalan da wuli"
+ },
+ "intra": {
+  "commun": {
+   "ia_statut": "Dalajɛ bɛ senna",
+   "ia_donnees": "Baarakɛlaw: musaka taamasiyɛnw, sɔngɔw ani misaliw (Faransikan ni Angilikan na)",
+   "ia_ref_titre": "Falen hakɛ sumanikɛlan na, sani sara ka bɔ",
+   "ia_methode_titre": "Tɔgɔ sɛbɛncogo",
+   "ia_m1": "Tɔgɔ sɛbɛnni bɛ bɔ wari sɔrɔlen de la, wari cilen kelen na, a tɛ bɔ sara dɔrɔn na abada.",
+   "ia_m2": "Sɔngɔw bɛ sɛbɛn ni bolo ye, u don b'u la. Sira kelen baarakɛyɔrɔw bɛɛ bɛ sɛbɛn don kelen. Masin si tɛ kunnafoni ta baarakɛyɔrɔw fɛ.",
+   "ia_m3": "Baarakɛyɔrɔ minnu ka yamaruyasɛbɛn n'u ka jamana cilen sɛgɛsɛgɛla, olu dɔrɔn de bɛ don. A ka kan ka se 3 ma sira kelen kelen na.",
+   "ia_m4": "Sɔngɔ min tɛmɛna lɛrɛ 72 kan, o bɛ bɔ.",
+   "ia_m5": "Kuruw 100 la: baarakɛyɔrɔw cɛ danfara 40, musaka bɛɛ cɛmancɛ 25, baarakɛyɔrɔw hakɛ 20, sɔngɔw kuraya 15.",
+   "ia_m6": "Yɔrɔ si tɛ feere: sarabaga tɛ mɔgɔ bila ɲɛ, jateminɛ fana tɛ ɲagami sɔngɔ sɛbɛnnenw na abada."
+  },
+  "hub": {
+   "ia_title": "Afiriki kɔnɔ siraba: ka wari ci ka bɔ Afiriki jamana dɔ la ka taa dɔ la",
+   "ia_desc": "Afiriki kɔnɔ sira 10 minnu bɛ kɔlɔsi Xaalya fɛ, ka kɛɲɛ ni wari sɔrɔlen yɛrɛ ye: sɔngɔ sɛbɛnnen bolo la, don b'u la, baarakɛyɔrɔ sɛgɛsɛgɛlenw ta.",
+   "pageName": "Afiriki kɔnɔ",
+   "ia_h1": "Afiriki kɔnɔ siraba 10",
+   "ia_intro": "Ka bɔ Kameruni ka taa Nizeriya, ka bɔ Keniya ka taa Uganda: i balimaw bɛ joli sɔrɔ tiɲɛ na ni wari tora Afiriki la.",
+   "ia_volc_titre": "Wari caman bɛ tɛmɛ sira minnu fɛ",
+   "ia_volc_conf": "Danaya B: jateminɛ",
+   "ia_volc_sans": "Nin siraw fana bɛ kɔlɔsi, nka nin kunnafoniyɔrɔ m'u hakɛ fɔ, o la yɔrɔ t'u la: {liste}.",
+   "ia_volc_lire": "Danaya A: fanga ka kunnafoni. B: yɔrɔ dɔnnen ka jateminɛ. C: kunnafoni dafabali. Hakɛ bɛ wari taayɔrɔ jira, a tɛ ci nɔgɔman jira.",
+   "ia_class_titre": "Tɔgɔ sɛbɛnni ka kɛɲɛ ni wari sɔrɔlen ye",
+   "ia_class_vide": "Sira si ma sɛbɛn fɔlɔ. Sira bɛ don ni baarakɛyɔrɔ sɛgɛsɛgɛlen 3 sɛbɛnna don kelen. Sani o cɛ, an bɛ sira minnu kɔlɔsi, olu n'u falen hakɛ sumanikɛlan filɛ.",
+   "ia_liste_titre": "An bɛ sira 10 minnu kɔlɔsi",
+   "ia_liste_note": "Falen hakɛ sumanikɛlanw {date}. Baarakɛyɔrɔ sɔngɔ tɛ: wari hakɛ sanfɛla don miirili la, sani sara ni falen tɔnɔ ka bɔ.",
+   "ia_voir": "Sira lajɛ",
+   "ia_vol_note": "Hakɛw: Center for Global Development ka 2024 jateminɛw, <a>Afridigest</a> y'u fɔ. Ci sumannenw tɛ, wari min bɛ ci fanga ka siraw kɔfɛ, n'a sɔrɔla o jatera dɔgɔya. Hakɛ tɛ sira minnu na, jateminɛ t'olu la nin yɔrɔ la."
+  },
+  "corridor": {
+   "ia_title": "{nom}: i balimaw bɛ joli sɔrɔ? | Xaalya",
+   "ia_desc": "Wari ci {nom}: wari sɔrɔlen falen hakɛ sumanikɛlan na ani baarakɛyɔrɔ sɛgɛsɛgɛlenw sangacogo ni ɲɔgɔn ye.",
+   "ia_retour": "Afiriki kɔnɔ siraw bɛɛ",
+   "ia_intro": "Wari hakɛ sɛbɛn: min bɛ bɔ falen hakɛ sumanikɛlan na, o ye sanfɛla ye miirili la. Ni baarakɛyɔrɔ gɛrɛla a la, ci musaka bɛ dɔgɔya.",
+   "ia_montant": "Wari cilen ({de})",
+   "ia_offres_titre": "Sɔngɔ sɛbɛnnenw baarakɛyɔrɔw fɛ",
+   "ia_offres_vide": "Dalajɛ bɛ senna: nin sira baarakɛyɔrɔw bɛ ka sɛgɛsɛgɛ. U sɔngɔw bɛna ye yan ni u la 3 sɛbɛnna don kelen.",
+   "ia_histo_titre": "Wari sɔrɔlen ɲuman tile 30 kɔnɔ",
+   "ia_histo_vide": "Ja bɛna ye tile fila sɔngɔ sɛbɛnni kɔfɛ."
+  },
+  "script": {
+   "envoi": "Wari cilen",
+   "recu": "Wari sɔrɔlen ɲuman",
+   "op": "Baarakɛyɔrɔ ni wari sira",
+   "cout": "Musaka bɛɛ",
+   "ecart": "Baarakɛyɔrɔw cɛ danfara",
+   "nb": "Baarakɛyɔrɔ sɛbɛnnenw",
+   "releve": "Sɛbɛnni laban",
+   "score": "Kuruw",
+   "heures": "lɛrɛ {h} tɛmɛnen",
+   "classe": "A sɛbɛnna",
+   "releve_prix": "sɔngɔ sɛbɛnnen",
+   "estimation": "jateminɛ, ka kɛɲɛ ni sɔngɔ sɛbɛnnen ye",
+   "delai": "Waati",
+   "envoyer": "A lajɛ",
+   "cash": "wari bolo la",
+   "banque": "banki",
+   "wallet": "telefɔni wari bɔrɔ"
+  },
+  "volume": "2024 jateminɛ: dolari miliyari {v} san kɔnɔ",
+  "intro_meme": "Wari kelen fan fila la: falen tɛ yen. Baarakɛyɔrɔ ka sara dɔrɔn de bɛ wari sɔrɔlen dɔgɔya.",
+  "taux_date": "falen hakɛ sumanikɛlan {date}",
+  "taux_meme": "Ci ni sɔrɔ {de} la, falen hakɛ tɛ yen",
+  "pays": {
+   "BF": "Burukina Faso",
+   "NE": "Nizɛri",
+   "ZA": "Afiriki di Sud",
+   "ZW": "Zimbabuwe",
+   "UG": "Uganda"
+  }
  }
 }

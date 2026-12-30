@@ -161,5 +161,77 @@
   "guides_title": "Ba litambwisi",
   "cta": "Nzela na yo ezali na liste te? Comparateur ezali na banzela 294.",
   "cta_link": "Fungola comparateur"
+ },
+ "intra": {
+  "commun": {
+   "ia_statut": "Kosangisa ezali kokoba",
+   "ia_donnees": "Ba professionnels: bilembo ya ntalo, ntalo mpe bandakisa (na Falansɛ mpe Angɛlɛ)",
+   "ia_ref_titre": "Na taux ya référence, liboso ya frais",
+   "ia_methode_titre": "Ndenge molɔngɔ esalemaka",
+   "ia_m1": "Molɔngɔ etalaka mbongo oyo bazwi mpo na mbongo ndenge moko oyo batindi, kaka frais te.",
+   "ia_m2": "Ntalo ekomamaka na lobɔkɔ, na dati na yango. Ba opérateur nyonso ya nzela moko bakomamaka mokolo moko. Kosangisa na masini epai ya ba opérateur ezali te.",
+   "ia_m3": "Kaka ba opérateur oyo ndingisa na bango mpe mboka oyo batindaka endimami nde bakɔtaka na molɔngɔ. Esengeli ata 3 mpo na nzela moko.",
+   "ia_m4": "Ntalo oyo eleki ngonga 72 elongwaka na molɔngɔ.",
+   "ia_m5": "Bapwɛ na 100: bokeseni kati ya ba opérateur 40, ntalo mobimba ya katikati 25, motango ya ba opérateur 20, bosika ya ntalo 15.",
+   "ia_m6": "Esika moko te etekamaka: molɔngɔ ya kofuta ezali te, mpe tosangisaka te bokanisi na ntalo oyo ekomami."
+  },
+  "hub": {
+   "ia_title": "Banzela minene na kati ya Afrika: kotinda mbongo uta mboka moko ya Afrika kino mosusu",
+   "ia_desc": "Banzela 10 na kati ya Afrika oyo Xaalya elandaka, engebene mbongo oyo bazwaka solo: ntalo oyo ekomami na lobɔkɔ, na dati, ya ba opérateur oyo bandimami.",
+   "pageName": "Kati ya Afrika",
+   "ia_h1": "Banzela 10 ya liboso na kati ya Afrika",
+   "ia_intro": "Uta Kamerun kino Nizerya, uta Kenya kino Uganda: boni ndeko na yo azwaka solo ntango mbongo etikali na Afrika.",
+   "ia_volc_titre": "Banzela oyo mbongo mingi elekaka",
+   "ia_volc_conf": "Bondimi B: bokanisi ya modèle",
+   "ia_volc_sans": "Tolandaka mpe oyo, kasi esika oyo ebimisaki motango na yango te, yango wana ezali na esika te: {liste}.",
+   "ia_volc_lire": "Bondimi A: sango ya leta. B: bokanisi ya esika eyebani. C: sango oyo ekoki te. Motango elakisi esika mbongo ezali koleka, kasi kotinda nini ezali na ntalo moke te.",
+   "ia_class_titre": "Molɔngɔ engebene mbongo oyo bazwi",
+   "ia_class_vide": "Nzela moko te ezali naino na molɔngɔ. Nzela ekɔtaka ntango ba opérateur 3 oyo bandimami bakomami mokolo moko. Na ntango oyo, tala banzela oyo tolandaka mpe taux ya référence na yango.",
+   "ia_liste_titre": "Banzela 10 oyo tolandaka",
+   "ia_liste_note": "Ba taux ya référence ya {date}. Ezali ntalo ya opérateur te: ezali mbongo ya likolo koleka na maloba, liboso ya frais mpe litomba ya mbongwana.",
+   "ia_voir": "Tala nzela",
+   "ia_vol_note": "Mitango: bokanisi ya modèle ya 2024 ya Center for Global Development, oyo <a>Afridigest</a> etangi. Ezali kotinda oyo bamekaki te, mpe mbongo oyo elekaka libanda ya banzela ya leta ekoki kozala etangami moke. Banzela oyo ezangi motango ezali na bokanisi te na esika oyo."
+  },
+  "corridor": {
+   "ia_title": "{nom}: boni ndeko na yo azwaka? | Xaalya",
+   "ia_desc": "Kotinda mbongo {nom}: mbongo oyo bazwi na taux ya référence mpe ndenge ya kokokanisa ba opérateur oyo bandimami.",
+   "ia_retour": "Banzela nyonso na kati ya Afrika",
+   "ia_intro": "Tya mbongo: oyo ebimi na taux ya référence ezali likolo koleka na maloba. Soki opérateur apusani na yango, kotinda ekozala na ntalo moke.",
+   "ia_montant": "Mbongo oyo batindi ({de})",
+   "ia_offres_titre": "Ntalo oyo ekomami epai ya ba opérateur",
+   "ia_offres_vide": "Kosangisa ezali kokoba: ba opérateur ya nzela oyo bazali kotalama. Ntalo na bango ekomonana awa ntango 3 kati na bango bakomami mokolo moko.",
+   "ia_histo_titre": "Mbongo ya malamu koleka oyo bazwi na mikolo 30",
+   "ia_histo_vide": "Elilingi ekomonana nsima ya mikolo mibale ya ntalo."
+  },
+  "script": {
+   "envoi": "Mbongo oyo batindi",
+   "recu": "Mbongo ya malamu koleka oyo bazwi",
+   "op": "Opérateur mpe nzela ya kofuta",
+   "cout": "Ntalo mobimba",
+   "ecart": "Bokeseni kati ya ba opérateur",
+   "nb": "Ba opérateur oyo bakomami",
+   "releve": "Ntalo ya nsuka",
+   "score": "Bapwɛ",
+   "heures": "eleki ngonga {h}",
+   "classe": "Ezali na molɔngɔ",
+   "releve_prix": "ntalo oyo ekomami",
+   "estimation": "bokanisi, engebene ntalo oyo ekomami",
+   "delai": "Ntango",
+   "envoyer": "Tala offre",
+   "cash": "mbongo na lobɔkɔ",
+   "banque": "banki",
+   "wallet": "portefeuille ya telefone"
+  },
+  "volume": "Bokanisi ya 2024: miliare {v} ya badolare na mobu",
+  "intro_meme": "Mbongo ndenge moko na bangambo mibale: mbongwana ezali te. Kaka frais ya opérateur nde ekitisaka mbongo oyo bazwi.",
+  "taux_date": "taux ya référence ya {date}",
+  "taux_meme": "Kotinda mpe kozwa na {de}, taux ya mbongwana te",
+  "pays": {
+   "BF": "Burkina Faso",
+   "NE": "Nizɛrɛ",
+   "ZA": "Afrika ya Sudi",
+   "ZW": "Zimbabwe",
+   "UG": "Uganda"
+  }
  }
 }

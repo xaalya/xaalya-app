@@ -160,5 +160,77 @@
   "guides_title": "Guías",
   "cta": "¿Su corredor no aparece? El comparador cubre 294 corredores.",
   "cta_link": "Abrir el comparador"
+ },
+ "intra": {
+  "commun": {
+   "ia_statut": "Cobertura en curso",
+   "ia_donnees": "Profesionales: índices de coste, tarifas y muestras (en francés e inglés)",
+   "ia_ref_titre": "Al tipo de referencia, antes de comisiones",
+   "ia_methode_titre": "Cómo se hace la clasificación",
+   "ia_m1": "La clasificación se basa en el importe recibido para un mismo importe enviado, nunca solo en las comisiones.",
+   "ia_m2": "Los precios se registran a mano y con fecha. Todos los operadores de un corredor se registran el mismo día. Ninguna recogida automática en los operadores.",
+   "ia_m3": "Solo entran en la clasificación los operadores con licencia y destino verificados. Se necesitan al menos 3 por corredor.",
+   "ia_m4": "Un precio registrado hace más de 72 horas sale de la clasificación.",
+   "ia_m5": "Puntuación sobre 100: diferencia entre operadores 40, coste total medio 25, número de operadores 20, actualidad del registro 15.",
+   "ia_m6": "Ningún puesto está en venta: no hay clasificación patrocinada y nunca se mezclan estimaciones con precios registrados."
+  },
+  "hub": {
+   "ia_title": "Principales corredores intraafricanos: enviar dinero de un país de África a otro",
+   "ia_desc": "Los 10 corredores intraafricanos que sigue Xaalya, clasificados por el importe realmente recibido: precios registrados a mano, con fecha, de operadores verificados.",
+   "pageName": "Intra-África",
+   "ia_h1": "Top 10 de los corredores intraafricanos",
+   "ia_intro": "De Camerún a Nigeria, de Kenia a Uganda: cuánto recibe de verdad su familiar cuando el dinero se queda en África.",
+   "ia_volc_titre": "Los corredores por los que pasa más dinero",
+   "ia_volc_conf": "Confianza B: estimación modelizada",
+   "ia_volc_sans": "También seguidos, sin volumen publicado en esta fuente y por tanto sin puesto: {liste}.",
+   "ia_volc_lire": "Confianza A: dato oficial. B: estimación de una fuente reconocida. C: dato parcial. El volumen indica por dónde circula el dinero, no qué envío es más barato.",
+   "ia_class_titre": "La clasificación por importe recibido",
+   "ia_class_vide": "Todavía no hay ningún corredor clasificado. Un corredor entra en la clasificación cuando se registran 3 operadores verificados el mismo día. Mientras tanto, estos son los corredores seguidos y su tipo de referencia.",
+   "ia_liste_titre": "Los 10 corredores seguidos",
+   "ia_liste_note": "Tipos de referencia del {date}. No es el precio de un operador: es el máximo teórico, antes de comisiones y margen de cambio.",
+   "ia_voir": "Ver el corredor",
+   "ia_vol_note": "Volúmenes: estimaciones modelizadas de 2024 del Center for Global Development, citadas por <a>Afridigest</a>. No son transferencias medidas, y el dinero enviado fuera de los circuitos oficiales está probablemente subestimado. Los corredores sin volumen no tienen estimación en esta fuente."
+  },
+  "corridor": {
+   "ia_title": "{nom}: ¿cuánto recibe su familiar? | Xaalya",
+   "ia_desc": "Enviar dinero {nom}: importe recibido al tipo de referencia y método de comparación de los operadores verificados.",
+   "ia_retour": "Todos los corredores intraafricanos",
+   "ia_intro": "Introduzca un importe: el resultado al tipo de referencia es el máximo teórico. Cuanto más se acerca un operador, menos cuesta el envío.",
+   "ia_montant": "Importe enviado ({de})",
+   "ia_offres_titre": "Precios registrados en los operadores",
+   "ia_offres_vide": "Cobertura en curso: se está verificando a los operadores de este corredor. Sus precios aparecerán aquí cuando 3 de ellos se hayan registrado el mismo día.",
+   "ia_histo_titre": "Mejor importe recibido en 30 días",
+   "ia_histo_vide": "El gráfico aparecerá a partir de dos días de registros."
+  },
+  "script": {
+   "envoi": "Importe enviado",
+   "recu": "Mejor importe recibido",
+   "op": "Operador y canal",
+   "cout": "Coste total",
+   "ecart": "Diferencia entre operadores",
+   "nb": "Operadores registrados",
+   "releve": "Último registro",
+   "score": "Puntuación",
+   "heures": "hace {h} h",
+   "classe": "Clasificado",
+   "releve_prix": "precio registrado",
+   "estimation": "estimación, proporcional al precio registrado",
+   "delai": "Plazo",
+   "envoyer": "Ver la oferta",
+   "cash": "efectivo",
+   "banque": "banco",
+   "wallet": "monedero electrónico"
+  },
+  "volume": "Volumen estimado 2024: {v} mil millones de $ al año",
+  "intro_meme": "Misma moneda en origen y destino: no hay cambio. Solo las comisiones del operador reducen el importe recibido.",
+  "taux_date": "tipo de referencia del {date}",
+  "taux_meme": "Envío y recepción en {de}, sin tipo de cambio",
+  "pays": {
+   "BF": "Burkina Faso",
+   "NE": "Níger",
+   "ZA": "Sudáfrica",
+   "ZW": "Zimbabue",
+   "UG": "Uganda"
+  }
  }
 }

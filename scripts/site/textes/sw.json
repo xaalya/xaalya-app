@@ -160,5 +160,77 @@
   "guides_title": "Miongozo",
   "cta": "Njia yako haipo kwenye orodha? Kilinganishi kinashughulikia njia 294.",
   "cta_link": "Fungua kilinganishi"
+ },
+ "intra": {
+  "commun": {
+   "ia_statut": "Ukusanyaji unaendelea",
+   "ia_donnees": "Wataalamu: viashiria vya gharama, bei na sampuli (kwa Kifaransa na Kiingereza)",
+   "ia_ref_titre": "Kwa kiwango cha marejeleo, kabla ya ada",
+   "ia_methode_titre": "Jinsi orodha inavyopangwa",
+   "ia_m1": "Orodha inategemea kiasi kinachopokelewa kwa kiasi kilekile kilichotumwa, kamwe si ada peke yake.",
+   "ia_m2": "Bei zinarekodiwa kwa mkono na kuwekewa tarehe. Watoa huduma wote wa njia moja wanarekodiwa siku ileile. Hakuna ukusanyaji wa kiotomatiki kwa watoa huduma.",
+   "ia_m3": "Ni watoa huduma ambao leseni na nchi wanakotuma vimethibitishwa tu ndio wanaoingia kwenye orodha. Wanahitajika angalau 3 kwa kila njia.",
+   "ia_m4": "Bei iliyorekodiwa zaidi ya saa 72 zilizopita inaondolewa kwenye orodha.",
+   "ia_m5": "Alama kati ya 100: tofauti kati ya watoa huduma 40, wastani wa gharama yote 25, idadi ya watoa huduma 20, upya wa rekodi 15.",
+   "ia_m6": "Hakuna nafasi inayouzwa: hakuna orodha ya kulipiwa, na makadirio hayachanganywi kamwe na bei zilizorekodiwa."
+  },
+  "hub": {
+   "ia_title": "Njia kuu za ndani ya Afrika: kutuma pesa kutoka nchi moja ya Afrika kwenda nyingine",
+   "ia_desc": "Njia 10 za ndani ya Afrika zinazofuatiliwa na Xaalya, zikipangwa kwa kiasi kinachopokelewa kweli: bei zilizorekodiwa kwa mkono, zenye tarehe, za watoa huduma waliothibitishwa.",
+   "pageName": "Ndani ya Afrika",
+   "ia_h1": "Njia 10 bora za ndani ya Afrika",
+   "ia_intro": "Kutoka Kamerun hadi Nigeria, kutoka Kenya hadi Uganda: mpendwa wako anapokea kiasi gani kweli pesa zinapobaki Afrika.",
+   "ia_volc_titre": "Njia zinazopitisha pesa nyingi zaidi",
+   "ia_volc_conf": "Uaminifu B: makadirio ya kielelezo",
+   "ia_volc_sans": "Zinafuatiliwa pia, lakini chanzo hiki hakichapishi kiasi chake, kwa hiyo hazina nafasi: {liste}.",
+   "ia_volc_lire": "Uaminifu A: takwimu rasmi. B: makadirio ya chanzo kinachotambuliwa. C: takwimu zisizo kamili. Kiasi kinaonyesha pesa zinapopita, si utumaji upi ni nafuu zaidi.",
+   "ia_class_titre": "Orodha kwa kiasi kinachopokelewa",
+   "ia_class_vide": "Bado hakuna njia iliyopangwa. Njia inaingia kwenye orodha pale watoa huduma 3 waliothibitishwa wanaporekodiwa siku ileile. Kwa sasa, hizi ndizo njia tunazofuatilia na kiwango chake cha marejeleo.",
+   "ia_liste_titre": "Njia 10 tunazofuatilia",
+   "ia_liste_note": "Viwango vya marejeleo vya {date}. Hii si bei ya mtoa huduma: ni kiwango cha juu cha kinadharia, kabla ya ada na faida ya ubadilishaji.",
+   "ia_voir": "Tazama njia",
+   "ia_vol_note": "Kiasi: makadirio ya kielelezo ya 2024 ya Center for Global Development, yaliyonukuliwa na <a>Afridigest</a>. Si utumaji uliopimwa, na pesa zinazotumwa nje ya njia rasmi huenda zimekadiriwa chini. Njia zisizo na kiasi hazina makadirio katika chanzo hiki."
+  },
+  "corridor": {
+   "ia_title": "{nom}: mpendwa wako anapokea kiasi gani? | Xaalya",
+   "ia_desc": "Kutuma pesa {nom}: kiasi kinachopokelewa kwa kiwango cha marejeleo na jinsi watoa huduma waliothibitishwa wanavyolinganishwa.",
+   "ia_retour": "Njia zote za ndani ya Afrika",
+   "ia_intro": "Weka kiasi: matokeo kwa kiwango cha marejeleo ndiyo kiwango cha juu cha kinadharia. Mtoa huduma akikikaribia zaidi, utumaji unagharimu kidogo zaidi.",
+   "ia_montant": "Kiasi kinachotumwa ({de})",
+   "ia_offres_titre": "Bei zilizorekodiwa kwa watoa huduma",
+   "ia_offres_vide": "Ukusanyaji unaendelea: watoa huduma wa njia hii wanathibitishwa. Bei zao zitaonekana hapa pale 3 kati yao watakaporekodiwa siku ileile.",
+   "ia_histo_titre": "Kiasi bora kilichopokelewa kwa siku 30",
+   "ia_histo_vide": "Mchoro utaonekana baada ya siku mbili za rekodi."
+  },
+  "script": {
+   "envoi": "Kiasi kinachotumwa",
+   "recu": "Kiasi bora kinachopokelewa",
+   "op": "Mtoa huduma na njia ya malipo",
+   "cout": "Gharama yote",
+   "ecart": "Tofauti kati ya watoa huduma",
+   "nb": "Watoa huduma waliorekodiwa",
+   "releve": "Rekodi ya mwisho",
+   "score": "Alama",
+   "heures": "saa {h} zilizopita",
+   "classe": "Imepangwa",
+   "releve_prix": "bei iliyorekodiwa",
+   "estimation": "makadirio, kwa uwiano wa bei iliyorekodiwa",
+   "delai": "Muda",
+   "envoyer": "Tazama ofa",
+   "cash": "pesa taslimu",
+   "banque": "benki",
+   "wallet": "pochi ya simu"
+  },
+  "volume": "Kiasi kinachokadiriwa 2024: dola bilioni {v} kwa mwaka",
+  "intro_meme": "Sarafu ileile pande zote mbili: hakuna ubadilishaji. Ada za mtoa huduma pekee ndizo zinazopunguza kiasi kinachopokelewa.",
+  "taux_date": "kiwango cha marejeleo cha {date}",
+  "taux_meme": "Kutuma na kupokea kwa {de}, bila kiwango cha ubadilishaji",
+  "pays": {
+   "BF": "Burkina Faso",
+   "NE": "Niger",
+   "ZA": "Afrika Kusini",
+   "ZW": "Zimbabwe",
+   "UG": "Uganda"
+  }
  }
 }

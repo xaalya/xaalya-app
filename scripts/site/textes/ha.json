@@ -161,5 +161,77 @@
   "guides_title": "Jagorori",
   "cta": "Hanyarka ba ta cikin jerin? Mai kwatantawa ya ƙunshi hanyoyi 294.",
   "cta_link": "Buɗe mai kwatantawa"
+ },
+ "intra": {
+  "commun": {
+   "ia_statut": "Ana kan tattarawa",
+   "ia_donnees": "Ƙwararru: ma'aunin kuɗi, farashi da samfura (da Faransanci da Turanci)",
+   "ia_ref_titre": "A farashin tunani, kafin kuɗin sabis",
+   "ia_methode_titre": "Yadda ake yin jerin",
+   "ia_m1": "Jerin ya dogara ne da adadin da ake karɓa don adadi ɗaya da aka aika, ba kuɗin sabis kaɗai ba.",
+   "ia_m2": "Ana rubuta farashi da hannu tare da kwanan wata. Ana rubuta duk masu bayar da sabis na hanya ɗaya a rana ɗaya. Ba a tattara komai ta na'ura daga gare su.",
+   "ia_m3": "Masu bayar da sabis da aka tabbatar da lasisinsu da ƙasar da suke aikawa ne kaɗai ke shiga jerin. Ana buƙatar aƙalla 3 a kowace hanya.",
+   "ia_m4": "Farashin da ya wuce awa 72 yana fita daga jerin.",
+   "ia_m5": "Maki cikin 100: bambanci tsakanin masu bayar da sabis 40, matsakaicin jimillar kuɗi 25, yawan masu bayar da sabis 20, sabuntar farashi 15.",
+   "ia_m6": "Ba a sayar da matsayi: babu jerin da aka biya, kuma ba a taɓa haɗa ƙiyasi da farashin da aka rubuta."
+  },
+  "hub": {
+   "ia_title": "Manyan hanyoyin cikin Afirka: aika kuɗi daga wata ƙasar Afirka zuwa wata",
+   "ia_desc": "Hanyoyi 10 na cikin Afirka da Xaalya ke bi, bisa adadin da ake karɓa da gaske: farashi da aka rubuta da hannu, da kwanan wata, na masu bayar da sabis da aka tabbatar.",
+   "pageName": "Cikin Afirka",
+   "ia_h1": "Manyan hanyoyi 10 na cikin Afirka",
+   "ia_intro": "Daga Kamaru zuwa Najeriya, daga Kenya zuwa Uganda: nawa danginka ke karɓa da gaske idan kuɗi ya zauna a Afirka.",
+   "ia_volc_titre": "Hanyoyin da kuɗi ya fi wucewa",
+   "ia_volc_conf": "Aminci B: ƙiyasin lissafi",
+   "ia_volc_sans": "Ana bin waɗannan ma, amma wannan majiya ba ta wallafa yawan kuɗinsu ba, don haka ba su da matsayi: {liste}.",
+   "ia_volc_lire": "Aminci A: bayanan hukuma. B: ƙiyasin sananniyar majiya. C: bayanai marasa cika. Yawan kuɗi yana nuna inda kuɗi ke tafiya, ba aikawar da ta fi arha ba.",
+   "ia_class_titre": "Jerin bisa adadin da ake karɓa",
+   "ia_class_vide": "Babu hanyar da ta shiga jerin tukuna. Hanya tana shiga jerin idan aka rubuta masu bayar da sabis 3 da aka tabbatar a rana ɗaya. Kafin nan, ga hanyoyin da muke bi da farashin tunaninsu.",
+   "ia_liste_titre": "Hanyoyi 10 da muke bi",
+   "ia_liste_note": "Farashin tunani na {date}. Wannan ba farashin mai bayar da sabis ba ne: shi ne mafi girman adadi a ka'ida, kafin kuɗin sabis da ribar canji.",
+   "ia_voir": "Duba hanyar",
+   "ia_vol_note": "Yawan kuɗi: ƙiyasin lissafi na 2024 na Center for Global Development, wanda <a>Afridigest</a> ya ambata. Ba aikawar da aka auna ba ne, kuma wataƙila an rage kimanta kuɗin da ake aikawa ta hanyoyin da ba na hukuma ba. Hanyoyin da ba su da adadi ba su da ƙiyasi a wannan majiya."
+  },
+  "corridor": {
+   "ia_title": "{nom}: nawa danginka ke karɓa? | Xaalya",
+   "ia_desc": "Aika kuɗi {nom}: adadin da ake karɓa a farashin tunani da yadda ake kwatanta masu bayar da sabis da aka tabbatar.",
+   "ia_retour": "Duk hanyoyin cikin Afirka",
+   "ia_intro": "Shigar da adadi: sakamakon a farashin tunani shi ne mafi girma a ka'ida. Idan mai bayar da sabis ya fi kusantarsa, aikawar ta fi arha.",
+   "ia_montant": "Adadin da aka aika ({de})",
+   "ia_offres_titre": "Farashin da aka rubuta daga masu bayar da sabis",
+   "ia_offres_vide": "Ana kan tattarawa: ana tabbatar da masu bayar da sabis na wannan hanya. Farashinsu zai bayyana a nan idan aka rubuta 3 daga cikinsu a rana ɗaya.",
+   "ia_histo_titre": "Mafi girman adadin da aka karɓa cikin kwanaki 30",
+   "ia_histo_vide": "Zanen zai bayyana bayan kwana biyu na rubuta farashi."
+  },
+  "script": {
+   "envoi": "Adadin da aka aika",
+   "recu": "Mafi girman adadin da ake karɓa",
+   "op": "Mai bayar da sabis da hanya",
+   "cout": "Jimillar kuɗi",
+   "ecart": "Bambanci tsakanin masu bayar da sabis",
+   "nb": "Masu bayar da sabis da aka rubuta",
+   "releve": "Rubutu na ƙarshe",
+   "score": "Maki",
+   "heures": "awa {h} da suka wuce",
+   "classe": "Yana cikin jerin",
+   "releve_prix": "farashin da aka rubuta",
+   "estimation": "ƙiyasi, daidai da farashin da aka rubuta",
+   "delai": "Lokaci",
+   "envoyer": "Duba tayin",
+   "cash": "kuɗi hannu",
+   "banque": "banki",
+   "wallet": "walat"
+  },
+  "volume": "Ƙiyasin 2024: dala biliyan {v} a shekara",
+  "intro_meme": "Kuɗi iri ɗaya a ɓangarorin biyu: babu canji. Kuɗin sabis kaɗai ke rage adadin da ake karɓa.",
+  "taux_date": "farashin tunani na {date}",
+  "taux_meme": "Aikawa da karɓa a {de}, ba tare da farashin canji ba",
+  "pays": {
+   "BF": "Burkina Faso",
+   "NE": "Nijar",
+   "ZA": "Afirka ta Kudu",
+   "ZW": "Zimbabwe",
+   "UG": "Uganda"
+  }
  }
 }
