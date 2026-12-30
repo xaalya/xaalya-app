@@ -160,5 +160,77 @@
   "guides_title": "Ratgeber",
   "cta": "Ihr Korridor fehlt? Der Vergleich deckt 294 Korridore ab.",
   "cta_link": "Zum Vergleich"
+ },
+ "intra": {
+  "commun": {
+   "ia_statut": "Erfassung läuft",
+   "ia_donnees": "Für Fachleute: Kostenindizes, Preise und Muster (auf Französisch und Englisch)",
+   "ia_ref_titre": "Zum Referenzkurs, vor Gebühren",
+   "ia_methode_titre": "So entsteht die Rangliste",
+   "ia_m1": "Die Rangliste richtet sich nach dem ausgezahlten Betrag bei gleichem Sendebetrag, nie allein nach den Gebühren.",
+   "ia_m2": "Die Preise werden von Hand erfasst und datiert. Alle Anbieter eines Korridors werden am selben Tag erfasst. Keine automatische Erfassung bei den Anbietern.",
+   "ia_m3": "Nur Anbieter mit geprüfter Lizenz und geprüftem Zielland kommen in die Rangliste. Pro Korridor sind mindestens 3 nötig.",
+   "ia_m4": "Ein Preis, der älter als 72 Stunden ist, fällt aus der Rangliste.",
+   "ia_m5": "Punktzahl von 100: Abstand zwischen den Anbietern 40, durchschnittliche Gesamtkosten 25, Zahl der Anbieter 20, Aktualität 15.",
+   "ia_m6": "Kein Platz ist käuflich: keine gesponserte Rangliste, und Schätzungen werden nie mit erfassten Preisen vermischt."
+  },
+  "hub": {
+   "ia_title": "Top-Korridore innerhalb Afrikas: Geld von einem afrikanischen Land ins andere senden",
+   "ia_desc": "Die 10 innerafrikanischen Korridore, die Xaalya verfolgt, sortiert nach dem wirklich ausgezahlten Betrag: von Hand erfasste, datierte Preise geprüfter Anbieter.",
+   "pageName": "Innerhalb Afrikas",
+   "ia_h1": "Top 10 der innerafrikanischen Korridore",
+   "ia_intro": "Von Kamerun nach Nigeria, von Kenia nach Uganda: was Ihre Angehörigen wirklich erhalten, wenn das Geld in Afrika bleibt.",
+   "ia_volc_titre": "Die Korridore mit dem meisten Geld",
+   "ia_volc_conf": "Vertrauen B: modellierte Schätzung",
+   "ia_volc_sans": "Ebenfalls verfolgt, in dieser Quelle ohne veröffentlichtes Volumen und daher ohne Rang: {liste}.",
+   "ia_volc_lire": "Vertrauen A: amtliche Angabe. B: Schätzung einer anerkannten Quelle. C: unvollständige Angabe. Das Volumen zeigt, wo Geld fließt, nicht welche Überweisung am günstigsten ist.",
+   "ia_class_titre": "Die Rangliste nach ausgezahltem Betrag",
+   "ia_class_vide": "Noch ist kein Korridor eingestuft. Ein Korridor kommt in die Rangliste, sobald 3 geprüfte Anbieter am selben Tag erfasst wurden. Bis dahin finden Sie hier die verfolgten Korridore und ihren Referenzkurs.",
+   "ia_liste_titre": "Die 10 verfolgten Korridore",
+   "ia_liste_note": "Referenzkurse vom {date}. Das ist kein Anbieterpreis, sondern das theoretische Maximum vor Gebühren und Wechselkursmarge.",
+   "ia_voir": "Korridor ansehen",
+   "ia_vol_note": "Volumen: modellierte Schätzungen für 2024 des Center for Global Development, zitiert von <a>Afridigest</a>. Es sind keine gemessenen Überweisungen, und Geld auf informellen Wegen ist wahrscheinlich zu niedrig erfasst. Für Korridore ohne Volumen enthält diese Quelle keine Schätzung."
+  },
+  "corridor": {
+   "ia_title": "{nom}: Wie viel erhalten Ihre Angehörigen? | Xaalya",
+   "ia_desc": "Geld senden {nom}: ausgezahlter Betrag zum Referenzkurs und wie geprüfte Anbieter verglichen werden.",
+   "ia_retour": "Alle innerafrikanischen Korridore",
+   "ia_intro": "Geben Sie einen Betrag ein: Das Ergebnis zum Referenzkurs ist das theoretische Maximum. Je näher ein Anbieter herankommt, desto weniger kostet die Überweisung.",
+   "ia_montant": "Sendebetrag ({de})",
+   "ia_offres_titre": "Bei den Anbietern erfasste Preise",
+   "ia_offres_vide": "Erfassung läuft: Die Anbieter dieses Korridors werden geprüft. Ihre Preise erscheinen hier, sobald 3 von ihnen am selben Tag erfasst wurden.",
+   "ia_histo_titre": "Höchster ausgezahlter Betrag der letzten 30 Tage",
+   "ia_histo_vide": "Die Kurve erscheint nach zwei Tagen mit erfassten Preisen."
+  },
+  "script": {
+   "envoi": "Sendebetrag",
+   "recu": "Höchster ausgezahlter Betrag",
+   "op": "Anbieter und Auszahlungsweg",
+   "cout": "Gesamtkosten",
+   "ecart": "Abstand zwischen Anbietern",
+   "nb": "Erfasste Anbieter",
+   "releve": "Zuletzt erfasst",
+   "score": "Punktzahl",
+   "heures": "vor {h} Std.",
+   "classe": "Eingestuft",
+   "releve_prix": "erfasster Preis",
+   "estimation": "Schätzung, anteilig zum erfassten Preis",
+   "delai": "Dauer",
+   "envoyer": "Zum Angebot",
+   "cash": "Bargeld",
+   "banque": "Bank",
+   "wallet": "Wallet"
+  },
+  "volume": "Geschätztes Volumen 2024: {v} Mrd. $ pro Jahr",
+  "intro_meme": "Gleiche Währung auf beiden Seiten: kein Umtausch. Nur die Gebühren des Anbieters verringern den ausgezahlten Betrag.",
+  "taux_date": "Referenzkurs vom {date}",
+  "taux_meme": "Gesendet und ausgezahlt in {de}, ohne Wechselkurs",
+  "pays": {
+   "BF": "Burkina Faso",
+   "NE": "Niger",
+   "ZA": "Südafrika",
+   "ZW": "Simbabwe",
+   "UG": "Uganda"
+  }
  }
 }

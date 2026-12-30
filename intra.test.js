@@ -57,4 +57,24 @@ describe("Page Top 10 générée", () => {
     const c = intra.CORRIDORS.find((x) => x.de === x.vers);
     expect(intra.textesCorridor(c, "fr", rates, updatedAt).ia_taux).toMatch(/sans taux de change/);
   });
+  test("chaque langue a tous les textes, sans variable oubliée", () => {
+    const langues = require("fs").readdirSync("scripts/site/textes").map((f) => f.slice(0, 2));
+    expect(langues).toHaveLength(15);
+    const pages = [(l) => intra.textesHub(l, rates, updatedAt), ...intra.CORRIDORS.map((c) => (l) => intra.textesCorridor(c, l, rates, updatedAt))];
+    for (const textes of pages) {
+      const cles = Object.keys(textes("fr")).sort();
+      for (const l of ["en", ...langues]) {
+        const T = textes(l);
+        expect([l, Object.keys(T).sort()]).toEqual([l, cles]);
+        for (const [k, v] of Object.entries(T)) {
+          expect([l, k, Boolean(v)]).toEqual([l, k, true]);
+          if (k !== "ia_j_heures") expect([l, k, v]).toEqual([l, k, expect.not.stringMatching(/[{}]|undefined|NaN/)]);
+        }
+        expect(T.ia_j_heures).toContain("{h}");
+      }
+    }
+  });
+  test("volume chinois compté en centaines de millions (亿)", () => {
+    expect(intra.textesHub("zh", rates, updatedAt).ia_v_cameroun_nigeria).toContain("14 亿");
+  });
 });

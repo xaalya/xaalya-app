@@ -161,5 +161,77 @@
   "guides_title": "Àwọn ìtọ́sọ́nà",
   "cta": "Ọ̀nà rẹ kò sí nínú àkójọ? Ẹ̀rọ àfiwé náà bo ọ̀nà 294.",
   "cta_link": "Ṣí ẹ̀rọ àfiwé"
+ },
+ "intra": {
+  "commun": {
+   "ia_statut": "Àkójọ ń lọ lọ́wọ́",
+   "ia_donnees": "Àwọn amọṣẹ́: atọ́ka iye owó, owó àti àpẹẹrẹ (ní Faransé àti Gẹ̀ẹ́sì)",
+   "ia_ref_titre": "Ní òṣùwọ̀n ìtọ́kasí, kí wọ́n tó yọ owó iṣẹ́",
+   "ia_methode_titre": "Bí a ṣe ń ṣe ìtòlẹ́sẹẹsẹ",
+   "ia_m1": "Ìtòlẹ́sẹẹsẹ dá lórí iye tí wọ́n gbà fún iye kan náà tí a fi ránṣẹ́, kì í ṣe owó iṣẹ́ nìkan.",
+   "ia_m2": "Ọwọ́ ni a fi ń kọ àwọn owó sílẹ̀ pẹ̀lú ọjọ́ wọn. Ọjọ́ kan náà ni a ń kọ gbogbo olùpèsè ọ̀nà kan. A kì í fi ẹ̀rọ kó ìwífún lọ́dọ̀ àwọn olùpèsè.",
+   "ia_m3": "Olùpèsè tí a ti ṣàyẹ̀wò ìwé àṣẹ àti orílẹ̀-èdè tí ó ń fi owó ránṣẹ́ sí nìkan ni ó ń wọ ìtòlẹ́sẹẹsẹ. Ó kéré tán 3 ni a nílò fún ọ̀nà kọ̀ọ̀kan.",
+   "ia_m4": "Owó tí a kọ ní ohun tí ó ju wákàtí 72 lọ ń jáde kúrò nínú ìtòlẹ́sẹẹsẹ.",
+   "ia_m5": "Máàkì nínú 100: ìyàtọ̀ láàárín olùpèsè 40, àròpín gbogbo iye owó 25, iye olùpèsè 20, bí àkọsílẹ̀ ṣe tuntun tó 15.",
+   "ia_m6": "A kì í ta ipò kankan: kò sí ìtòlẹ́sẹẹsẹ tí a sanwó fún, a kì í sì í da ìfojúsùn iye pọ̀ mọ́ owó tí a kọ sílẹ̀."
+  },
+  "hub": {
+   "ia_title": "Àwọn ọ̀nà pàtàkì láàárín Áfíríkà: fífi owó ránṣẹ́ láti orílẹ̀-èdè Áfíríkà kan sí òmíràn",
+   "ia_desc": "Ọ̀nà 10 láàárín Áfíríkà tí Xaalya ń tọpa, ní ìbámu pẹ̀lú iye tí wọ́n gbà gan-an: owó tí a fi ọwọ́ kọ, pẹ̀lú ọjọ́, láti ọ̀dọ̀ olùpèsè tí a ti ṣàyẹ̀wò.",
+   "pageName": "Láàárín Áfíríkà",
+   "ia_h1": "Ọ̀nà 10 tó ga jù láàárín Áfíríkà",
+   "ia_intro": "Láti Kamẹrúùnù sí Nàìjíríà, láti Kenya sí Uganda: iye tí ẹbí rẹ ń gbà gan-an nígbà tí owó bá dúró sí Áfíríkà.",
+   "ia_volc_titre": "Àwọn ọ̀nà tí owó ń gbà kọjá jù",
+   "ia_volc_conf": "Ìgbẹ́kẹ̀lé B: ìṣirò àfojúdá",
+   "ia_volc_sans": "A tún ń tọpa ìwọ̀nyí, ṣùgbọ́n orísun yìí kò tẹ iye wọn jáde, nítorí náà wọn kò ní ipò: {liste}.",
+   "ia_volc_lire": "Ìgbẹ́kẹ̀lé A: ìwífún ìjọba. B: àfojúdá orísun tí a mọ̀. C: ìwífún tí kò pé. Iye owó ń fi ibi tí owó ń lọ hàn, kì í ṣe ìfiránṣẹ́ tó dínwó jù.",
+   "ia_class_titre": "Ìtòlẹ́sẹẹsẹ ní ìbámu pẹ̀lú iye tí wọ́n gbà",
+   "ia_class_vide": "Kò tíì sí ọ̀nà kankan nínú ìtòlẹ́sẹẹsẹ. Ọ̀nà kan ń wọlé nígbà tí a bá kọ olùpèsè 3 tí a ti ṣàyẹ̀wò sílẹ̀ ní ọjọ́ kan náà. Ní báyìí, àwọn ọ̀nà tí a ń tọpa àti òṣùwọ̀n ìtọ́kasí wọn nìyí.",
+   "ia_liste_titre": "Ọ̀nà 10 tí a ń tọpa",
+   "ia_liste_note": "Òṣùwọ̀n ìtọ́kasí ti {date}. Kì í ṣe owó olùpèsè: ó jẹ́ iye tó ga jù ní àbá, kí a tó yọ owó iṣẹ́ àti èrè pàṣípààrọ̀.",
+   "ia_voir": "Wo ọ̀nà náà",
+   "ia_vol_note": "Iye owó: ìṣirò àfojúdá 2024 ti Center for Global Development, tí <a>Afridigest</a> tọ́ka sí. Wọn kì í ṣe ìfiránṣẹ́ tí a wọ̀n, ó sì ṣeé ṣe kí iye tí ó gba ọ̀nà àìjẹ́-bí-àṣẹ kéré ju bó ṣe yẹ lọ. Àwọn ọ̀nà tí kò ní iye kò ní àfojúdá nínú orísun yìí."
+  },
+  "corridor": {
+   "ia_title": "{nom}: èló ni ẹbí rẹ ń gbà? | Xaalya",
+   "ia_desc": "Fífi owó ránṣẹ́ {nom}: iye tí wọ́n gbà ní òṣùwọ̀n ìtọ́kasí àti bí a ṣe ń ṣe àfiwé olùpèsè tí a ti ṣàyẹ̀wò.",
+   "ia_retour": "Gbogbo ọ̀nà láàárín Áfíríkà",
+   "ia_intro": "Tẹ iye owó: èsì ní òṣùwọ̀n ìtọ́kasí ni iye tó ga jù ní àbá. Bí olùpèsè bá ṣe súnmọ́ ọn tó, bẹ́ẹ̀ ni ìfiránṣẹ́ ṣe dínwó tó.",
+   "ia_montant": "Iye tí a fi ránṣẹ́ ({de})",
+   "ia_offres_titre": "Owó tí a kọ sílẹ̀ lọ́dọ̀ àwọn olùpèsè",
+   "ia_offres_vide": "Àkójọ ń lọ lọ́wọ́: a ń ṣàyẹ̀wò àwọn olùpèsè ọ̀nà yìí. Owó wọn yóò hàn níbí nígbà tí a bá kọ 3 nínú wọn sílẹ̀ ní ọjọ́ kan náà.",
+   "ia_histo_titre": "Iye tó dára jù tí wọ́n gbà láàárín ọjọ́ 30",
+   "ia_histo_vide": "Àwòrán náà yóò hàn lẹ́yìn ọjọ́ méjì àkọsílẹ̀."
+  },
+  "script": {
+   "envoi": "Iye tí a fi ránṣẹ́",
+   "recu": "Iye tó dára jù tí wọ́n gbà",
+   "op": "Olùpèsè àti ọ̀nà ìsanwó",
+   "cout": "Gbogbo iye owó",
+   "ecart": "Ìyàtọ̀ láàárín olùpèsè",
+   "nb": "Olùpèsè tí a kọ sílẹ̀",
+   "releve": "Àkọsílẹ̀ tó kẹ́yìn",
+   "score": "Máàkì",
+   "heures": "wákàtí {h} sẹ́yìn",
+   "classe": "Ó wà nínú ìtòlẹ́sẹẹsẹ",
+   "releve_prix": "owó tí a kọ sílẹ̀",
+   "estimation": "àfojúdá, ní ìbámu pẹ̀lú owó tí a kọ sílẹ̀",
+   "delai": "Àkókò",
+   "envoyer": "Wo ìpèsè náà",
+   "cash": "owó lọ́wọ́",
+   "banque": "báńkì",
+   "wallet": "àpò owó orí fóònù"
+  },
+  "volume": "Àfojúdá 2024: bílíọ̀nù {v} dọ́là lọ́dún",
+  "intro_meme": "Owó kan náà ní ìhà méjèèjì: kò sí pàṣípààrọ̀. Owó iṣẹ́ olùpèsè nìkan ni ó ń dín iye tí wọ́n gbà kù.",
+  "taux_date": "òṣùwọ̀n ìtọ́kasí ti {date}",
+  "taux_meme": "Ìfiránṣẹ́ àti ìgbàwọlé ní {de}, láìsí òṣùwọ̀n pàṣípààrọ̀",
+  "pays": {
+   "BF": "Burkina Faso",
+   "NE": "Niger",
+   "ZA": "Gúúsù Áfíríkà",
+   "ZW": "Zimbabwe",
+   "UG": "Uganda"
+  }
  }
 }

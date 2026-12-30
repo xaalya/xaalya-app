@@ -160,5 +160,77 @@
   "guides_title": "Guias",
   "cta": "O seu corredor não está na lista? O comparador cobre 294 corredores.",
   "cta_link": "Abrir o comparador"
+ },
+ "intra": {
+  "commun": {
+   "ia_statut": "Cobertura em curso",
+   "ia_donnees": "Profissionais: índices de custo, preços e amostras (em francês e inglês)",
+   "ia_ref_titre": "À taxa de referência, antes das comissões",
+   "ia_methode_titre": "Como é feita a classificação",
+   "ia_m1": "A classificação baseia-se no montante recebido para um mesmo montante enviado, nunca apenas nas comissões.",
+   "ia_m2": "Os preços são registados à mão e datados. Todos os operadores de um corredor são registados no mesmo dia. Nenhuma recolha automática junto dos operadores.",
+   "ia_m3": "Só entram na classificação os operadores com licença e destino verificados. São precisos pelo menos 3 por corredor.",
+   "ia_m4": "Um preço registado há mais de 72 horas sai da classificação.",
+   "ia_m5": "Pontuação em 100: diferença entre operadores 40, custo total médio 25, número de operadores 20, atualidade do registo 15.",
+   "ia_m6": "Nenhum lugar está à venda: não há classificação patrocinada e nunca se misturam estimativas com preços registados."
+  },
+  "hub": {
+   "ia_title": "Principais corredores intra-africanos: enviar dinheiro de um país de África para outro",
+   "ia_desc": "Os 10 corredores intra-africanos seguidos pela Xaalya, classificados pelo montante realmente recebido: preços registados à mão, datados, de operadores verificados.",
+   "pageName": "Intra-África",
+   "ia_h1": "Top 10 dos corredores intra-africanos",
+   "ia_intro": "Dos Camarões à Nigéria, do Quénia ao Uganda: quanto o seu familiar recebe de facto quando o dinheiro fica em África.",
+   "ia_volc_titre": "Os corredores por onde passa mais dinheiro",
+   "ia_volc_conf": "Confiança B: estimativa modelizada",
+   "ia_volc_sans": "Também seguidos, sem volume publicado nesta fonte e por isso sem lugar: {liste}.",
+   "ia_volc_lire": "Confiança A: dado oficial. B: estimativa de uma fonte reconhecida. C: dado parcial. O volume mostra por onde circula o dinheiro, não qual envio é mais barato.",
+   "ia_class_titre": "A classificação pelo montante recebido",
+   "ia_class_vide": "Ainda não há nenhum corredor classificado. Um corredor entra na classificação quando 3 operadores verificados são registados no mesmo dia. Entretanto, eis os corredores seguidos e a sua taxa de referência.",
+   "ia_liste_titre": "Os 10 corredores seguidos",
+   "ia_liste_note": "Taxas de referência de {date}. Não é o preço de um operador: é o máximo teórico, antes das comissões e da margem de câmbio.",
+   "ia_voir": "Ver o corredor",
+   "ia_vol_note": "Volumes: estimativas modelizadas de 2024 do Center for Global Development, citadas pelo <a>Afridigest</a>. Não são transferências medidas, e o dinheiro enviado fora dos circuitos oficiais está provavelmente subestimado. Os corredores sem volume não têm estimativa nesta fonte."
+  },
+  "corridor": {
+   "ia_title": "{nom}: quanto recebe o seu familiar? | Xaalya",
+   "ia_desc": "Enviar dinheiro {nom}: montante recebido à taxa de referência e método de comparação dos operadores verificados.",
+   "ia_retour": "Todos os corredores intra-africanos",
+   "ia_intro": "Introduza um montante: o resultado à taxa de referência é o máximo teórico. Quanto mais um operador se aproxima, menos custa o envio.",
+   "ia_montant": "Montante enviado ({de})",
+   "ia_offres_titre": "Preços registados junto dos operadores",
+   "ia_offres_vide": "Cobertura em curso: os operadores deste corredor estão a ser verificados. Os seus preços aparecerão aqui quando 3 deles forem registados no mesmo dia.",
+   "ia_histo_titre": "Melhor montante recebido em 30 dias",
+   "ia_histo_vide": "O gráfico aparecerá a partir de dois dias de registos."
+  },
+  "script": {
+   "envoi": "Montante enviado",
+   "recu": "Melhor montante recebido",
+   "op": "Operador e canal",
+   "cout": "Custo total",
+   "ecart": "Diferença entre operadores",
+   "nb": "Operadores registados",
+   "releve": "Último registo",
+   "score": "Pontuação",
+   "heures": "há {h} h",
+   "classe": "Classificado",
+   "releve_prix": "preço registado",
+   "estimation": "estimativa, proporcional ao preço registado",
+   "delai": "Prazo",
+   "envoyer": "Ver a oferta",
+   "cash": "numerário",
+   "banque": "banco",
+   "wallet": "carteira digital"
+  },
+  "volume": "Volume estimado 2024: {v} mil milhões de $ por ano",
+  "intro_meme": "Mesma moeda na origem e no destino: não há câmbio. Só as comissões do operador reduzem o montante recebido.",
+  "taux_date": "taxa de referência de {date}",
+  "taux_meme": "Envio e receção em {de}, sem taxa de câmbio",
+  "pays": {
+   "BF": "Burkina Faso",
+   "NE": "Níger",
+   "ZA": "África do Sul",
+   "ZW": "Zimbabué",
+   "UG": "Uganda"
+  }
  }
 }

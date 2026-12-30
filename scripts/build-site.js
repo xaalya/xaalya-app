@@ -110,9 +110,9 @@ for (const g of guides.GUIDES) {
   generees.push("corridors");
 }
 
-// Corridors intra-africains : français et anglais.
+// Corridors intra-africains : toutes les langues ; la page de données (professionnels), en français et en anglais.
 {
-  const commun = { cleTitre: "ia_title", cleDesc: "ia_desc", languesPage: intra.LANGUES };
+  const commun = { cleTitre: "ia_title", cleDesc: "ia_desc" };
   pageGeneree({ ...commun, slug: intra.SLUG, textesDe: (lang) => intra.textesHub(lang, rates, updatedAt), main: (T) => intra.mainHub(T), jsonld: (T) => intra.jsonLdHub(T), commentaire: "Top corridors intra-africains." });
   generees.push(intra.SLUG);
   for (const c of intra.CORRIDORS) {

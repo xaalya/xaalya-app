@@ -1,4 +1,7 @@
-// scripts/site/intra.js : pages « Top corridors intra-africains » générées, en français et en anglais.
+// scripts/site/intra.js : pages « Top corridors intra-africains » générées dans les 17 langues.
+//
+// Le français et l'anglais sont écrits ici ; les autres langues, dans le bloc « intra » de
+// scripts/site/textes/<langue>.json.
 //
 // Les pages ne contiennent aucun prix d'opérateur : ceux-ci viennent d'intra-releves.json, lu et classé
 // par /intra.js. Ici : les 10 corridors suivis, le taux de référence (rates.json) et la méthode.
@@ -7,23 +10,23 @@
 "use strict";
 
 const { esc } = require("./gabarit");
+const L = require("./langues");
 
-const LANGUES = ["fr", "en"];
 const SLUG = "intra-afrique";
 
 // Volume : estimations modélisées 2024 du Center for Global Development, en milliards de dollars.
 const SOURCE_VOLUMES = "https://afridigest.com/the-25-billion-africa-sends-itself-top-intra-african-remittance-corridors/";
 const CORRIDORS = [
-  { id: "cameroun-nigeria", fr: "Cameroun → Nigeria", en: "Cameroon → Nigeria", de: "XAF", vers: "NGN", montant: 100000, volume: 1.4 },
-  { id: "nigeria-cameroun", fr: "Nigeria → Cameroun", en: "Nigeria → Cameroon", de: "NGN", vers: "XAF", montant: 200000 },
-  { id: "cote-divoire-ghana", fr: "Côte d'Ivoire → Ghana", en: "Côte d'Ivoire → Ghana", de: "XOF", vers: "GHS", montant: 100000 },
-  { id: "ghana-nigeria", fr: "Ghana → Nigeria", en: "Ghana → Nigeria", de: "GHS", vers: "NGN", montant: 2000, volume: 0.8 },
-  { id: "nigeria-ghana", fr: "Nigeria → Ghana", en: "Nigeria → Ghana", de: "NGN", vers: "GHS", montant: 200000 },
-  { id: "benin-nigeria", fr: "Bénin → Nigeria", en: "Benin → Nigeria", de: "XOF", vers: "NGN", montant: 100000, volume: 0.8 },
-  { id: "niger-nigeria", fr: "Niger → Nigeria", en: "Niger → Nigeria", de: "XOF", vers: "NGN", montant: 100000, volume: 1.5 },
-  { id: "burkina-faso-cote-divoire", fr: "Burkina Faso → Côte d'Ivoire", en: "Burkina Faso → Côte d'Ivoire", de: "XOF", vers: "XOF", montant: 100000, volume: 0.7 },
-  { id: "afrique-du-sud-zimbabwe", fr: "Afrique du Sud → Zimbabwe", en: "South Africa → Zimbabwe", de: "ZAR", vers: "USD", montant: 2000, volume: 2.3 },
-  { id: "kenya-ouganda", fr: "Kenya → Ouganda", en: "Kenya → Uganda", de: "KES", vers: "UGX", montant: 20000 },
+  { id: "cameroun-nigeria", pays: ["CM", "NG"], fr: "Cameroun → Nigeria", en: "Cameroon → Nigeria", de: "XAF", vers: "NGN", montant: 100000, volume: 1.4 },
+  { id: "nigeria-cameroun", pays: ["NG", "CM"], fr: "Nigeria → Cameroun", en: "Nigeria → Cameroon", de: "NGN", vers: "XAF", montant: 200000 },
+  { id: "cote-divoire-ghana", pays: ["CI", "GH"], fr: "Côte d'Ivoire → Ghana", en: "Côte d'Ivoire → Ghana", de: "XOF", vers: "GHS", montant: 100000 },
+  { id: "ghana-nigeria", pays: ["GH", "NG"], fr: "Ghana → Nigeria", en: "Ghana → Nigeria", de: "GHS", vers: "NGN", montant: 2000, volume: 0.8 },
+  { id: "nigeria-ghana", pays: ["NG", "GH"], fr: "Nigeria → Ghana", en: "Nigeria → Ghana", de: "NGN", vers: "GHS", montant: 200000 },
+  { id: "benin-nigeria", pays: ["BJ", "NG"], fr: "Bénin → Nigeria", en: "Benin → Nigeria", de: "XOF", vers: "NGN", montant: 100000, volume: 0.8 },
+  { id: "niger-nigeria", pays: ["NE", "NG"], fr: "Niger → Nigeria", en: "Niger → Nigeria", de: "XOF", vers: "NGN", montant: 100000, volume: 1.5 },
+  { id: "burkina-faso-cote-divoire", pays: ["BF", "CI"], fr: "Burkina Faso → Côte d'Ivoire", en: "Burkina Faso → Côte d'Ivoire", de: "XOF", vers: "XOF", montant: 100000, volume: 0.7 },
+  { id: "afrique-du-sud-zimbabwe", pays: ["ZA", "ZW"], fr: "Afrique du Sud → Zimbabwe", en: "South Africa → Zimbabwe", de: "ZAR", vers: "USD", montant: 2000, volume: 2.3 },
+  { id: "kenya-ouganda", pays: ["KE", "UG"], fr: "Kenya → Ouganda", en: "Kenya → Uganda", de: "KES", vers: "UGX", montant: 20000 },
 ];
 // Classement par volume : une seule compilation, jamais mélangée à une autre. Même volume, même rang.
 const PAR_VOLUME = CORRIDORS.filter((c) => c.volume).sort((a, b) => b.volume - a.volume);
@@ -32,14 +35,28 @@ const rangVolume = (c) => 1 + PAR_VOLUME.filter((x) => x.volume > c.volume).leng
 const slugCorridor = (c) => `${SLUG}/${c.id}`;
 const cle = (c) => c.id.replace(/-/g, "_");
 
-const nb = (lang, v, dec = 0) => new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-GB", { maximumFractionDigits: dec }).format(v);
-const dateLongue = (lang, iso) => new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
+const locale = (lang) => (lang === "en" ? "en-GB" : L.locale(lang));
+/** Nom d'un corridor : « pays → pays » dans la langue demandée. */
+function nomCorridor(c, lang) {
+  const P = L.textes(lang);
+  if (!P) return c[lang];
+  const [de, vers] = c.pays.map((code) => P.pays[code] || P.intra.pays[code]);
+  if (!de || !vers) throw new Error(`Nom de pays manquant (${lang}) pour ${c.id}`);
+  return `${de} ${P.fleche || "→"} ${vers}`;
+}
+const remplirTout = (modeles, vars, ou) => Object.fromEntries(Object.entries(modeles).map(([k, v]) => [k, L.remplir(v, vars, `(${ou}, ${k})`)]));
+
+const nb = (lang, v, dec = 0) => new Intl.NumberFormat(locale(lang), { maximumFractionDigits: dec }).format(v);
+const dateLongue = (lang, iso) => new Intl.DateTimeFormat(locale(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 
 function taux(rates, c) {
   if (!(rates[c.de] > 0) || !(rates[c.vers] > 0)) throw new Error(`Taux manquant pour ${c.id}`);
   return rates[c.vers] / rates[c.de];
 }
-const phraseReference = (lang, c, rates) => `${nb(lang, c.montant)} ${c.de} ≈ ${nb(lang, c.montant * taux(rates, c))} ${c.vers}`;
+// Dans une page en arabe, une égalité se lit quand même de gauche à droite : sans cet isolement
+// (U+2066 … U+2069), le navigateur en mélange les termes.
+const egalite = (lang, texte) => (lang === "ar" ? `\u2066${texte}\u2069` : texte);
+const phraseReference = (lang, c, rates) => egalite(lang, `${nb(lang, c.montant)} ${c.de} ≈ ${nb(lang, c.montant * taux(rates, c))} ${c.vers}`);
 
 const COMMUN = {
   fr: {
@@ -68,9 +85,40 @@ const COMMUN = {
   },
 };
 
+// Textes affichés par /intra.js quand des prix sont relevés ({h} : nombre d'heures).
+const SCRIPT = {
+  fr: { envoi: "Montant envoyé", recu: "Meilleur montant reçu", op: "Opérateur et canal", cout: "Coût total", ecart: "Écart entre opérateurs", nb: "Opérateurs relevés", releve: "Dernier relevé", score: "Score", heures: "il y a {h} h", classe: "Classé", releve_prix: "prix relevé", estimation: "estimation, au prorata du relevé", delai: "Délai", envoyer: "Voir l'offre", cash: "espèces", banque: "banque", wallet: "portefeuille" },
+  en: { envoi: "Amount sent", recu: "Best amount received", op: "Operator and channel", cout: "Total cost", ecart: "Gap between operators", nb: "Operators recorded", releve: "Last recorded", score: "Score", heures: "{h}h ago", classe: "Ranked", releve_prix: "recorded price", estimation: "estimate, pro rata to the recorded price", delai: "Delivery time", envoyer: "View offer", cash: "cash", banque: "bank", wallet: "wallet" },
+};
+const CLES_SCRIPT = Object.keys(SCRIPT.fr);
+function textesScript(lang) {
+  const S = SCRIPT[lang] || L.textes(lang).intra.script;
+  return Object.fromEntries(CLES_SCRIPT.map((k) => [`ia_j_${k}`, S[k]]));
+}
+const blocScript = (T) => `  <div id="ia-textes" hidden>${CLES_SCRIPT.map((k) => `<span data-i18n="ia_j_${k}">${esc(T[`ia_j_${k}`])}</span>`).join("")}</div>
+  <script src="/intra.js" defer></script>`;
+
+function textesParCorridor(lang, rates, phraseVolume) {
+  const T = {};
+  for (const c of CORRIDORS) {
+    T[`ia_n_${cle(c)}`] = nomCorridor(c, lang);
+    T[`ia_r_${cle(c)}`] = phraseReference(lang, c, rates);
+    if (c.volume) T[`ia_v_${cle(c)}`] = phraseVolume(c.volume);
+  }
+  return T;
+}
+
 function textesHub(lang, rates, updatedAt) {
+  const P = L.textes(lang);
+  if (P) {
+    const vars = { date: dateLongue(lang, updatedAt), liste: SANS_VOLUME.map((c) => nomCorridor(c, lang)).join(P.intra.separateur || ", ") };
+    // {v} : milliards de dollars ; {v100m} : centaines de millions (le chinois compte en 亿).
+    const volume = (v) => L.remplir(P.intra.volume, { v: nb(lang, v, 1), v100m: nb(lang, v * 10, 0) }, `(${lang}, volume)`);
+    return { ...P.intra.commun, ...textesScript(lang), ...remplirTout(P.intra.hub, vars, lang), ...textesParCorridor(lang, rates, volume) };
+  }
   const F = lang === "fr";
-  const T = {
+  return {
+    ...textesScript(lang),
     ...COMMUN[lang],
     ia_title: F ? "Top corridors intra-africains : envoyer de l'argent d'un pays d'Afrique à l'autre" : "Top intra-African corridors: sending money between African countries",
     ia_desc: F ? "Les 10 corridors intra-africains suivis par Xaalya, classés sur le montant réellement reçu : prix relevés à la main, datés, opérateurs vérifiés." : "The 10 intra-African corridors tracked by Xaalya, ranked on the amount actually received: hand-recorded, dated prices from verified operators.",
@@ -87,13 +135,8 @@ function textesHub(lang, rates, updatedAt) {
     ia_liste_note: F ? `Taux de référence du ${dateLongue(lang, updatedAt)}. Ce n'est pas un prix d'opérateur : c'est le maximum théorique, avant frais et marge de change.` : `Reference rates as of ${dateLongue(lang, updatedAt)}. This is not an operator price: it is the theoretical maximum, before fees and exchange margin.`,
     ia_voir: F ? "Voir le corridor" : "View corridor",
     ia_vol_note: F ? "Volumes : estimations modélisées 2024 du Center for Global Development, citées par <a>Afridigest</a>. Ce ne sont pas des transferts mesurés, et l'argent envoyé hors des circuits officiels y est sans doute sous-estimé. Les corridors sans volume n'ont pas d'estimation dans cette source." : "Volumes: 2024 modelled estimates from the Center for Global Development, cited by <a>Afridigest</a>. They are not recorded transfers, and informal channels are likely undercounted. Corridors without a volume have no estimate in this source.",
+    ...textesParCorridor(lang, rates, (v) => (F ? `Volume estimé 2024 : ${nb(lang, v, 1)} Md$ par an` : `Estimated 2024 volume: $${nb(lang, v, 1)}bn a year`)),
   };
-  for (const c of CORRIDORS) {
-    T[`ia_n_${cle(c)}`] = c[lang];
-    T[`ia_r_${cle(c)}`] = phraseReference(lang, c, rates);
-    if (c.volume) T[`ia_v_${cle(c)}`] = F ? `Volume estimé 2024 : ${nb(lang, c.volume, 1)} Md$ par an` : `Estimated 2024 volume: $${nb(lang, c.volume, 1)}bn a year`;
-  }
-  return T;
 }
 
 const LISTE_METHODE = (T) => `    <section class="bg-navy-900 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-4" aria-labelledby="ia-methode">
@@ -151,17 +194,31 @@ ${cartes}
     </section>
 ${LISTE_METHODE(T)}
   </main>
-  <script src="/intra.js" defer></script>`;
+${blocScript(T)}`;
 }
 
 function textesCorridor(c, lang, rates, updatedAt) {
-  const F = lang === "fr";
-  const nom = c[lang];
+  const nom = nomCorridor(c, lang);
   const memeMonnaie = c.de === c.vers;
+  const P = L.textes(lang);
+  if (P) {
+    const vars = { nom, de: c.de, date: dateLongue(lang, updatedAt) };
+    const texte = (k) => L.remplir(P.intra[k], vars, `(${lang}, ${k})`);
+    return {
+      ...P.intra.commun,
+      ...textesScript(lang),
+      ...remplirTout(P.intra.corridor, vars, lang),
+      pageName: nom,
+      ...(memeMonnaie ? { ia_intro: texte("intro_meme") } : {}),
+      ia_taux: memeMonnaie ? texte("taux_meme") : `${egalite(lang, `1 ${c.de} = ${nb(lang, taux(rates, c), 4)} ${c.vers}`)} · ${texte("taux_date")}`,
+    };
+  }
+  const F = lang === "fr";
   const introMemeMonnaie = F ? "Même monnaie au départ et à l'arrivée : aucun change. Seuls les frais de l'opérateur réduisent le montant reçu." : "Same currency on both sides: no exchange. Only the operator's fees reduce the amount received.";
   const tauxMemeMonnaie = F ? `Envoi et réception en ${c.de}, sans taux de change` : `Sent and received in ${c.de}, with no exchange rate`;
   return {
     ...COMMUN[lang],
+    ...textesScript(lang),
     ia_title: F ? `${nom} : combien reçoit votre proche ? | Xaalya` : `${nom}: how much does your loved one receive? | Xaalya`,
     ia_desc: memeMonnaie ? (F ? `Envoyer de l'argent ${nom} : même monnaie des deux côtés, montant reçu et méthode de comparaison des opérateurs vérifiés.` : `Sending money ${nom}: same currency on both sides, amount received and how verified operators are compared.`) : F ? `Envoyer de l'argent ${nom} : taux de référence ${c.de} vers ${c.vers}, montant reçu et méthode de comparaison des opérateurs vérifiés.` : `Sending money ${nom}: ${c.de} to ${c.vers} reference rate, amount received and how verified operators are compared.`,
     pageName: nom,
@@ -204,7 +261,7 @@ function mainCorridor(c, T, rates) {
     </section>
 ${LISTE_METHODE(T)}
   </main>
-  <script src="/intra.js" defer></script>`;
+${blocScript(T)}`;
 }
 
 function jsonLd(etapes) {
@@ -227,4 +284,4 @@ const jsonLdHub = (T) => [
 ];
 const jsonLdCorridor = (c, T) => jsonLd([["Xaalya", ""], ["Intra-Afrique", SLUG], [T.pageName, slugCorridor(c)]]);
 
-module.exports = { LANGUES, SLUG, CORRIDORS, PAR_VOLUME, rangVolume, slugCorridor, taux, textesHub, mainHub, jsonLdHub, textesCorridor, mainCorridor, jsonLdCorridor };
+module.exports = { SLUG, CORRIDORS, PAR_VOLUME, nomCorridor, rangVolume, slugCorridor, taux, textesHub, mainHub, jsonLdHub, textesCorridor, mainCorridor, jsonLdCorridor };
