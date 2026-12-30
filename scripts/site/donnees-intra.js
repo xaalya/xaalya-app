@@ -165,7 +165,7 @@ ${lignes.join("\n")}
       <p><a href="/${HUB}.html" class="text-sm font-semibold text-emerald-400 hover:underline"><span aria-hidden="true">←</span> ${t("retour")}</a></p>
       ${t("h1", "h1", "text-3xl sm:text-4xl font-extrabold text-white tracking-tight")}
       ${t("intro", "p", "text-navy-200 max-w-3xl")}
-      <div class="clair border border-navy-800 rounded-2xl p-5 space-y-1">
+      <div class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 space-y-1">
         ${t("bientot", "p", "font-bold text-white")}
         ${t("bientot_txt", "p", "text-navy-200")}
       </div>
@@ -177,7 +177,7 @@ ${lignes.join("\n")}
 ${fiches}
       </div>
     </section>
-    <section id="tarifs" class="clair border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-6" aria-labelledby="di-tarifs">
+    <section id="tarifs" class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-6" aria-labelledby="di-tarifs">
       <div class="space-y-1">
         ${t("tarifs", "h2", "text-2xl font-bold text-white").replace("<h2 ", '<h2 id="di-tarifs" ')}
         ${t("tarifs_txt", "p", "text-navy-200")}
@@ -192,7 +192,7 @@ ${table("formules", ["c_inclus", "c_formule", "c_perimetre", "c_prix", "c_cible"
     <section id="demande" class="w-full max-w-3xl mx-auto space-y-4" aria-labelledby="di-demande">
       ${t("demande", "h2", "text-2xl font-bold text-white").replace("<h2 ", '<h2 id="di-demande" ')}
       ${t("demande_txt", "p", "text-navy-200")}
-      <form id="contact-form" class="clair lueur rounded-3xl p-5 sm:p-8 space-y-5" novalidate>
+      <form id="contact-form" class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 sm:p-8 space-y-5" novalidate>
         <div class="grid sm:grid-cols-2 gap-5">
           ${liste("di-type", "f_type", ["prevenir", "echantillon", "devis"].map((v) => option(v, `t_${v}`)))}
           ${liste("di-produit", "f_produit", [...Object.keys(PRODUITS).map((p) => option(p, `${p}_nom`)), ...FORMULES.map((f) => option(f.id, `nom_${cle(f.id)}`))])}

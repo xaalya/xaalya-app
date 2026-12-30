@@ -17,8 +17,6 @@ const L = require("./langues");
 const PEG_EUR = { XOF: 655.957, XAF: 655.957 };
 const MONTANTS = [100, 200, 500, 1000];
 const COUTS = [0, 1, 3, 5, 8];
-const ILLUSTRE = 2; // montant (500) et coût (3 %) de la comparaison en barres, réglable ensuite au curseur
-const COUT_ILLUSTRE = 2;
 const RPW = {
   url: "https://remittanceprices.worldbank.org/sites/default/files/rpw_main_report_and_annex_q125_1_0.pdf",
   ssa: 8.78,
@@ -267,8 +265,7 @@ function esc(s) {
 }
 
 /** Contenu HTML (balise <main>) d'une page corridor, en français, avec les clés data-i18n. */
-function mainCorridor(c, T, { devise, taux }) {
-  const recuSansCout = Number((MONTANTS[ILLUSTRE] * taux).toFixed(4));
+function mainCorridor(c, T, { devise }) {
   const k = (cle, balise = "span", attrs = "") => `<${balise} data-i18n="${cle}"${attrs ? " " + attrs : ""}>${T[cle]}</${balise}>`;
   const lignes = MONTANTS.map((m, i) => {
     const cellules = COUTS.map((_, j) => `<td class="py-3 px-4 text-right tabular-nums ${j === 0 ? "font-bold text-white" : "text-navy-200"}" data-i18n="cp_v_${i}_${j}">${T[`cp_v_${i}_${j}`]}</td>`).join("");
@@ -291,35 +288,22 @@ function mainCorridor(c, T, { devise, taux }) {
       </ol>
     </nav>
 
-    <section class="grid lg:grid-cols-2 gap-x-12 gap-y-8 items-center pb-4">
-      <div class="space-y-5">
-        <h1 data-i18n="cp_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">${esc(T.cp_h1)}</h1>
-        <p data-i18n="cp_intro" class="text-emerald-400 font-semibold max-w-2xl">${esc(T.cp_intro)}</p>
-        <a href="${comparateur}" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-emerald-500 text-navy-950 hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"><span data-i18n="cp_cta_btn">${esc(T.cp_cta_btn)}</span> <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="clair lueur rounded-3xl p-5 sm:p-7 space-y-4">
-        <div class="space-y-1">
-          <h2 id="cp-rate-title" data-i18n="cp_rate_title" class="text-sm font-semibold uppercase tracking-wider text-navy-400">${T.cp_rate_title}</h2>
-          <p data-i18n="cp_rate_value" class="text-3xl font-black text-white tabular-nums">${esc(T.cp_rate_value)}</p>
-          <p class="text-sm text-navy-300"><span data-i18n="cp_rate_kind">${esc(T.cp_rate_kind)}</span> <span data-i18n="cp_rate_date">${esc(T.cp_rate_date)}</span></p>
-        </div>
-        <div class="border-t border-navy-800 pt-4 space-y-3" data-barres-corridor data-recu="${recuSansCout}">
-          <p id="cp-barres" class="font-bold text-white"><span data-i18n="cp_th_amount">${T.cp_th_amount}</span> <span data-i18n="cp_amt_${ILLUSTRE}">${T[`cp_amt_${ILLUSTRE}`]}</span></p>
-          <ul class="barres-corridor space-y-3 tabular-nums">
-            <li><span class="flex flex-wrap justify-between gap-x-4">${k("cp_th_c0")}<strong><span data-i18n="cp_v_${ILLUSTRE}_0">${T[`cp_v_${ILLUSTRE}_0`]}</span> ${c.dst}</strong></span><span aria-hidden="true"><span style="width:100%"></span></span></li>
-            <li><span class="flex flex-wrap justify-between gap-x-4">${k(`cp_th_c${COUT_ILLUSTRE}`, "span", "data-barre-cout")}<strong><span data-i18n="cp_v_${ILLUSTRE}_${COUT_ILLUSTRE}" data-barre-recu>${T[`cp_v_${ILLUSTRE}_${COUT_ILLUSTRE}`]}</span> ${c.dst}</strong></span><span aria-hidden="true"><span data-barre style="width:${100 - COUTS[COUT_ILLUSTRE]}%"></span></span></li>
-          </ul>
-          <p class="font-bold" style="color:#a34208" data-barre-perdu hidden></p>
-          <input type="range" min="0" max="8" step="0.1" value="${COUTS[COUT_ILLUSTRE]}" aria-labelledby="cp-barres" class="w-full h-11 cursor-pointer" style="accent-color:#047857" hidden>
-        </div>
-        <p data-i18n="cp_currency" class="text-sm text-navy-300 leading-relaxed">${esc(T.cp_currency)}</p>
-      </div>
+    <section class="text-center space-y-3">
+      <h1 data-i18n="cp_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">${esc(T.cp_h1)}</h1>
+      <p data-i18n="cp_intro" class="text-emerald-400 font-semibold max-w-2xl mx-auto text-sm sm:text-base">${esc(T.cp_intro)}</p>
     </section>
 
-    <section class="clair bande space-y-4" aria-labelledby="cp-table-title">
-      <h2 id="cp-table-title" data-i18n="cp_table_title" class="text-2xl font-bold text-white">${esc(T.cp_table_title)}</h2>
+    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl shadow-xl space-y-3" aria-labelledby="cp-rate-title">
+      <h2 id="cp-rate-title" data-i18n="cp_rate_title" class="text-sm font-semibold uppercase tracking-wider text-navy-400">${T.cp_rate_title}</h2>
+      <p data-i18n="cp_rate_value" class="text-3xl sm:text-4xl font-black text-white tabular-nums">${esc(T.cp_rate_value)}</p>
+      <p class="text-sm text-navy-300"><span data-i18n="cp_rate_kind">${esc(T.cp_rate_kind)}</span> <span data-i18n="cp_rate_date">${esc(T.cp_rate_date)}</span></p>
+      <p data-i18n="cp_currency" class="text-sm text-navy-300 leading-relaxed">${esc(T.cp_currency)}</p>
+    </section>
+
+    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl shadow-xl space-y-4" aria-labelledby="cp-table-title">
+      <h2 id="cp-table-title" data-i18n="cp_table_title" class="text-xl font-bold text-white">${esc(T.cp_table_title)}</h2>
       <p data-i18n="cp_table_sub" class="text-sm text-navy-400">${esc(T.cp_table_sub)}</p>
-      <div class="overflow-x-auto bg-navy-900 border border-navy-800 rounded-2xl">
+      <div class="overflow-x-auto">
         <table class="w-full border-collapse text-sm">
           <thead>
             <tr class="border-b border-navy-800 text-navy-400 text-xs uppercase"><th scope="col" class="py-3 px-4 text-left" data-i18n="cp_th_amount">${T.cp_th_amount}</th>${entetes}</tr>
@@ -333,7 +317,7 @@ ${lignes}
       <p data-i18n="cp_rpw" class="text-xs text-navy-400 leading-relaxed">${T.cp_rpw.replace("<a>", `<a href="${RPW.url}" class="text-emerald-400 hover:underline" rel="noopener" target="_blank">`)}</p>
     </section>
 
-    <section class="revele space-y-4" aria-labelledby="cp-margin-title">
+    <section class="space-y-4" aria-labelledby="cp-margin-title">
       <h2 id="cp-margin-title" data-i18n="cp_margin_title" class="text-2xl font-bold text-white">${esc(T.cp_margin_title)}</h2>
       <div class="bg-navy-900 border border-navy-800 rounded-2xl p-6 text-navy-300 text-sm leading-relaxed space-y-3">
         <p data-i18n="cp_margin_p1">${esc(T.cp_margin_p1)}</p>
@@ -341,7 +325,7 @@ ${lignes}
       </div>
     </section>
 
-    <section class="revele space-y-4" aria-labelledby="cp-check-title">
+    <section class="space-y-4" aria-labelledby="cp-check-title">
       <h2 id="cp-check-title" data-i18n="cp_check_title" class="text-2xl font-bold text-white">${esc(T.cp_check_title)}</h2>
       <ul class="bg-navy-900 border border-navy-800 rounded-2xl p-6 text-navy-300 text-sm leading-relaxed space-y-2 list-disc pl-10">
         ${k("cp_check_1", "li")}

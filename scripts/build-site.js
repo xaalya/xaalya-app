@@ -115,7 +115,7 @@ for (const g of guides.GUIDES) {
   const commun = { cleTitre: "ia_title", cleDesc: "ia_desc", languesPage: intra.LANGUES };
   pageGeneree({ ...commun, slug: intra.SLUG, textesDe: (lang) => intra.textesHub(lang, rates, updatedAt), main: (T) => intra.mainHub(T), jsonld: (T) => intra.jsonLdHub(T), commentaire: "Top corridors intra-africains." });
   generees.push(intra.SLUG);
-  for (const c of intra.CORRIDORS.filter((x) => x.page)) {
+  for (const c of intra.CORRIDORS) {
     pageGeneree({ ...commun, slug: intra.slugCorridor(c), textesDe: (lang) => intra.textesCorridor(c, lang, rates, updatedAt), main: (T) => intra.mainCorridor(c, T, rates), jsonld: (T) => intra.jsonLdCorridor(c, T), commentaire: `Corridor intra-africain ${c.fr}.` });
     generees.push(intra.slugCorridor(c));
   }

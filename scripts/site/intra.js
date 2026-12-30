@@ -14,10 +14,10 @@ const SLUG = "intra-afrique";
 // Volume : estimations modélisées 2024 du Center for Global Development, en milliards de dollars.
 const SOURCE_VOLUMES = "https://afridigest.com/the-25-billion-africa-sends-itself-top-intra-african-remittance-corridors/";
 const CORRIDORS = [
-  { id: "cameroun-nigeria", fr: "Cameroun → Nigeria", en: "Cameroon → Nigeria", de: "XAF", vers: "NGN", montant: 100000, volume: 1.4, page: true },
-  { id: "nigeria-cameroun", fr: "Nigeria → Cameroun", en: "Nigeria → Cameroon", de: "NGN", vers: "XAF", montant: 200000, page: true },
-  { id: "cote-divoire-ghana", fr: "Côte d'Ivoire → Ghana", en: "Côte d'Ivoire → Ghana", de: "XOF", vers: "GHS", montant: 100000, page: true },
-  { id: "ghana-nigeria", fr: "Ghana → Nigeria", en: "Ghana → Nigeria", de: "GHS", vers: "NGN", montant: 2000, volume: 0.8, page: true },
+  { id: "cameroun-nigeria", fr: "Cameroun → Nigeria", en: "Cameroon → Nigeria", de: "XAF", vers: "NGN", montant: 100000, volume: 1.4 },
+  { id: "nigeria-cameroun", fr: "Nigeria → Cameroun", en: "Nigeria → Cameroon", de: "NGN", vers: "XAF", montant: 200000 },
+  { id: "cote-divoire-ghana", fr: "Côte d'Ivoire → Ghana", en: "Côte d'Ivoire → Ghana", de: "XOF", vers: "GHS", montant: 100000 },
+  { id: "ghana-nigeria", fr: "Ghana → Nigeria", en: "Ghana → Nigeria", de: "GHS", vers: "NGN", montant: 2000, volume: 0.8 },
   { id: "nigeria-ghana", fr: "Nigeria → Ghana", en: "Nigeria → Ghana", de: "NGN", vers: "GHS", montant: 200000 },
   { id: "benin-nigeria", fr: "Bénin → Nigeria", en: "Benin → Nigeria", de: "XOF", vers: "NGN", montant: 100000, volume: 0.8 },
   { id: "niger-nigeria", fr: "Niger → Nigeria", en: "Niger → Nigeria", de: "XOF", vers: "NGN", montant: 100000, volume: 1.5 },
@@ -25,6 +25,10 @@ const CORRIDORS = [
   { id: "afrique-du-sud-zimbabwe", fr: "Afrique du Sud → Zimbabwe", en: "South Africa → Zimbabwe", de: "ZAR", vers: "USD", montant: 2000, volume: 2.3 },
   { id: "kenya-ouganda", fr: "Kenya → Ouganda", en: "Kenya → Uganda", de: "KES", vers: "UGX", montant: 20000 },
 ];
+// Classement par volume : une seule compilation, jamais mélangée à une autre. Même volume, même rang.
+const PAR_VOLUME = CORRIDORS.filter((c) => c.volume).sort((a, b) => b.volume - a.volume);
+const SANS_VOLUME = CORRIDORS.filter((c) => !c.volume);
+const rangVolume = (c) => 1 + PAR_VOLUME.filter((x) => x.volume > c.volume).length;
 const slugCorridor = (c) => `${SLUG}/${c.id}`;
 const cle = (c) => c.id.replace(/-/g, "_");
 
@@ -73,7 +77,11 @@ function textesHub(lang, rates, updatedAt) {
     pageName: F ? "Intra-Afrique" : "Intra-Africa",
     ia_h1: F ? "Top 10 des corridors intra-africains" : "Top 10 intra-African corridors",
     ia_intro: F ? "Du Cameroun au Nigeria, du Kenya à l'Ouganda : combien votre proche reçoit vraiment quand l'argent reste en Afrique." : "From Cameroon to Nigeria, from Kenya to Uganda: how much your loved one really receives when money stays in Africa.",
-    ia_class_titre: F ? "Le classement" : "The ranking",
+    ia_volc_titre: F ? "Les corridors où passe le plus d'argent" : "The corridors that carry the most money",
+    ia_volc_conf: F ? "Confiance B : estimation modélisée" : "Confidence B: modelled estimate",
+    ia_volc_sans: F ? `Suivis aussi, sans volume publié dans cette source, donc sans rang : ${SANS_VOLUME.map((c) => c.fr).join(", ")}.` : `Also tracked, with no volume published in this source and therefore unranked: ${SANS_VOLUME.map((c) => c.en).join(", ")}.`,
+    ia_volc_lire: F ? "Confiance A : donnée officielle. B : estimation d'une source reconnue. C : donnée partielle. Le volume dit où l'argent circule, pas quel envoi coûte le moins cher." : "Confidence A: official data. B: estimate from a recognised source. C: partial data. Volume shows where money flows, not which transfer is cheapest.",
+    ia_class_titre: F ? "Le classement sur le montant reçu" : "The ranking on amount received",
     ia_class_vide: F ? "Aucun corridor n'est encore classé. Un corridor entre au classement dès que 3 opérateurs vérifiés ont été relevés le même jour. En attendant, voici les corridors suivis et leur taux de référence." : "No corridor is ranked yet. A corridor enters the ranking once 3 verified operators have been recorded on the same day. Meanwhile, here are the corridors we track and their reference rate.",
     ia_liste_titre: F ? "Les 10 corridors suivis" : "The 10 corridors we track",
     ia_liste_note: F ? `Taux de référence du ${dateLongue(lang, updatedAt)}. Ce n'est pas un prix d'opérateur : c'est le maximum théorique, avant frais et marge de change.` : `Reference rates as of ${dateLongue(lang, updatedAt)}. This is not an operator price: it is the theoretical maximum, before fees and exchange margin.`,
@@ -88,7 +96,7 @@ function textesHub(lang, rates, updatedAt) {
   return T;
 }
 
-const LISTE_METHODE = (T) => `    <section class="clair bande space-y-4" aria-labelledby="ia-methode">
+const LISTE_METHODE = (T) => `    <section class="bg-navy-900 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-4" aria-labelledby="ia-methode">
       <h2 id="ia-methode" data-i18n="ia_methode_titre" class="text-2xl font-bold text-white">${esc(T.ia_methode_titre)}</h2>
       <ul class="list-disc pl-5 space-y-2 text-navy-200 max-w-3xl">
 ${[1, 2, 3, 4, 5, 6].map((i) => `        <li data-i18n="ia_m${i}">${esc(T[`ia_m${i}`])}</li>`).join("\n")}
@@ -97,6 +105,14 @@ ${[1, 2, 3, 4, 5, 6].map((i) => `        <li data-i18n="ia_m${i}">${esc(T[`ia_m$
     </section>`;
 
 function mainHub(T) {
+  const volumes = PAR_VOLUME.map((c) => {
+    const k = cle(c);
+    return `        <li value="${rangVolume(c)}" class="bg-navy-900/80 border border-navy-800 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-3 items-center gap-4">
+          <p class="font-bold text-white"><span class="text-emerald-400 tabular-nums">${rangVolume(c)}.</span> <a href="/${slugCorridor(c)}.html" class="hover:underline" data-i18n="ia_n_${k}">${esc(T[`ia_n_${k}`])}</a></p>
+          <p data-i18n="ia_v_${k}" class="text-sm text-navy-200 tabular-nums">${esc(T[`ia_v_${k}`])}</p>
+          <p data-i18n="ia_volc_conf" class="text-xs text-navy-300">${esc(T.ia_volc_conf)}</p>
+        </li>`;
+  }).join("\n");
   const cartes = CORRIDORS.map((c) => {
     const k = cle(c);
     return `        <li data-corridor-intra="${c.id}" data-envoi="${c.de}" data-reception="${c.vers}" class="flex flex-col gap-2 bg-navy-900/80 border border-navy-800 rounded-2xl p-5">
@@ -104,13 +120,23 @@ function mainHub(T) {
           <p data-i18n="ia_r_${k}" class="text-sm text-navy-200 tabular-nums">${esc(T[`ia_r_${k}`])}</p>
 ${c.volume ? `          <p data-i18n="ia_v_${k}" class="text-xs text-navy-300">${esc(T[`ia_v_${k}`])}</p>\n` : ""}          <div class="mt-auto pt-2 flex flex-wrap items-center justify-between gap-3">
             <span data-statut data-i18n="ia_statut" class="text-xs font-semibold px-2 py-0.5 rounded border bg-navy-950 border-navy-700 text-navy-200">${esc(T.ia_statut)}</span>
-${c.page ? `            <a href="/${slugCorridor(c)}.html" class="text-sm font-semibold text-emerald-400 hover:underline"><span data-i18n="ia_voir">${esc(T.ia_voir)}</span><span class="sr-only" data-i18n="ia_n_${k}">${esc(T[`ia_n_${k}`])}</span> <span aria-hidden="true">→</span></a>\n` : ""}          </div>
+            <a href="/${slugCorridor(c)}.html" class="text-sm font-semibold text-emerald-400 hover:underline"><span data-i18n="ia_voir">${esc(T.ia_voir)}</span><span class="sr-only" data-i18n="ia_n_${k}">${esc(T[`ia_n_${k}`])}</span> <span aria-hidden="true">→</span></a>
+          </div>
         </li>`;
   }).join("\n");
   return `  <main class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 space-y-10 flex-grow">
     <section class="text-center space-y-3">
       <h1 data-i18n="ia_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">${esc(T.ia_h1)}</h1>
       <p data-i18n="ia_intro" class="text-navy-200 max-w-2xl mx-auto">${esc(T.ia_intro)}</p>
+    </section>
+    <section class="space-y-4" aria-labelledby="ia-volumes">
+      <h2 id="ia-volumes" data-i18n="ia_volc_titre" class="text-2xl font-bold text-white">${esc(T.ia_volc_titre)}</h2>
+      <p data-i18n="ia_volc_lire" class="text-sm text-navy-300 max-w-3xl">${esc(T.ia_volc_lire)}</p>
+      <ol class="space-y-3">
+${volumes}
+      </ol>
+      <p data-i18n="ia_volc_sans" class="text-sm text-navy-200 max-w-3xl">${esc(T.ia_volc_sans)}</p>
+      <p data-i18n="ia_vol_note" class="text-xs text-navy-300 max-w-3xl">${T.ia_vol_note.replace("<a>", `<a href="${SOURCE_VOLUMES}" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">`)}</p>
     </section>
     <section class="space-y-4" aria-labelledby="ia-class">
       <h2 id="ia-class" data-i18n="ia_class_titre" class="text-2xl font-bold text-white">${esc(T.ia_class_titre)}</h2>
@@ -122,7 +148,6 @@ ${c.page ? `            <a href="/${slugCorridor(c)}.html" class="text-sm font-s
       <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 ${cartes}
       </ul>
-      <p data-i18n="ia_vol_note" class="text-xs text-navy-300 max-w-3xl">${T.ia_vol_note.replace("<a>", `<a href="${SOURCE_VOLUMES}" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">`)}</p>
     </section>
 ${LISTE_METHODE(T)}
   </main>
@@ -132,15 +157,18 @@ ${LISTE_METHODE(T)}
 function textesCorridor(c, lang, rates, updatedAt) {
   const F = lang === "fr";
   const nom = c[lang];
+  const memeMonnaie = c.de === c.vers;
+  const introMemeMonnaie = F ? "Même monnaie au départ et à l'arrivée : aucun change. Seuls les frais de l'opérateur réduisent le montant reçu." : "Same currency on both sides: no exchange. Only the operator's fees reduce the amount received.";
+  const tauxMemeMonnaie = F ? `Envoi et réception en ${c.de}, sans taux de change` : `Sent and received in ${c.de}, with no exchange rate`;
   return {
     ...COMMUN[lang],
     ia_title: F ? `${nom} : combien reçoit votre proche ? | Xaalya` : `${nom}: how much does your loved one receive? | Xaalya`,
-    ia_desc: F ? `Envoyer de l'argent ${nom} : taux de référence ${c.de} vers ${c.vers}, montant reçu et méthode de comparaison des opérateurs vérifiés.` : `Sending money ${nom}: ${c.de} to ${c.vers} reference rate, amount received and how verified operators are compared.`,
+    ia_desc: memeMonnaie ? (F ? `Envoyer de l'argent ${nom} : même monnaie des deux côtés, montant reçu et méthode de comparaison des opérateurs vérifiés.` : `Sending money ${nom}: same currency on both sides, amount received and how verified operators are compared.`) : F ? `Envoyer de l'argent ${nom} : taux de référence ${c.de} vers ${c.vers}, montant reçu et méthode de comparaison des opérateurs vérifiés.` : `Sending money ${nom}: ${c.de} to ${c.vers} reference rate, amount received and how verified operators are compared.`,
     pageName: nom,
     ia_retour: F ? "Tous les corridors intra-africains" : "All intra-African corridors",
-    ia_intro: F ? "Entrez un montant : le résultat au taux de référence est le maximum théorique. Plus un opérateur s'en approche, moins l'envoi coûte." : "Enter an amount: the result at the reference rate is the theoretical maximum. The closer an operator gets to it, the less the transfer costs.",
+    ia_intro: memeMonnaie ? introMemeMonnaie : F ? "Entrez un montant : le résultat au taux de référence est le maximum théorique. Plus un opérateur s'en approche, moins l'envoi coûte." : "Enter an amount: the result at the reference rate is the theoretical maximum. The closer an operator gets to it, the less the transfer costs.",
     ia_montant: F ? `Montant envoyé (${c.de})` : `Amount sent (${c.de})`,
-    ia_taux: F ? `1 ${c.de} = ${nb(lang, taux(rates, c), 4)} ${c.vers}, taux de référence du ${dateLongue(lang, updatedAt)}` : `1 ${c.de} = ${nb(lang, taux(rates, c), 4)} ${c.vers}, reference rate as of ${dateLongue(lang, updatedAt)}`,
+    ia_taux: memeMonnaie ? tauxMemeMonnaie : F ? `1 ${c.de} = ${nb(lang, taux(rates, c), 4)} ${c.vers}, taux de référence du ${dateLongue(lang, updatedAt)}` : `1 ${c.de} = ${nb(lang, taux(rates, c), 4)} ${c.vers}, reference rate as of ${dateLongue(lang, updatedAt)}`,
     ia_offres_titre: F ? "Prix relevés chez les opérateurs" : "Prices recorded from operators",
     ia_offres_vide: F ? "Couverture en cours : les opérateurs de ce corridor sont en cours de vérification. Leurs prix s'afficheront ici dès que 3 d'entre eux auront été relevés le même jour." : "Coverage in progress: operators in this corridor are being verified. Their prices will appear here once 3 of them have been recorded on the same day.",
     ia_histo_titre: F ? "Meilleur montant reçu sur 30 jours" : "Best amount received over 30 days",
@@ -155,10 +183,10 @@ function mainCorridor(c, T, rates) {
       <h1 data-i18n="pageName" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">${esc(T.pageName)}</h1>
       <p data-i18n="ia_intro" class="text-navy-200 max-w-2xl">${esc(T.ia_intro)}</p>
     </section>
-    <section id="ia-fiche" data-corridor-intra="${c.id}" data-taux="${taux(rates, c)}" data-reception="${c.vers}" class="clair border border-navy-800 rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <section id="ia-fiche" data-corridor-intra="${c.id}" data-taux="${taux(rates, c)}" data-reception="${c.vers}" class="bg-navy-900/90 border border-navy-800 rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
       <div class="space-y-2">
         <label for="ia-montant" data-i18n="ia_montant" class="block text-sm font-semibold text-navy-200">${esc(T.ia_montant)}</label>
-        <input id="ia-montant" type="number" inputmode="decimal" min="1" step="any" value="${c.montant}" class="w-full border rounded-xl px-4 py-3 text-lg font-bold">
+        <input id="ia-montant" type="number" inputmode="decimal" min="1" step="any" value="${c.montant}" class="w-full bg-navy-950 border border-navy-700 text-white rounded-xl px-4 py-3 text-lg font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
       </div>
       <div class="space-y-2">
         <p data-i18n="ia_ref_titre" class="text-sm font-semibold text-navy-200">${esc(T.ia_ref_titre)}</p>
@@ -186,7 +214,17 @@ function jsonLd(etapes) {
     itemListElement: etapes.map(([name, chemin], i) => ({ "@type": "ListItem", position: i + 1, name, item: `https://xaalya.com/${chemin}` })),
   }];
 }
-const jsonLdHub = (T) => jsonLd([["Xaalya", ""], [T.ia_h1, SLUG]]);
+const jsonLdHub = (T) => [
+  ...jsonLd([["Xaalya", ""], [T.ia_h1, SLUG]]),
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: T.ia_liste_titre,
+    itemListOrder: "https://schema.org/ItemListUnordered",
+    numberOfItems: CORRIDORS.length,
+    itemListElement: CORRIDORS.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: T[`ia_n_${cle(c)}`], url: `https://xaalya.com/${slugCorridor(c)}` })),
+  },
+];
 const jsonLdCorridor = (c, T) => jsonLd([["Xaalya", ""], ["Intra-Afrique", SLUG], [T.pageName, slugCorridor(c)]]);
 
-module.exports = { LANGUES, SLUG, CORRIDORS, slugCorridor, taux, textesHub, mainHub, jsonLdHub, textesCorridor, mainCorridor, jsonLdCorridor };
+module.exports = { LANGUES, SLUG, CORRIDORS, PAR_VOLUME, rangVolume, slugCorridor, taux, textesHub, mainHub, jsonLdHub, textesCorridor, mainCorridor, jsonLdCorridor };
