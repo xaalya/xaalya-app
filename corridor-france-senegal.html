@@ -58,23 +58,10 @@
     <nav id="main-menu" aria-label="Menu principal" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
         <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
         <li><a href="/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparateur</a></li>
-        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">Corridors</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg></button>
-          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
-            <li><a href="/corridor-france-senegal.html" data-i18n="navC1">France → Sénégal</a></li>
-            <li><a href="/corridor-france-cote-divoire.html" data-i18n="navC2">France → Côte d'Ivoire</a></li>
-            <li><a href="/corridor-france-mali.html" data-i18n="navC3">France → Mali</a></li>
-            <li><a href="/corridor-france-cameroun.html" data-i18n="navC4">France → Cameroun</a></li>
-            <li><a href="/corridor-royaume-uni-nigeria.html" data-i18n="navC5">Royaume-Uni → Nigeria</a></li>
-            <li><a href="/corridor-etats-unis-kenya.html" data-i18n="navC6">États-Unis → Kenya</a></li>
-            <li><a href="/corridors.html" data-i18n="navAllCorridors">Tous les corridors</a></li>
-            <li><a href="/intra-afrique.html" data-i18n="navIntra">Top 10 intra-Afrique</a></li>
-          </ul></li>
+        <li class="xl:hidden 2xl:block"><a href="/intra-afrique.html" data-i18n="navIntra" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Corridors intra-africains</a></li>
         <li><a href="/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Notre modèle</a></li>
-        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">Produits</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg></button>
-          <ul id="dd-produits" class="nav-dd-liste">
-            <li><a href="/store.html">xaalyaStore</a></li>
-            <li><a href="/data-pro.html">xaalyaData</a></li>
-          </ul></li>
+        <li><a href="/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
+        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
         <li><a href="/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partenaires</a></li>
         <li><a href="/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
         <li><a href="/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Contact</a></li>
@@ -132,35 +119,22 @@
       </ol>
     </nav>
 
-    <section class="grid lg:grid-cols-2 gap-x-12 gap-y-8 items-center pb-4">
-      <div class="space-y-5">
-        <h1 data-i18n="cp_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Envoyer de l'argent de France vers le Sénégal</h1>
-        <p data-i18n="cp_intro" class="text-emerald-400 font-semibold max-w-2xl">Le taux de référence du jour, ce que votre proche reçoit vraiment selon le coût de l'envoi, et comment repérer la marge cachée sur le taux.</p>
-        <a href="/?from=EUR&amp;to=XOF&amp;depart=FR&amp;arrivee=SN&amp;amount=500" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-emerald-500 text-navy-950 hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"><span data-i18n="cp_cta_btn">Comparer France → Sénégal</span> <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="clair lueur rounded-3xl p-5 sm:p-7 space-y-4">
-        <div class="space-y-1">
-          <h2 id="cp-rate-title" data-i18n="cp_rate_title" class="text-sm font-semibold uppercase tracking-wider text-navy-400">Taux de référence</h2>
-          <p data-i18n="cp_rate_value" class="text-3xl font-black text-white tabular-nums">1 € = 655,957 XOF</p>
-          <p class="text-sm text-navy-300"><span data-i18n="cp_rate_kind">Taux fixe : parité garantie entre l'euro et le franc CFA.</span> <span data-i18n="cp_rate_date">Relevé du 29 décembre 2026.</span></p>
-        </div>
-        <div class="border-t border-navy-800 pt-4 space-y-3" data-barres-corridor data-recu="327978.5">
-          <p id="cp-barres" class="font-bold text-white"><span data-i18n="cp_th_amount">Vous envoyez</span> <span data-i18n="cp_amt_2">500 €</span></p>
-          <ul class="barres-corridor space-y-3 tabular-nums">
-            <li><span class="flex flex-wrap justify-between gap-x-4"><span data-i18n="cp_th_c0">Sans coût</span><strong><span data-i18n="cp_v_2_0">327 979</span> XOF</strong></span><span aria-hidden="true"><span style="width:100%"></span></span></li>
-            <li><span class="flex flex-wrap justify-between gap-x-4"><span data-i18n="cp_th_c2" data-barre-cout>Coût 3 %</span><strong><span data-i18n="cp_v_2_2" data-barre-recu>318 139</span> XOF</strong></span><span aria-hidden="true"><span data-barre style="width:97%"></span></span></li>
-          </ul>
-          <p class="font-bold" style="color:#a34208" data-barre-perdu hidden></p>
-          <input type="range" min="0" max="8" step="0.1" value="3" aria-labelledby="cp-barres" class="w-full h-11 cursor-pointer" style="accent-color:#047857" hidden>
-        </div>
-        <p data-i18n="cp_currency" class="text-sm text-navy-300 leading-relaxed">Le Sénégal utilise le franc CFA ouest-africain (XOF), émis par la BCEAO pour les pays de l'UEMOA. Son taux face à l'euro est fixe depuis 1999 : 1 € = 655,957 F CFA. Un taux annoncé en dessous contient donc une marge de change.</p>
-      </div>
+    <section class="text-center space-y-3">
+      <h1 data-i18n="cp_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Envoyer de l'argent de France vers le Sénégal</h1>
+      <p data-i18n="cp_intro" class="text-emerald-400 font-semibold max-w-2xl mx-auto text-sm sm:text-base">Le taux de référence du jour, ce que votre proche reçoit vraiment selon le coût de l'envoi, et comment repérer la marge cachée sur le taux.</p>
     </section>
 
-    <section class="clair bande space-y-4" aria-labelledby="cp-table-title">
-      <h2 id="cp-table-title" data-i18n="cp_table_title" class="text-2xl font-bold text-white">Ce que votre proche reçoit vraiment</h2>
+    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl shadow-xl space-y-3" aria-labelledby="cp-rate-title">
+      <h2 id="cp-rate-title" data-i18n="cp_rate_title" class="text-sm font-semibold uppercase tracking-wider text-navy-400">Taux de référence</h2>
+      <p data-i18n="cp_rate_value" class="text-3xl sm:text-4xl font-black text-white tabular-nums">1 € = 655,957 XOF</p>
+      <p class="text-sm text-navy-300"><span data-i18n="cp_rate_kind">Taux fixe : parité garantie entre l'euro et le franc CFA.</span> <span data-i18n="cp_rate_date">Relevé du 29 décembre 2026.</span></p>
+      <p data-i18n="cp_currency" class="text-sm text-navy-300 leading-relaxed">Le Sénégal utilise le franc CFA ouest-africain (XOF), émis par la BCEAO pour les pays de l'UEMOA. Son taux face à l'euro est fixe depuis 1999 : 1 € = 655,957 F CFA. Un taux annoncé en dessous contient donc une marge de change.</p>
+    </section>
+
+    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl shadow-xl space-y-4" aria-labelledby="cp-table-title">
+      <h2 id="cp-table-title" data-i18n="cp_table_title" class="text-xl font-bold text-white">Ce que votre proche reçoit vraiment</h2>
       <p data-i18n="cp_table_sub" class="text-sm text-navy-400">Montant reçu en XOF selon le coût total de l'envoi, frais et marge de change compris. À 0 %, c'est le montant au taux de référence, sans aucun coût.</p>
-      <div class="overflow-x-auto bg-navy-900 border border-navy-800 rounded-2xl">
+      <div class="overflow-x-auto">
         <table class="w-full border-collapse text-sm">
           <thead>
             <tr class="border-b border-navy-800 text-navy-400 text-xs uppercase"><th scope="col" class="py-3 px-4 text-left" data-i18n="cp_th_amount">Vous envoyez</th><th scope="col" class="py-3 px-4 text-right" data-i18n="cp_th_c0">Sans coût</th><th scope="col" class="py-3 px-4 text-right" data-i18n="cp_th_c1">Coût 1 %</th><th scope="col" class="py-3 px-4 text-right" data-i18n="cp_th_c2">Coût 3 %</th><th scope="col" class="py-3 px-4 text-right" data-i18n="cp_th_c3">Coût 5 %</th><th scope="col" class="py-3 px-4 text-right" data-i18n="cp_th_c4">Coût 8 %</th></tr>
@@ -177,7 +151,7 @@
       <p data-i18n="cp_rpw" class="text-xs text-navy-400 leading-relaxed">Pour comparer : au 1er trimestre 2025, la Banque mondiale mesurait un coût moyen de 8,78 % pour envoyer 200 $ vers l'Afrique subsaharienne, contre 6,49 % en moyenne mondiale (<a href="https://remittanceprices.worldbank.org/sites/default/files/rpw_main_report_and_annex_q125_1_0.pdf" class="text-emerald-400 hover:underline" rel="noopener" target="_blank">rapport Remittance Prices Worldwide</a>). L'objectif des Nations unies est de passer sous 3 % d'ici 2030.</p>
     </section>
 
-    <section class="revele space-y-4" aria-labelledby="cp-margin-title">
+    <section class="space-y-4" aria-labelledby="cp-margin-title">
       <h2 id="cp-margin-title" data-i18n="cp_margin_title" class="text-2xl font-bold text-white">Repérer la marge cachée sur le taux</h2>
       <div class="bg-navy-900 border border-navy-800 rounded-2xl p-6 text-navy-300 text-sm leading-relaxed space-y-3">
         <p data-i18n="cp_margin_p1">Le coût d'un envoi a deux parts : les frais affichés, et la marge de change, c'est-à-dire l'écart entre le taux de référence et le taux que l'opérateur vous applique. Un envoi « sans frais » peut donc coûter cher.</p>
@@ -185,7 +159,7 @@
       </div>
     </section>
 
-    <section class="revele space-y-4" aria-labelledby="cp-check-title">
+    <section class="space-y-4" aria-labelledby="cp-check-title">
       <h2 id="cp-check-title" data-i18n="cp_check_title" class="text-2xl font-bold text-white">Avant d'envoyer</h2>
       <ul class="bg-navy-900 border border-navy-800 rounded-2xl p-6 text-navy-300 text-sm leading-relaxed space-y-2 list-disc pl-10">
         <li data-i18n="cp_check_1">Comparez le montant reçu, pas les frais affichés.</li>
@@ -260,7 +234,6 @@
   <script src="/i18n.js"></script>
 <script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>
-<script src="/design.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

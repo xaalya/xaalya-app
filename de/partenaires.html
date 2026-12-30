@@ -69,23 +69,10 @@
     <nav id="main-menu" aria-label="Hauptmenü" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
         <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
         <li><a href="/de/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Vergleichsrechner</a></li>
-        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">Korridore</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
-          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
-            <li><a href="/de/corridor-france-senegal.html" data-i18n="navC1">Frankreich → Senegal</a></li>
-            <li><a href="/de/corridor-france-cote-divoire.html" data-i18n="navC2">Frankreich → Elfenbeinküste</a></li>
-            <li><a href="/de/corridor-france-mali.html" data-i18n="navC3">Frankreich → Mali</a></li>
-            <li><a href="/de/corridor-france-cameroun.html" data-i18n="navC4">Frankreich → Kamerun</a></li>
-            <li><a href="/de/corridor-royaume-uni-nigeria.html" data-i18n="navC5">Großbritannien → Nigeria</a></li>
-            <li><a href="/de/corridor-etats-unis-kenya.html" data-i18n="navC6">USA → Kenia</a></li>
-            <li><a href="/de/corridors.html" data-i18n="navAllCorridors">Alle Korridore</a></li>
-            <li><a href="/intra-afrique.html" data-i18n="navIntra">Top 10 innerhalb Afrikas</a></li>
-          </ul></li>
+        <li class="xl:hidden 2xl:block"><a href="/intra-afrique.html" data-i18n="navIntra" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Top 10 innerhalb Afrikas</a></li>
         <li><a href="/de/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Unser Modell</a></li>
-        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">Produkte</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
-          <ul id="dd-produits" class="nav-dd-liste">
-            <li><a href="/de/store.html">xaalyaStore</a></li>
-            <li><a href="/data-pro.html">xaalyaData</a></li>
-          </ul></li>
+        <li><a href="/de/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
+        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
         <li><a href="/de/partenaires.html" data-i18n="navPartners" aria-current="page" class="block py-2 xl:py-0 text-emerald-400">Partner</a></li>
         <li><a href="/de/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
         <li><a href="/de/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Kontakt</a></li>
@@ -142,9 +129,8 @@
       </div>
     </section>
 
-    <div class="clair bande space-y-16">
     <!-- CHIFFRES CLÉS -->
-    <section class="revele grid grid-cols-1 md:grid-cols-3 gap-4">
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="bg-navy-900 border border-navy-800 rounded-2xl p-6 text-center">
         <p class="text-4xl font-black text-white mb-2">1,500</p>
         <p data-i18n="pub_kpi1" class="text-xs font-semibold text-navy-400 uppercase tracking-wider">Qualifizierte Abonnenten</p>
@@ -160,7 +146,7 @@
     </section>
 
     <!-- CE QUE NOUS VENDONS -->
-    <section class="revele space-y-6">
+    <section class="space-y-6">
       <h2 data-i18n="pub_offer_title" class="text-2xl font-bold text-emerald-400 text-center">Unser Angebot</h2>
       
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -179,7 +165,6 @@
         </div>
       </div>
     </section>
-    </div>
 
     <!-- FORMULAIRE DE CONTACT -->
     <section class="bg-navy-900 border border-navy-800 rounded-2xl p-8 max-w-2xl mx-auto space-y-6">
@@ -276,7 +261,6 @@
 <script src="/contact.js" defer></script>
 <script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>
-<script src="/design.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

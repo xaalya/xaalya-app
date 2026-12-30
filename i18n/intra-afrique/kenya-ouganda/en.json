@@ -1,0 +1,23 @@
+{
+ "ia_statut": "Coverage in progress",
+ "ia_donnees": "Professionals: cost indices, pricing and samples",
+ "ia_ref_titre": "At the reference rate, before fees",
+ "ia_methode_titre": "How the ranking works",
+ "ia_m1": "The ranking is based on the amount received for the same amount sent, never on fees alone.",
+ "ia_m2": "Prices are recorded by hand and dated. All operators in a corridor are recorded on the same day. No automated collection from operators.",
+ "ia_m3": "Only operators whose licence and destination have been verified enter the ranking. Each corridor needs at least 3.",
+ "ia_m4": "A price recorded more than 72 hours ago leaves the ranking.",
+ "ia_m5": "Score out of 100: gap between operators 40, average total cost 25, number of operators 20, freshness 15.",
+ "ia_m6": "No place is for sale: no sponsored ranking, and estimates are never mixed with recorded prices.",
+ "ia_title": "Kenya → Uganda: how much does your loved one receive? | Xaalya",
+ "ia_desc": "Sending money Kenya → Uganda: KES to UGX reference rate, amount received and how verified operators are compared.",
+ "pageName": "Kenya → Uganda",
+ "ia_retour": "All intra-African corridors",
+ "ia_intro": "Enter an amount: the result at the reference rate is the theoretical maximum. The closer an operator gets to it, the less the transfer costs.",
+ "ia_montant": "Amount sent (KES)",
+ "ia_taux": "1 KES = 33.1954 UGX, reference rate as of 29 December 2026",
+ "ia_offres_titre": "Prices recorded from operators",
+ "ia_offres_vide": "Coverage in progress: operators in this corridor are being verified. Their prices will appear here once 3 of them have been recorded on the same day.",
+ "ia_histo_titre": "Best amount received over 30 days",
+ "ia_histo_vide": "The chart will appear after two days of recorded prices."
+}

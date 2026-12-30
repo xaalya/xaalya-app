@@ -265,7 +265,7 @@ function mainGuide(g, T) {
         </ol>
       </nav>
       <h1 data-i18n="g_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">${esc(T.g_h1)}</h1>
-      <div class="clair bande space-y-5 text-navy-300 leading-relaxed">
+      <div class="space-y-5 text-navy-300 leading-relaxed">
 ${out.join("\n")}
       </div>
       <section class="border-t border-navy-800 pt-6 space-y-3">
@@ -341,18 +341,19 @@ function hubAutreLangue(P, lang, date) {
 
 function mainHub(T) {
   const cartes = CORRIDORS.map((c) => ({ slug: c.slug, c: `h_c_${c.slug}`, r: `h_r_${c.slug}` }))
-    .map((x) => `        <li><a href="/${x.slug}.html" class="tuile block h-full bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-5 rounded-2xl transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"><span class="block font-bold text-white" data-i18n="${x.c}">${esc(T[x.c])}</span><span class="block text-xs text-navy-400 tabular-nums mt-1" data-i18n="${x.r}">${esc(T[x.r])}</span></a></li>`)
+    .map((x) => `        <li><a href="/${x.slug}.html" class="block h-full bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-4 rounded-xl transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"><span class="block font-bold text-white" data-i18n="${x.c}">${esc(T[x.c])}</span><span class="block text-xs text-navy-400 tabular-nums mt-1" data-i18n="${x.r}">${esc(T[x.r])}</span></a></li>`)
     .join("\n");
   return `  <main class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 space-y-10 flex-grow">
     <section class="text-center space-y-3">
       <h1 data-i18n="h_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">${esc(T.h_h1)}</h1>
       <p data-i18n="h_intro" class="text-navy-300 max-w-2xl mx-auto text-sm sm:text-base">${esc(T.h_intro)}</p>
     </section>
-    <section class="clair bande space-y-6" aria-labelledby="h-list">
+    <section class="space-y-4" aria-labelledby="h-list">
       <h2 id="h-list" data-i18n="h_list_title" class="text-2xl font-bold text-white">${esc(T.h_list_title)}</h2>
-      <ul class="revele grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 ${cartes}
       </ul>
+      <p><a href="/intra-afrique.html" class="text-sm font-semibold text-emerald-400 hover:underline"><span data-i18n="navIntra">Corridors intra-africains</span> <span aria-hidden="true">→</span></a></p>
     </section>
     <section id="guides" class="space-y-4" aria-labelledby="h-guides">
       <h2 id="h-guides" data-i18n="h_guides_title" class="text-2xl font-bold text-white">${esc(T.h_guides_title)}</h2>

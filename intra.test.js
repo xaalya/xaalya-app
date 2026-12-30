@@ -38,3 +38,23 @@ describe("Top corridors intra-africains", () => {
     expect(historique({ operateurs: ops, observations }, "x", T0)).toEqual([{ jour: "2027-01-08", recuParUnite: 1.9 }, { jour: "2027-01-10", recuParUnite: 1.91 }]);
   });
 });
+
+describe("Page Top 10 générée", () => {
+  const intra = require("./scripts/site/intra");
+  const { rates, updatedAt } = require("./rates.json");
+
+  test("volumes classés du plus grand au plus petit, ex æquo au même rang", () => {
+    expect(intra.PAR_VOLUME.map((c) => [intra.rangVolume(c), c.id])).toEqual([
+      [1, "afrique-du-sud-zimbabwe"], [2, "niger-nigeria"], [3, "cameroun-nigeria"], [4, "ghana-nigeria"], [4, "benin-nigeria"], [6, "burkina-faso-cote-divoire"],
+    ]);
+  });
+  test("les 10 corridors ont un lien vers leur page", () => {
+    const html = intra.mainHub(intra.textesHub("fr", rates, updatedAt));
+    expect(intra.CORRIDORS).toHaveLength(10);
+    for (const c of intra.CORRIDORS) expect(html).toContain(`href="/${intra.slugCorridor(c)}.html"`);
+  });
+  test("même monnaie des deux côtés : aucun taux de change annoncé", () => {
+    const c = intra.CORRIDORS.find((x) => x.de === x.vers);
+    expect(intra.textesCorridor(c, "fr", rates, updatedAt).ia_taux).toMatch(/sans taux de change/);
+  });
+});

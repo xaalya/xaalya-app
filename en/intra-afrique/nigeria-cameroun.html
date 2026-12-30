@@ -49,23 +49,10 @@
     <nav id="main-menu" aria-label="Main menu" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
         <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
         <li><a href="/en/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparator</a></li>
-        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-corridors"><span data-i18n="navCorridors">Corridors</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
-          <ul id="dd-corridors" class="nav-dd-liste nav-dd-large">
-            <li><a href="/en/corridor-france-senegal.html" data-i18n="navC1">France → Senegal</a></li>
-            <li><a href="/en/corridor-france-cote-divoire.html" data-i18n="navC2">France → Côte d'Ivoire</a></li>
-            <li><a href="/en/corridor-france-mali.html" data-i18n="navC3">France → Mali</a></li>
-            <li><a href="/en/corridor-france-cameroun.html" data-i18n="navC4">France → Cameroon</a></li>
-            <li><a href="/en/corridor-royaume-uni-nigeria.html" data-i18n="navC5">UK → Nigeria</a></li>
-            <li><a href="/en/corridor-etats-unis-kenya.html" data-i18n="navC6">US → Kenya</a></li>
-            <li><a href="/en/corridors.html" data-i18n="navAllCorridors">All corridors</a></li>
-            <li><a href="/en/intra-afrique.html" data-i18n="navIntra">Intra-Africa top 10</a></li>
-          </ul></li>
+        <li class="xl:hidden 2xl:block"><a href="/en/intra-afrique.html" data-i18n="navIntra" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Intra-African corridors</a></li>
         <li><a href="/en/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Our Model</a></li>
-        <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-produits"><span data-i18n="navProducts">Products</span><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4" /></svg></button>
-          <ul id="dd-produits" class="nav-dd-liste">
-            <li><a href="/en/store.html">xaalyaStore</a></li>
-            <li><a href="/data-pro.html">xaalyaData</a></li>
-          </ul></li>
+        <li><a href="/en/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaStore</a></li>
+        <li><a href="/data-pro.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">xaalyaData</a></li>
         <li><a href="/en/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partners</a></li>
         <li><a href="/en/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
         <li><a href="/en/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Contact</a></li>
@@ -117,10 +104,10 @@
       <h1 data-i18n="pageName" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Nigeria → Cameroon</h1>
       <p data-i18n="ia_intro" class="text-navy-200 max-w-2xl">Enter an amount: the result at the reference rate is the theoretical maximum. The closer an operator gets to it, the less the transfer costs.</p>
     </section>
-    <section id="ia-fiche" data-corridor-intra="nigeria-cameroun" data-taux="0.4412285548541366" data-reception="XAF" class="clair border border-navy-800 rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <section id="ia-fiche" data-corridor-intra="nigeria-cameroun" data-taux="0.4412285548541366" data-reception="XAF" class="bg-navy-900/90 border border-navy-800 rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
       <div class="space-y-2">
         <label for="ia-montant" data-i18n="ia_montant" class="block text-sm font-semibold text-navy-200">Amount sent (NGN)</label>
-        <input id="ia-montant" type="number" inputmode="decimal" min="1" step="any" value="200000" class="w-full border rounded-xl px-4 py-3 text-lg font-bold">
+        <input id="ia-montant" type="number" inputmode="decimal" min="1" step="any" value="200000" class="w-full bg-navy-950 border border-navy-700 text-white rounded-xl px-4 py-3 text-lg font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
       </div>
       <div class="space-y-2">
         <p data-i18n="ia_ref_titre" class="text-sm font-semibold text-navy-200">At the reference rate, before fees</p>
@@ -136,7 +123,7 @@
       <h2 id="ia-histo" data-i18n="ia_histo_titre" class="text-2xl font-bold text-white">Best amount received over 30 days</h2>
       <div id="ia-historique"><p data-i18n="ia_histo_vide" class="text-navy-300">The chart will appear after two days of recorded prices.</p></div>
     </section>
-    <section class="clair bande space-y-4" aria-labelledby="ia-methode">
+    <section class="bg-navy-900 border border-navy-800 rounded-2xl p-5 sm:p-6 space-y-4" aria-labelledby="ia-methode">
       <h2 id="ia-methode" data-i18n="ia_methode_titre" class="text-2xl font-bold text-white">How the ranking works</h2>
       <ul class="list-disc pl-5 space-y-2 text-navy-200 max-w-3xl">
         <li data-i18n="ia_m1">The ranking is based on the amount received for the same amount sent, never on fees alone.</li>
@@ -169,7 +156,6 @@
   <script src="/i18n.js"></script>
 <script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>
-<script src="/design.js" defer></script>
 <script src="/select-popup.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>

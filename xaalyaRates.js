@@ -50,30 +50,6 @@
       }));
     }
 
-    // Part perdue d'un opérateur, à l'échelle du plus cher de la liste.
-    function barreCout(item, coutMax) {
-      const cout = Number(item.effectiveCostPct) || 0;
-      return `<span class="barre-cout" aria-hidden="true"><span style="width:${coutMax ? ((cout / coutMax) * 100).toFixed(1) : 0}%"></span></span>`;
-    }
-
-    // Accueil : le coût moyen des opérateurs listés, à l'échelle du montant au taux de référence.
-    function renderCoutEchelle(list, payload) {
-      const hote = document.getElementById("cout-echelle");
-      if (!hote) return;
-      const couts = list.filter((e) => !(e.profile && e.profile.neutralBenchmark)).map((e) => Number(e.effectiveCostPct)).filter(Number.isFinite);
-      if (!couts.length) { hote.innerHTML = ""; return; }
-      const t = getRatesI18n();
-      const pct = couts.reduce((a, b) => a + b, 0) / couts.length;
-      const total = Number(payload.amount) * Number(payload.refRate);
-      const perdu = (total * pct) / 100;
-      hote.innerHTML = `
-        <div class="flex flex-wrap justify-between gap-x-8 gap-y-3">
-          <p><span class="block text-sm text-navy-300">${t.colReceive}</span><strong class="titre-bande text-2xl text-emerald-400">${formatMoney(total - perdu, payload.target)}</strong></p>
-          <p><span class="block text-sm text-navy-300">${t.colCost} (${pct.toLocaleString(t.locale, { maximumFractionDigits: 1 })} %)</span><strong class="titre-bande text-2xl" style="color:#ff9a55">− ${formatMoney(perdu, payload.target)}</strong></p>
-        </div>
-        <div class="flex h-14 mt-4 rounded-xl overflow-hidden" style="background-color:#ff9a55" aria-hidden="true"><span class="block bg-emerald-500" style="width:${(100 - pct).toFixed(2)}%"></span></div>`;
-    }
-
     function renderOrderedSections(container, payload) {
     window.__XAALYA_LAST_RENDER_ARGS__ = { container, payload };
     const { source, target, refRate, stamp, estimates, isNewDailyStamp } = payload;
@@ -81,8 +57,6 @@
     const bestNonNeutral = list.find((e) => !e.profile.neutralBenchmark) || list[0];
     // Lu par voice.js : les montants reçus affichés, opérateurs seulement.
     window.xaalyaDernierResultat = { montantEnvoye: Number(payload.amount), source, target, recus: list.filter((e) => !e.profile.neutralBenchmark).map((e) => e.netCentral) };
-
-    const coutMax = Math.max(0, ...list.map((e) => Number(e.effectiveCostPct) || 0));
 
     const netDisplay = bestNonNeutral
       ? formatMoney(bestNonNeutral.netCentral, target)
@@ -101,7 +75,7 @@
             <tr class="${item.profile && item.profile.neutralBenchmark ? "bg-navy-950/50 text-navy-300" : "hover:bg-navy-950/60 text-white"}">
               <td class="py-2.5 px-1.5 sm:px-3 font-semibold leading-tight">${item.profile ? item.profile.name : ""}</td>
               <td class="py-2.5 px-1.5 sm:px-3 font-mono text-2xs sm:text-xs text-navy-300 leading-tight">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</td>
-              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-2xs sm:text-xs text-navy-300 whitespace-nowrap">${item.effectiveCostPct} %${barreCout(item, coutMax)}</td>
+              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-2xs sm:text-xs text-navy-300 whitespace-nowrap">${item.effectiveCostPct} %</td>
               <td class="py-2.5 px-1.5 sm:px-3 font-bold text-emerald-400 whitespace-nowrap">${formatMoney(item.netCentral, target)}</td>
               <td class="py-2.5 px-1.5 sm:px-3">${modesCell}</td>
               <td class="py-2.5 px-1.5 sm:px-3">${delaisCell}</td>
@@ -132,7 +106,7 @@
                 <span class="font-bold text-emerald-400 whitespace-nowrap">${formatMoney(item.netCentral, target)}</span>
               </div>
               <div class="text-xs text-navy-300 space-y-0.5">
-                <div>${t.colCost}${deuxPoints}<span class="font-mono">${item.effectiveCostPct} %</span>${barreCout(item, coutMax)}</div>
+                <div>${t.colCost}${deuxPoints}<span class="font-mono">${item.effectiveCostPct} %</span></div>
                 <div>${t.colRange}${deuxPoints}<span class="font-mono">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</span></div>
               </div>
               ${modes ? `<ul class="text-xs space-y-0.5" aria-label="${t.colReception}">${modes}</ul>` : ""}
@@ -216,8 +190,6 @@
         </div>
       </div>
     `;
-    renderCoutEchelle(list, payload);
-    document.dispatchEvent(new CustomEvent("xaalya:rendu"));
   }
 
   // Un second clic sur le mode actif l'enlève. Le focus revient sur le bouton, recréé avec la liste.
