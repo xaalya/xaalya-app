@@ -51,7 +51,7 @@
   <!-- Widget anti-robot Cloudflare Turnstile -->
 <script src="/lang-detect.js" defer></script>
 <script src="/i18n.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <link rel="stylesheet" href="/dist/output.css">
 </head>
 <body class="bg-navy-950 text-navy-100 antialiased leading-relaxed">
@@ -195,15 +195,15 @@
         </div>
 
         <div class="flex flex-col items-center">
-          <!-- Clé de site Turnstile : la valeur ci-dessous est la clé de TEST de Cloudflare (le
-               contrôle réussit toujours). À remplacer par la clé du site avant la mise en ligne. -->
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHJbhmuydn6Vtngi" data-language="auto" data-theme="dark"></div>
+          <!-- Vérification Turnstile (clé de site publique) : affichée par contact.js une fois le
+               consentement coché ; le bouton d'envoi s'active quand elle est validée. -->
+          <div id="contact-turnstile" class="hidden" data-sitekey="0x4AAAAAAHJbhmuydn6Vtngi" data-theme="dark"></div>
           <p id="contact-verification-erreur" class="hidden mt-1 text-sm text-red-400"></p>
         </div>
 
         <div class="flex justify-center">
-        <button id="contact-envoyer" type="submit"
-          class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold px-6 py-3 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300">
+        <button id="contact-envoyer" type="submit" disabled
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:bg-navy-700 disabled:text-navy-300 disabled:cursor-not-allowed text-white font-semibold px-6 py-3 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300">
           Envoyer le message
         </button>
         </div>
