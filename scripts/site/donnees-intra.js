@@ -213,7 +213,7 @@ ${table("formules", ["c_inclus", "c_formule", "c_perimetre", "c_prix", "c_cible"
         <p id="contact-consentement-erreur" class="${ERREUR}"></p>
         <div class="flex flex-col items-center">
           <!-- Clé de TEST de Cloudflare, comme sur Contact : à remplacer par la clé du site avant la mise en ligne. -->
-          <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-language="auto" data-theme="light"></div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHJbhmuydn6Vtngi" data-language="auto" data-theme="light"></div>
           <p id="contact-verification-erreur" class="${ERREUR}"></p>
         </div>
         <div class="flex justify-center"><button id="contact-envoyer" type="submit" data-i18n="di_f_envoyer" class="${VERT} disabled:opacity-60">${esc(T.di_f_envoyer)}</button></div>
