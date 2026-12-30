@@ -237,12 +237,12 @@
 
         <div class="flex flex-col items-center">
           <!-- Clé de site Turnstile : clé de TEST de Cloudflare, à remplacer par la clé du site avant la mise en ligne. -->
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHJbhmuydn6Vtngi" data-language="auto" data-theme="dark"></div>
+          <div id="contact-turnstile" class="hidden" data-sitekey="0x4AAAAAAHJbhmuydn6Vtngi" data-theme="dark"></div>
           <p id="contact-verification-erreur" class="hidden mt-1 text-sm text-red-400"></p>
         </div>
 
         <div class="flex justify-center">
-          <button id="contact-envoyer" type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold px-6 py-3 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300">
+          <button id="contact-envoyer" type="submit" disabled class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:bg-navy-700 disabled:text-navy-300 disabled:cursor-not-allowed text-white font-semibold px-6 py-3 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300">
             Send message
           </button>
         </div>
@@ -270,7 +270,7 @@
 
   <script src="/lang-detect.js"></script>
   <script src="/i18n.js"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script src="/contact.js" defer></script>
 <script src="/ticker.js" defer></script>
 <script src="/menu.js" defer></script>

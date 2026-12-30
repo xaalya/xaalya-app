@@ -50,6 +50,9 @@
     var bouton = document.getElementById("contact-envoyer");
     var statut = document.getElementById("contact-statut");
     var envoiEnCours = false;
+    var zoneVerif = document.getElementById("contact-turnstile");
+    var widget = null; // identifiant du contrôle Turnstile affiché
+    var jeton = ""; // vide tant que la vérification n'est pas validée
 
     function champ(nom) { return document.getElementById("contact-" + nom); }
 
@@ -78,9 +81,52 @@
         message: champ("message").value.trim(),
         consentement: champ("consentement").checked,
         site: document.getElementById("contact-site").value,
-        "cf-turnstile-response": (form.querySelector('[name="cf-turnstile-response"]') || {}).value || ""
+        "cf-turnstile-response": jeton
       };
     }
+
+    // Ordre voulu : consentement coché → vérification affichée → vérification validée → bouton actif.
+    function majBouton() {
+      bouton.disabled = envoiEnCours || !champ("consentement").checked || !jeton;
+    }
+    function changerJeton(valeur) {
+      jeton = valeur || "";
+      if (jeton) afficherErreur("verification", "");
+      majBouton();
+    }
+    function afficherVerification(essais) {
+      if (!champ("consentement").checked || widget !== null) return;
+      zoneVerif.classList.remove("hidden");
+      if (!window.turnstile) {
+        // Le script de Cloudflare se charge à part : on l'attend 10 secondes au plus.
+        if (essais > 0) setTimeout(function () { afficherVerification(essais - 1); }, 250);
+        else afficherErreur("verification", msg("reseau"));
+        return;
+      }
+      afficherErreur("verification", "");
+      widget = window.turnstile.render(zoneVerif, {
+        sitekey: zoneVerif.getAttribute("data-sitekey"),
+        theme: zoneVerif.getAttribute("data-theme"),
+        callback: changerJeton,
+        "expired-callback": function () { changerJeton(""); },
+        "timeout-callback": function () { changerJeton(""); },
+        "error-callback": function () { changerJeton(""); afficherErreur("verification", msg("verification")); }
+      });
+    }
+    function suivreConsentement() {
+      if (champ("consentement").checked) {
+        afficherVerification(40);
+      } else {
+        if (widget !== null) window.turnstile.remove(widget);
+        widget = null;
+        jeton = "";
+        zoneVerif.classList.add("hidden");
+        afficherErreur("verification", "");
+      }
+      majBouton();
+    }
+    champ("consentement").addEventListener("change", suivreConsentement);
+    suivreConsentement(); // case déjà cochée quand le navigateur restaure le formulaire
 
     function valider(v) {
       var erreurs = {};
@@ -117,7 +163,7 @@
       if (erreurs.verification) return;
 
       envoiEnCours = true;
-      bouton.disabled = true;
+      majBouton();
       bouton.textContent = msg("boutonEnvoi");
       statut.className = "hidden";
 
@@ -145,10 +191,12 @@
         .catch(function () { afficherStatut("erreur", msg("reseau")); })
         .then(function () {
           envoiEnCours = false;
-          bouton.disabled = false;
           bouton.textContent = msg("bouton");
-          // Un jeton Turnstile ne sert qu'une fois : on en demande un nouveau.
-          if (window.turnstile && typeof window.turnstile.reset === "function") window.turnstile.reset();
+          // Un jeton Turnstile ne sert qu'une fois. Après un succès, le formulaire est vidé, case de
+          // consentement comprise : la vérification disparaît. Après un échec, on en demande une nouvelle.
+          jeton = "";
+          if (widget !== null && champ("consentement").checked) window.turnstile.reset(widget);
+          suivreConsentement();
         });
     });
   }

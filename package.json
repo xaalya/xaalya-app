@@ -9,7 +9,8 @@
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
     "build:site": "node scripts/build-site.js",
     "optimize:logo": "node optimize-logo.js",
-    "start": "python3 -m http.server 8000 --bind 127.0.0.1"
+    "start": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "preview:admin": "node scripts/admin-preview.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

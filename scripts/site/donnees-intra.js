@@ -212,16 +212,16 @@ ${table("formules", ["c_inclus", "c_formule", "c_perimetre", "c_prix", "c_cible"
         </div>
         <p id="contact-consentement-erreur" class="${ERREUR}"></p>
         <div class="flex flex-col items-center">
-          <!-- Clé de TEST de Cloudflare, comme sur Contact : à remplacer par la clé du site avant la mise en ligne. -->
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHJbhmuydn6Vtngi" data-language="auto" data-theme="light"></div>
+          <!-- Affichée par contact.js une fois le consentement coché, comme sur Contact. -->
+          <div id="contact-turnstile" class="hidden" data-sitekey="0x4AAAAAAHJbhmuydn6Vtngi" data-theme="light"></div>
           <p id="contact-verification-erreur" class="${ERREUR}"></p>
         </div>
-        <div class="flex justify-center"><button id="contact-envoyer" type="submit" data-i18n="di_f_envoyer" class="${VERT} disabled:opacity-60">${esc(T.di_f_envoyer)}</button></div>
+        <div class="flex justify-center"><button id="contact-envoyer" type="submit" disabled data-i18n="di_f_envoyer" class="${VERT} disabled:bg-navy-700 disabled:text-navy-300 disabled:cursor-not-allowed">${esc(T.di_f_envoyer)}</button></div>
         <div id="contact-statut" role="status" aria-live="polite" class="hidden rounded-lg p-4 text-sm"></div>
       </form>
     </section>
   </main>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <script src="/contact.js" defer></script>
   <script src="/donnees-intra.js" defer></script>`;
 }

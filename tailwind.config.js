@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 // Même configuration que celle déclarée dans chaque page pour le CDN (Tailwind 3.4.17).
 module.exports = {
-  content: ["./*.html", "./*.js",
+  content: ["./*.html", "./*.js", "./xaalya&dash&control/*.html", "./xaalya&dash&control/*.js",
     "./rapports/*.html",
     "./scripts/site/*.js"],
   darkMode: "class",
