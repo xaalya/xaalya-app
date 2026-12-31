@@ -38,7 +38,7 @@
  "ia_class_titre": "La classifica per importo ricevuto",
  "ia_class_vide": "Nessun corridoio è ancora in classifica. Un corridoio entra in classifica quando 3 operatori verificati sono stati rilevati lo stesso giorno. Nel frattempo, ecco i corridoi seguiti e il loro tasso di riferimento.",
  "ia_liste_titre": "I 10 corridoi seguiti",
- "ia_liste_note": "Tassi di riferimento del 30 dicembre 2026. Non è il prezzo di un operatore: è il massimo teorico, prima di commissioni e margine di cambio.",
+ "ia_liste_note": "Tassi di riferimento del 31 dicembre 2026. Non è il prezzo di un operatore: è il massimo teorico, prima di commissioni e margine di cambio.",
  "ia_voir": "Vedi il corridoio",
  "ia_vol_note": "Volumi: stime modellate 2024 del Center for Global Development, citate da <a>Afridigest</a>. Non sono trasferimenti misurati, e il denaro inviato fuori dai circuiti ufficiali è probabilmente sottostimato. I corridoi senza volume non hanno una stima in questa fonte.",
  "ia_n_cameroun_nigeria": "Camerun → Nigeria",
@@ -63,7 +63,7 @@
  "ia_r_burkina_faso_cote_divoire": "100.000 XOF ≈ 100.000 XOF",
  "ia_v_burkina_faso_cote_divoire": "Volume stimato 2024: 0,7 mld $ all'anno",
  "ia_n_afrique_du_sud_zimbabwe": "Sudafrica → Zimbabwe",
- "ia_r_afrique_du_sud_zimbabwe": "2000 ZAR ≈ 112 USD",
+ "ia_r_afrique_du_sud_zimbabwe": "2000 ZAR ≈ 111 USD",
  "ia_v_afrique_du_sud_zimbabwe": "Volume stimato 2024: 2,3 mld $ all'anno",
  "ia_n_kenya_ouganda": "Kenya → Uganda",
  "ia_r_kenya_ouganda": "20.000 KES ≈ 664.928 UGX"
