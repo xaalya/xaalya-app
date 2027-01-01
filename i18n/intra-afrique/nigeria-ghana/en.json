@@ -32,7 +32,7 @@
  "ia_retour": "All intra-African corridors",
  "ia_intro": "Enter an amount: the result at the reference rate is the theoretical maximum. The closer an operator gets to it, the less the transfer costs.",
  "ia_montant": "Amount sent (NGN)",
- "ia_taux": "1 NGN = 0.0085 GHS, reference rate as of 31 December 2026",
+ "ia_taux": "1 NGN = 0.0083 GHS, reference rate as of 1 January 2027",
  "ia_offres_titre": "Prices recorded from operators",
  "ia_offres_vide": "Coverage in progress: operators in this corridor are being verified. Their prices will appear here once 3 of them have been recorded on the same day.",
  "ia_histo_titre": "Best amount received over 30 days",
