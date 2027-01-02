@@ -38,7 +38,7 @@
  "ia_class_titre": "The ranking on amount received",
  "ia_class_vide": "No corridor is ranked yet. A corridor enters the ranking once 3 verified operators have been recorded on the same day. Meanwhile, here are the corridors we track and their reference rate.",
  "ia_liste_titre": "The 10 corridors we track",
- "ia_liste_note": "Reference rates as of 1 January 2027. This is not an operator price: it is the theoretical maximum, before fees and exchange margin.",
+ "ia_liste_note": "Reference rates as of 2 January 2027. This is not an operator price: it is the theoretical maximum, before fees and exchange margin.",
  "ia_voir": "View corridor",
  "ia_vol_note": "Volumes: 2024 modelled estimates from the Center for Global Development, cited by <a>Afridigest</a>. They are not recorded transfers, and informal channels are likely undercounted. Corridors without a volume have no estimate in this source.",
  "ia_n_cameroun_nigeria": "Cameroon → Nigeria",

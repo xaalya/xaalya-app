@@ -38,7 +38,7 @@
  "ia_class_titre": "La classifica per importo ricevuto",
  "ia_class_vide": "Nessun corridoio è ancora in classifica. Un corridoio entra in classifica quando 3 operatori verificati sono stati rilevati lo stesso giorno. Nel frattempo, ecco i corridoi seguiti e il loro tasso di riferimento.",
  "ia_liste_titre": "I 10 corridoi seguiti",
- "ia_liste_note": "Tassi di riferimento del 1 gennaio 2027. Non è il prezzo di un operatore: è il massimo teorico, prima di commissioni e margine di cambio.",
+ "ia_liste_note": "Tassi di riferimento del 2 gennaio 2027. Non è il prezzo di un operatore: è il massimo teorico, prima di commissioni e margine di cambio.",
  "ia_voir": "Vedi il corridoio",
  "ia_vol_note": "Volumi: stime modellate 2024 del Center for Global Development, citate da <a>Afridigest</a>. Non sono trasferimenti misurati, e il denaro inviato fuori dai circuiti ufficiali è probabilmente sottostimato. I corridoi senza volume non hanno una stima in questa fonte.",
  "ia_n_cameroun_nigeria": "Camerun → Nigeria",
